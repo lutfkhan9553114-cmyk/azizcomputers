@@ -501,7 +501,7 @@ var Pages = (function () {
       '@context': 'https://schema.org/',
       '@type': 'Product',
       name: p.name,
-      image: p.images,
+      image: p.images.map(function (u) { return /^https?:/i.test(u) ? u : String(storeConfig.siteUrl).replace(/\/$/, '') + '/' + u; }),
       description: p.shortDescription || p.description,
       sku: p.sku,
       brand: { '@type': 'Brand', name: p.brand },
@@ -707,10 +707,10 @@ var Pages = (function () {
       }).join('') + '</div>' +
       '<div class="totals">' +
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
-        (Cart.savings() > 0 ? '<div class="trow" style="color:var(--success)"><span>Discount</span><span>−' + money(Cart.savings()) + '</span></div>' : '') +
+        (Cart.savings() > 0 ? '<div class="trow" style="color:var(--success)"><span>You save</span><span>' + money(Cart.savings()) + '</span></div>' : '') +
         '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())) + '</span></div>' +
         '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>' +
-        '<div class="trow" style="font-size:12px"><span>Of which VAT (5%)</span><span>' + money(Cart.vatPortion()) + '</span></div>' +
+        '<div class="trow" style="font-size:12px"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' +
       '</div>' +
       '<a class="btn btn-ghost btn-block btn-sm" href="shop.html">Continue shopping</a>';
   }
@@ -904,6 +904,11 @@ var Pages = (function () {
       '<a class="btn btn-outline btn-sm" href="contact.html">Visit the store</a>');
   }
 
+  /* Plain content pages (privacy, terms, returns): header, footer, page title */
+  function simple(title, description) {
+    A.init({ meta: { title: title, description: description } });
+  }
+
   /* =======================================================================
      404
      ===================================================================== */
@@ -926,6 +931,7 @@ var Pages = (function () {
     checkout: checkout,
     contact: contact,
     about: about,
+    simple: simple,
     notFound: notFound,
     onCartChange: onCartChange,
     onWishChange: onWishChange

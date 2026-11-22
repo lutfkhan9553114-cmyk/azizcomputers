@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AZIZ UTHMAN ELECTRONICS — global stylesheet
+   AZIZ COMPUTERS — global stylesheet
    --------------------------------------------------------------------------
    Sections
      01  Tokens (colours, type, spacing)      <- change your colours here
@@ -565,7 +565,7 @@ p{margin:0;}
 .pcard-wish[aria-pressed="true"]{color:var(--danger);border-color:var(--danger);}
 .pcard-body{padding:14px 14px 0;display:flex;flex-direction:column;gap:7px;flex:1;}
 .pcard-brand{font-size:11px;letter-spacing:.07em;color:var(--ink-3);font-weight:700;}
-.pcard-body h3{font-size:14px;font-weight:600;line-height:1.35;}
+.pcard-body h3{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
 .pcard-body h3 a:hover{color:var(--gold-deep);}
 .pcard-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
 .pcard-foot{margin-top:auto;padding:12px 14px 14px;display:grid;gap:10px;}

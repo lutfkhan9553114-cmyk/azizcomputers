@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AZIZ UTHMAN ELECTRONICS — core application script
+   AZIZ COMPUTERS — core application script
    --------------------------------------------------------------------------
    Loaded on every page, after config.js and products.js.
    Provides: money formatting, catalogue queries, cart state (localStorage),
@@ -397,21 +397,23 @@ var App = (function () {
       return sub >= storeConfig.freeDeliveryOver ? 0 : storeConfig.deliveryFee;
     },
 
-    /* VAT is ADDED ON TOP of the prices: exactly vatRate (5%) of the goods
-       plus delivery, rounded to the nearest fils. The rate comes from
-       vatRate in config.js; set it to 0 to switch VAT off. */
+    /* Prices already INCLUDE VAT, so VAT is never added on top. The VAT
+       portion is the share of the total that is tax: total x rate / (1 + rate),
+       to the nearest fils. server.js uses the same rule. Set vatRate to 0 in
+       config.js to hide the VAT line. */
     vatPortion: function () {
       var rate = storeConfig.vatRate || 0;
       if (!rate) { return 0; }
-      return Math.round((Cart.subtotal() + Cart.delivery()) * rate * 100) / 100;
+      var gross = Cart.subtotal() + Cart.delivery();
+      return Math.round(gross * rate / (1 + rate) * 100) / 100;
     },
 
-    /* grand total = goods + delivery + VAT */
-    total: function () { return Cart.subtotal() + Cart.delivery() + Cart.vatPortion(); },
+    /* grand total = goods + delivery (VAT is already inside both) */
+    total: function () { return Cart.subtotal() + Cart.delivery(); },
 
-    /* "5%" for labels, whatever the rate in config.js is */
+    /* "Includes VAT (5%)" for labels, whatever the rate in config.js is */
     vatLabel: function () {
-      return 'VAT (' + (Math.round((storeConfig.vatRate || 0) * 10000) / 100) + '%)';
+      return 'Includes VAT (' + (Math.round((storeConfig.vatRate || 0) * 10000) / 100) + '%)';
     },
 
     detailed: function () {
@@ -461,8 +463,8 @@ var App = (function () {
       lines.push('Subtotal: ' + money(Cart.subtotal()));
       if (Cart.savings() > 0) { lines.push('You save: ' + money(Cart.savings())); }
       lines.push('Delivery: ' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())));
-      if (Cart.vatPortion() > 0) { lines.push(Cart.vatLabel() + ': ' + money(Cart.vatPortion())); }
       lines.push('*Total (incl. VAT): ' + money(Cart.total()) + '*');
+      if (Cart.vatPortion() > 0) { lines.push(Cart.vatLabel() + ': ' + money(Cart.vatPortion())); }
 
       if (details) {
         lines.push('');
@@ -542,8 +544,10 @@ var App = (function () {
     /* page <title>, meta description, canonical, favicon, OG tags */
     applyMeta: function (opts) {
       opts = opts || {};
-      var title = opts.title
-        ? opts.title + ' | ' + storeConfig.businessName
+      var shortTitle = opts.title || '';
+      if (shortTitle.length > 60) { shortTitle = shortTitle.slice(0, 57).replace(/\s+\S*$/, '') + '…'; }
+      var title = shortTitle
+        ? shortTitle + ' | ' + storeConfig.businessName
         : storeConfig.businessName + ' — Computer Hardware & Accessories in Dubai';
       document.title = title;
 
@@ -563,7 +567,11 @@ var App = (function () {
       meta('property', 'og:description', desc);
       meta('property', 'og:type', opts.type || 'website');
       meta('property', 'og:site_name', storeConfig.businessName);
-      meta('property', 'og:image', opts.image || storeConfig.logo);
+      var ogImage = opts.image || storeConfig.logo;
+      if (ogImage && !/^https?:\/\//i.test(ogImage)) {
+        ogImage = (storeConfig.siteUrl || '').replace(/\/$/, '') + '/' + String(ogImage).replace(/^\//, '');
+      }
+      meta('property', 'og:image', ogImage);
       meta('name', 'twitter:card', 'summary_large_image');
 
       var canonical = document.head.querySelector('link[rel="canonical"]');
@@ -736,6 +744,9 @@ var App = (function () {
               '<li><a href="shop.html?deals=1">Deals</a></li>' +
               '<li><a href="contact.html#form">Business enquiries</a></li>' +
               '<li><a href="contact.html#hours">Opening hours</a></li>' +
+              '<li><a href="returns.html">Returns &amp; refunds</a></li>' +
+              '<li><a href="privacy.html">Privacy policy</a></li>' +
+              '<li><a href="terms.html">Terms &amp; conditions</a></li>' +
             '</ul></div>' +
             '<div><h3>GET IN TOUCH</h3><ul class="footer-contact">' +
               '<li>' + icons.pin + '<span>' + esc(a.line1) + '<br>' + esc(a.line2) + '<br>' + esc(a.city) + ', ' + esc(a.country) + '</span></li>' +
@@ -1096,8 +1107,8 @@ var App = (function () {
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
         (savings > 0 ? '<div class="trow" style="color:var(--success)"><span>Discount saved</span><span>−' + money(savings) + '</span></div>' : '') +
         '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? (Cart.subtotal() > 0 ? 'Free' : money(0)) : money(Cart.delivery())) + '</span></div>' +
-        (Cart.vatPortion() > 0 ? '<div class="trow"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '') +
-        '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>';
+        '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>' +
+        (Cart.vatPortion() > 0 ? '<div class="trow" style="font-size:12px;color:var(--ink-3)"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '');
 
       var checkout = document.getElementById('cart-checkout');
       var wa = document.getElementById('cart-whatsapp');

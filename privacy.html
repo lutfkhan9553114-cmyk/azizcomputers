@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy | Aziz Computers</title>
+<meta name="description" content="How Aziz Computers collects, uses and protects your personal information when you shop or contact us.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Sets the theme before the page paints, so there is no flash of the wrong
+   colours. The full logic lives in assets/js/app.js. */
+(function () {
+  try {
+    var t = localStorage.getItem('aziz.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Privacy policy</h1>
+      <p>What we collect when you order from us or get in touch, and what we do with it.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="prose">
+      <p>Aziz Computers &amp; Requisites Trading Co. L.L.C. (&ldquo;we&rdquo;, &ldquo;us&rdquo;) runs this website and the shop in Bur Dubai. This page explains how we handle the personal information you give us.</p>
+
+      <h2>What we collect</h2>
+      <ul>
+        <li><b>Order details:</b> your name, mobile number, email (optional), delivery address, emirate and any notes you add at checkout.</li>
+        <li><b>Messages:</b> what you send us through the contact form, WhatsApp, email or phone.</li>
+        <li><b>Technical data:</b> basic information your browser sends (for example device type and pages visited) and cookies or local storage described below.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <ul>
+        <li>To confirm, prepare, deliver and support your order, and to handle warranty or returns.</li>
+        <li>To contact you about your order by phone, WhatsApp or email.</li>
+        <li>To keep accounting and VAT records as required by UAE law.</li>
+        <li>To keep the website secure and working properly.</li>
+      </ul>
+
+      <h2>Card payments</h2>
+      <p>Card payments are processed by Stripe. Your card number is entered into Stripe&rsquo;s secure form and goes straight to Stripe; we never see or store it. We receive confirmation that the payment succeeded, the amount, and your order reference. Stripe&rsquo;s own privacy policy applies to the card data it handles.</p>
+
+      <h2>Who we share it with</h2>
+      <p>We share only what is needed with: Stripe (card payments), couriers and drivers (to deliver your order), and our service providers for email or hosting. We do not sell your personal information.</p>
+
+      <h2>Cookies, local storage and advertising</h2>
+      <p>The site stores your cart, saved items and light/dark theme choice in your browser&rsquo;s local storage so they are remembered. This never leaves your device. Some pages show Google AdSense advertising, which may use cookies to show relevant ads; you can manage ad personalisation in your Google account settings. There are no ads on the checkout and order-confirmation pages.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep order and invoice records for as long as accounting and tax rules require, and other messages only as long as needed to help you.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask us to see, correct or delete the personal information we hold about you (except records we must keep by law) by contacting us at <a href="mailto:info@azizcomputers.com">info@azizcomputers.com</a>.</p>
+      <p style="margin-top:28px;color:var(--ink-3);font-size:13px">Last updated: 22 November 2026. Questions about this page? <a href="contact.html">Contact us</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+<script>Pages.simple("Privacy policy", "How Aziz Computers collects, uses and protects your personal information.");</script>
+</body>
+</html>

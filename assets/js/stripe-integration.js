@@ -278,6 +278,10 @@
   function init() {
     if (handleReturn()) { return; }
 
+    /* Render's free plan sleeps when idle and takes ~30-60 s to wake. Ping it
+       as soon as the checkout opens so it is awake when the customer pays. */
+    try { fetch(api('/healthz'), { mode: 'no-cors' }).catch(function () {}); } catch (e) { /* ignore */ }
+
     ensureContainers();
 
     var options = $('payment-options');

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AZIZ UTHMAN ELECTRONICS — CENTRAL CONFIGURATION
+   AZIZ COMPUTERS — CENTRAL CONFIGURATION
    --------------------------------------------------------------------------
    THIS IS THE ONLY FILE YOU NEED TO EDIT FOR BUSINESS DETAILS.
    Everything below feeds the header, footer, contact page, WhatsApp
@@ -11,7 +11,7 @@ const storeConfig = {
   /* ---- 1. BUSINESS IDENTITY ------------------------------------------- */
   businessName: 'Aziz Computers',
   legalName: 'Aziz Computers & Requisites Trading Co. L.L.C.',
-  tagline: ' AND REQUISITES TRADING CO · DUBAI ',
+  tagline: 'AND REQUISITES TRADING CO · DUBAI',
   shortDescription:
     'Computer hardware, components and accessories supplied to homes, offices and trade customers across the UAE.',
 
@@ -31,7 +31,7 @@ const storeConfig = {
     line2: 'BEHIND AL YOUSAF PERFUMES AL SOUQ AL KABEER BUR DUBAI',
     city: 'DUBAI',
     country: 'UNITED ARAB EMIRATES',
-    poBox: 'P.O. Box 00000'
+    poBox: ''   // not shown anywhere; add your real P.O. Box if you have one
   },
 
   /* Paste the "Embed a map" iframe SRC from Google Maps here.
@@ -42,17 +42,16 @@ const storeConfig = {
 
   /* ---- 3. OPENING HOURS ------------------------------------------------ */
   hours: [
-    { day: 'Saturday – Thursday', time: '10:00 AM – 06:00 PM' },
-    { day: 'Friday', time: '10:00 AM – 06:00 PM' },
-    { day: 'Public holidays & Sunday', time: 'Closed' }
+    { day: 'Monday – Saturday', time: '10:00 AM – 06:00 PM' },
+    { day: 'Sunday & public holidays', time: 'Closed' }
   ],
 
   /* ---- 4. SOCIAL LINKS (leave '' to hide the icon) --------------------- */
   social: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
+    instagram: '',   // paste your real profile URL here to show the icon
+    facebook: '',    // paste your real page URL here
     tiktok: '',
-    linkedin: 'https://linkedin.com/',
+    linkedin: '',    // paste your real company URL here
     x: ''
   },
 
@@ -69,18 +68,18 @@ const storeConfig = {
 
   /* Payment methods shown in the footer and on checkout.
      "online: false" means it is handled manually (COD, bank transfer, etc.)
-     "online: true" needs a payment gateway — see README section 8. */
+     "online: true" = paid on the site by card through Stripe (see README). */
   paymentMethods: [
-    { id: 'cod',      label: 'Cash on Delivery', note: 'Pay the driver in cash when your order arrives.', online: true, enabled: true },
-    { id: 'card',     label: 'Card Online (Visa / Mastercard)', note: 'BUY NOW PAY NOW', online: true, enabled: true },
-    { id: 'transfer', label: 'Bank Transfer',    note: 'We send account details on WhatsApp after you place the order.', online: true, enabled: true },
-    { id: 'store',    label: 'Pay at the Shop',  note: 'Reserve online and pay when you collect from Bur Dubai.', online: true, enabled: true },
-    { id: 'con',      label: 'Pay Online on Delivery', note: 'Punch machine available on delivery in Dubai and Sharjah.', online: true, enabled: true },
+    { id: 'cod',      label: 'Cash on Delivery', note: 'Pay the driver in cash when your order arrives.', online: false, enabled: true },
+    { id: 'card',     label: 'Card Online (Visa / Mastercard)', note: 'Pay securely now with Visa or Mastercard.', online: true, enabled: true },
+    { id: 'transfer', label: 'Bank Transfer',    note: 'We send account details on WhatsApp after you place the order.', online: false, enabled: true },
+    { id: 'store',    label: 'Pay at the Shop',  note: 'Reserve online and pay when you collect from Bur Dubai.', online: false, enabled: true },
+    { id: 'con',      label: 'Pay Online on Delivery', note: 'Card machine available on delivery in Dubai and Sharjah.', online: false, enabled: true },
     { id: 'tabby',    label: 'Tabby — 4 payments', note: 'Coming soon — gateway not connected yet.', online: true, enabled: false }
   ],
 
   /* Badges shown in the footer only (visual trust signals) */
-  paymentBadges: ['Cash on Delivery', 'Visa', 'Mastercard', 'Apple Pay', 'Tabby', 'Tamara', 'Bank Transfer'],
+  paymentBadges: ['Cash on Delivery', 'Visa', 'Mastercard', 'Bank Transfer'],
 
   /* ---- 6. THEMES AND COLOURS ------------------------------------------ */
   /* The site ships with two full themes and a toggle in the top bar.
@@ -155,7 +154,7 @@ const storeConfig = {
      Delete any slide you don't want, or add more — no limit beyond 10 shown. */
   heroCarouselInterval: 10000, // ms between automatic slide changes
   heroCarousel: [
-    { type: 'image', kicker: 'THIS WEEK', title: 'Gaming laptops Are Here', cta: 'Shop laptops',
+    { type: 'image', kicker: 'THIS WEEK', title: 'Gaming Laptops Are Here', cta: 'Shop laptops',
       href: 'shop.html?category=laptops', alt: 'Gaming laptop deal',
       src: 'assets/images/gaming-laptop-ad.jpg' },
     { type: 'image', kicker: 'DEAL OF THE WEEK', title: 'Up to 25% off graphics cards', cta: 'See the deals',
@@ -266,7 +265,7 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=500&q=70' },
   { slug: 'cases',          name: 'PC Cases',         group: 'Components',  icon: 'case',     featured: false,
     image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=500&q=70' },
-  { slug: 'gaming-pc',      name: 'Gaming Setups',     group: 'Components',  icon: 'cpu',      featured: true,
+  { slug: 'gaming-pc',      name: 'Gaming Setups',     group: 'Systems',     icon: 'cpu',      featured: true,
     image: 'https://images.unsplash.com/photo-1696710257827-75e2e5954059?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
   { slug: 'monitors',       name: 'Monitors',         group: 'Peripherals', icon: 'monitor',  featured: true,
     image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=70' },
@@ -274,9 +273,9 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=70' },
   { slug: 'mice',           name: 'Mice',             group: 'Peripherals', icon: 'mouse',    featured: false,
     image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=500&q=70' },
-  { slug: 'towers',        name: 'Desktop CPUs',      group: 'Systems',    icon: 'case',     featured: false,
+  { slug: 'towers',        name: 'Desktop Towers',    group: 'Systems',    icon: 'case',     featured: false,
     image: 'https://images.unsplash.com/photo-1755182528946-1dad8a79f44d?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-  { slug: 'mobile-workstation', name: 'Mobile WorkStation', group: 'Systems', icon: 'laptops',  featured: false,
+  { slug: 'mobile-workstation', name: 'Mobile Workstation', group: 'Systems', icon: 'laptop',  featured: false,
     image: 'https://sm.pcmag.com/pcmag_uk/guide/t/the-best-m/the-best-mobile-workstations-for-2026_heft.jpg' },
   { slug: 'docking-station',    name: 'Docking Station',      group: 'Systems', icon: 'desktop',     featured: true,
     image: 'assets/images/docking-station.jpg' }
@@ -288,7 +287,7 @@ const categories = [
 // Plain string array for product filtering logic — don't remove entries from
 // here without also removing them from brandLogos below.
 const brands = [
-  'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA',
+  'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA', 'ASRock', 'Palit', 'Sapphire',
   'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY',
 ];
 

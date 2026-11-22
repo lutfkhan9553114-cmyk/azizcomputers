@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returns &amp; refunds | Aziz Computers</title>
+<meta name="description" content="Return window, conditions and how refunds are paid at Aziz Computers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Sets the theme before the page paints, so there is no flash of the wrong
+   colours. The full logic lives in assets/js/app.js. */
+(function () {
+  try {
+    var t = localStorage.getItem('aziz.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Returns &amp; refunds</h1>
+      <p>How to return an item and how refunds work.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="prose">
+      <p>We want you to be happy with what you buy. If something is not right, here is how returns work.</p>
+
+      <h2>Return window</h2>
+      <p>You can ask to return an item within <b>7 days</b> of delivery or collection.</p>
+
+      <h2>Conditions</h2>
+      <ul>
+        <li>The item must be unused, in its original condition and original packaging, with all accessories, manuals and the invoice.</li>
+        <li>Items that have been installed, opened software, or products damaged after delivery may not be accepted for a change-of-mind return.</li>
+        <li>A faulty or wrong item is always handled under warranty or as a replacement/refund; contact us as soon as you notice the problem.</li>
+      </ul>
+
+      <h2>How to start a return</h2>
+      <p>Message us on WhatsApp or <a href="contact.html">contact us</a> with your order reference (for example AZ-XXXXXX) and the reason. We will tell you how to bring or send the item back.</p>
+
+      <h2>Refunds</h2>
+      <p>Once we have received and checked the item we refund the amount paid, using the same method where possible: card payments go back to the original card (your bank may take several business days to show it), and cash or bank-transfer orders are refunded by bank transfer. Original delivery charges are refunded only if the return is because of our error or a faulty item.</p>
+      <p style="margin-top:28px;color:var(--ink-3);font-size:13px">Last updated: 22 November 2026. Questions about this page? <a href="contact.html">Contact us</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+<script>Pages.simple("Returns & refunds", "Return window, conditions and how refunds are paid at Aziz Computers.");</script>
+</body>
+</html>

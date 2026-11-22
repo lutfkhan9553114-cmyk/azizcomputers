@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,14 +13,14 @@
 (function () {
   try {
     var t = localStorage.getItem('aziz.theme');
-    if (t !== 'light' && t !== 'dark') { t = 'dark'; }
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
     document.documentElement.setAttribute('data-theme', t);
-  } catch (e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
 })();
 </script>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4334465398018586"
-     crossorigin="anonymous"></script>
 
 <style>
 /* ===== Order success page — everything here is local to success.html ===== */
@@ -166,8 +166,8 @@
 <script>
 /* =====================  EDIT THESE  ===================================== */
 var SUCCESS_SETTINGS = {
-  /* your WhatsApp business line — digits only, country code first, no "+" */
-  whatsapp: '971522546945',
+  /* WhatsApp line: taken from config.js so there is only one number to maintain */
+  whatsapp: String(storeConfig.whatsapp),
 
   /* where server.js runs on Render (used to confirm the payment is real) */
   apiBase: 'https://azizcomputers.onrender.com',
@@ -264,7 +264,7 @@ var SUCCESS_SETTINGS = {
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (r) {
         if (r.ok && (r.d.paid || r.d.processing)) {
-          var order = { paid: !!r.d.paid, processing: !!r.d.processing, ref: r.d.ref, total: r.d.total, currency: r.d.currency, at: Date.now() };
+          var order = { paid: !!r.d.paid, processing: !!r.d.processing, ref: r.d.ref, total: r.d.total, currency: r.d.currency, at: r.d.at || Date.now() };
           try { sessionStorage.setItem(key, JSON.stringify(order)); } catch (e) {}
           show(order);
         } else {

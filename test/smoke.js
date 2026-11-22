@@ -1,0 +1,179 @@
+/* Smoke tests for the backend and the catalogue. No network, no real Stripe.
+   Run:  npm test   (or  node test/smoke.js) */
+
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const { createApp, readConst } = require('../server.js');
+
+const root = path.join(__dirname, '..');
+let passed = 0;
+const quiet = { log() {}, error() {}, warn() {} };
+function ok(name, fn) {
+  return Promise.resolve().then(fn).then(
+    () => { passed++; console.log('  ✓ ' + name); },
+    (e) => { console.error('  ✗ ' + name + '\n    ' + (e && e.message)); process.exitCode = 1; }
+  );
+}
+
+/* a stand-in for the Stripe SDK */
+const created = [];
+const fakeStripe = {
+  paymentIntents: {
+    async create(params) { created.push(params); return { id: 'pi_test123', client_secret: 'pi_test123_secret_x', ...params }; },
+    async retrieve(id) {
+      return { id, status: 'succeeded', amount: 12345, currency: 'aed', created: 1790000000, metadata: { ref: 'AZ-TEST01' } };
+    }
+  },
+  webhooks: {
+    constructEvent(body, sig, secret) {
+      if (sig !== 'good-signature' || secret !== 'whsec_test') { throw new Error('bad signature'); }
+      return JSON.parse(body.toString('utf8'));
+    }
+  }
+};
+
+(async () => {
+  const config = readConst(fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8'), 'storeConfig');
+  const products = readConst(fs.readFileSync(path.join(root, 'assets/js/products.js'), 'utf8'), 'products');
+  const categories = readConst(fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8'), 'categories');
+  const brands = readConst(fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8'), 'brands');
+
+  console.log('Catalogue');
+  await ok('products.js is readable by the server (template strings and all)', () => assert(products.length > 200));
+  await ok('no sale price that is >= the normal price', () => {
+    const bad = products.filter((p) => p.salePrice != null && p.salePrice >= p.price).map((p) => p.id);
+    assert.deepStrictEqual(bad, []);
+  });
+  await ok('ids, slugs and SKUs are unique', () => {
+    ['id', 'slug', 'sku'].forEach((k) => {
+      const seen = new Set();
+      products.forEach((p) => { assert(!seen.has(p[k]), 'duplicate ' + k + ': ' + p[k]); seen.add(p[k]); });
+    });
+  });
+  await ok('every product has a known category', () => {
+    const slugs = new Set(categories.map((c) => c.slug));
+    products.forEach((p) => assert(slugs.has(p.category), p.id + ' -> ' + p.category));
+  });
+  await ok('every product brand is in the brands list', () => {
+    const bad = products.filter((p) => brands.indexOf(p.brand) === -1).map((p) => p.id + ':' + p.brand);
+    assert.deepStrictEqual(bad, []);
+  });
+  await ok('no price under AED 50 is on sale in stock (catches test prices)', () => {
+    const bad = products.filter((p) => p.stock > 0 && p.price < 50).map((p) => p.id);
+    assert.deepStrictEqual(bad, []);
+  });
+  await ok('local images referenced by products exist', () => {
+    products.flatMap((p) => p.images).filter((i) => !/^https?:/.test(i))
+      .forEach((i) => assert(fs.existsSync(path.join(root, i)), 'missing ' + i));
+  });
+
+  console.log('Server');
+  const notifications = [];
+  const fakeFetch = async (url, opts) => { notifications.push({ url, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };
+  const app = createApp({
+    stripe: fakeStripe, rootDir: root, log: quiet, fetch: fakeFetch,
+    env: { STRIPE_WEBHOOK_SECRET: 'whsec_test', NOTIFY_WEBHOOK_URL: 'https://hooks.example/test', NODE_ENV: 'test' }
+  });
+  const server = await new Promise((r) => { const s = app.listen(0, () => r(s)); });
+  const base = 'http://127.0.0.1:' + server.address().port;
+  const post = (p, body, headers) => fetch(base + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, headers), body: typeof body === 'string' ? body : JSON.stringify(body) });
+  const customer = { name: 'Test Customer', phone: '0501234567', email: 'a@b.co', address: 'Building 1, Street 2, Bur Dubai', city: 'Dubai', notes: '' };
+
+  const cheap = products.filter((p) => p.stock > 0).sort((a, b) => a.price - b.price)[0];
+  const priceOf = (p) => (p.salePrice != null && p.salePrice < p.price ? p.salePrice : p.price);
+
+  await ok('health check answers', async () => { assert.strictEqual((await fetch(base + '/healthz')).status, 200); });
+
+  await ok('card total = goods + delivery, with NO extra VAT on top', async () => {
+    const r = await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 1 }], customer });
+    const d = await r.json();
+    assert.strictEqual(r.status, 200, JSON.stringify(d));
+    const goods = priceOf(cheap);
+    const delivery = goods >= config.freeDeliveryOver ? 0 : config.deliveryFee;
+    assert.strictEqual(d.amount, goods + delivery);
+    const last = created[created.length - 1];
+    assert.strictEqual(last.amount, Math.round((goods + delivery) * 100));
+    const vat = Math.round((goods + delivery) * 100 * 0.05 / 1.05) / 100;
+    assert.strictEqual(Number(last.metadata.vat), vat);
+  });
+
+  await ok('server total matches the browser formula for several carts', async () => {
+    const pick = products.filter((p) => p.stock > 0);
+    for (const n of [1, 3, 7]) {
+      const items = pick.slice(n * 5, n * 5 + 2).map((p) => ({ id: p.id, qty: 2 }));
+      const r = await post('/api/create-payment-intent', { items, customer });
+      const d = await r.json();
+      const sub = items.reduce((s, it) => s + priceOf(products.find((p) => p.id === it.id)) * it.qty, 0);
+      const delivery = sub >= config.freeDeliveryOver ? 0 : config.deliveryFee;
+      assert.strictEqual(d.amount, Math.round((sub + delivery) * 100) / 100);
+    }
+  });
+
+  await ok('a long cart keeps every line item (metadata is split, not cut off)', async () => {
+    const items = products.filter((p) => p.stock > 0).slice(0, 30).map((p) => ({ id: p.id, qty: 1 }));
+    const r = await post('/api/create-payment-intent', { items, customer });
+    assert.strictEqual(r.status, 200);
+    const m = created[created.length - 1].metadata;
+    const joined = Object.keys(m).filter((k) => /^items(_\d+)?$/.test(k)).map((k) => m[k]).join('; ');
+    assert.strictEqual(joined.split('; ').length, 30);
+    Object.keys(m).forEach((k) => assert(String(m[k]).length <= 500, k + ' too long'));
+  });
+
+  await ok('out-of-stock item is refused', async () => {
+    const oos = products.find((p) => p.stock <= 0);
+    if (!oos) { return; }
+    const r = await post('/api/create-payment-intent', { items: [{ id: oos.id, qty: 1 }], customer });
+    assert.strictEqual(r.status, 400);
+  });
+  await ok('unknown product, bad quantity and bad details are refused', async () => {
+    assert.strictEqual((await post('/api/create-payment-intent', { items: [{ id: 'nope', qty: 1 }], customer })).status, 400);
+    assert.strictEqual((await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 0 }], customer })).status, 400);
+    assert.strictEqual((await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 1 }], customer: { name: 'x' } })).status, 400);
+    assert.strictEqual((await post('/api/create-payment-intent', '{not json')).status, 400);
+  });
+
+  await ok('verify-payment returns the real payment time', async () => {
+    const d = await (await fetch(base + '/api/verify-payment?payment_intent=pi_abc123')).json();
+    assert.strictEqual(d.paid, true);
+    assert.strictEqual(d.at, 1790000000 * 1000);
+    assert.strictEqual((await fetch(base + '/api/verify-payment?payment_intent=bad')).status, 400);
+  });
+
+  await ok('webhook: bad signature is rejected', async () => {
+    assert.strictEqual((await post('/api/stripe-webhook', '{}', { 'stripe-signature': 'nope' })).status, 400);
+  });
+  await ok('webhook: paid order sends a notification with the customer details', async () => {
+    const event = { id: 'evt_1', type: 'payment_intent.succeeded', data: { object: {
+      id: 'pi_x', amount: 52500, currency: 'aed',
+      metadata: { ref: 'AZ-ABC123', name: 'Ali', phone: '0501112222', address: 'Tower 1', city: 'Dubai', items: 'SKU1 x2', vat: '25.00', subtotal: '500.00', delivery: '0.00' } } } };
+    const r = await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' });
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(notifications.length, 1);
+    assert(/AZ-ABC123/.test(notifications[0].body.text) && /0501112222/.test(notifications[0].body.text) && /525\.00 AED/.test(notifications[0].body.text));
+    await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' });
+    assert.strictEqual(notifications.length, 1, 'a retried event must not notify twice');
+  });
+
+  await ok('private files are not served', async () => {
+    for (const p of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/.env', '/.git/config', '/test/smoke.js', '/tools/generate-sitemap.js']) {
+      assert.strictEqual((await fetch(base + p)).status, 404, p);
+    }
+  });
+  await ok('site pages are served', async () => {
+    for (const p of ['/index.html', '/checkout.html', '/privacy.html', '/terms.html', '/returns.html', '/assets/js/products.js']) {
+      assert.strictEqual((await fetch(base + p)).status, 200, p);
+    }
+  });
+
+  server.close();
+  const noSecret = createApp({ stripe: fakeStripe, rootDir: root, log: quiet, env: {} });
+  const s2 = await new Promise((r) => { const s = noSecret.listen(0, () => r(s)); });
+  await ok('webhook without STRIPE_WEBHOOK_SECRET answers 503', async () => {
+    const r = await fetch('http://127.0.0.1:' + s2.address().port + '/api/stripe-webhook', { method: 'POST', body: '{}' });
+    assert.strictEqual(r.status, 503);
+  });
+  s2.close();
+
+  console.log('\n' + passed + ' checks passed' + (process.exitCode ? ', some FAILED' : '.'));
+})();

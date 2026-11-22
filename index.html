@@ -13,8 +13,8 @@
   /* Sets the theme before the page paints to eliminate flash */
   (function () {
     try {
-      var savedTheme = localStorage.getItem('aziz_theme');
-      if (savedTheme) {
+      var savedTheme = localStorage.getItem('aziz.theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', savedTheme);
       } else {
         var systemWantsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -79,7 +79,7 @@
         <div>
           <div class="rule-gold"></div>
           <h2>Shop by category</h2>
-          <p>Sixteen departments, from full systems down to a single cable.</p>
+          <p>From full systems down to a single component.</p>
         </div>
         <a class="link-more" href="shop.html">Browse everything</a>
       </div>

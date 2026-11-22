@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms &amp; conditions | Aziz Computers</title>
+<meta name="description" content="The terms that apply when you buy from Aziz Computers: prices, VAT, orders, payment, delivery and warranty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Sets the theme before the page paints, so there is no flash of the wrong
+   colours. The full logic lives in assets/js/app.js. */
+(function () {
+  try {
+    var t = localStorage.getItem('aziz.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="page-head">
+    <div class="wrap">
+      <h1>Terms &amp; conditions</h1>
+      <p>The basics of buying from us, in plain language.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="prose">
+      <p>By placing an order on this website you agree to these terms. The seller is Aziz Computers &amp; Requisites Trading Co. L.L.C. (&ldquo;we&rdquo;, &ldquo;us&rdquo;), Office 65, Floor 03, Al Ashram Building, Al Souq Al Kabeer, Bur Dubai, United Arab Emirates.</p>
+
+      <h2>Prices and VAT</h2>
+      <p>All prices are in UAE dirhams (AED) and <b>include 5% VAT</b>. The total you pay is the price of the items plus the delivery charge shown at checkout; VAT is already inside it. Delivery is free on orders at or above the free-delivery amount shown on the site.</p>
+
+      <h2>Orders and availability</h2>
+      <p>An order is accepted when we confirm it to you (for card payments, when the payment succeeds and we send confirmation). If an item turns out to be unavailable or a price was listed in error, we will contact you and you may choose a replacement or a full refund.</p>
+
+      <h2>Payment</h2>
+      <p>You can pay by card online (Visa / Mastercard, processed by Stripe), cash on delivery, bank transfer, card machine on delivery where offered, or at the shop. For bank transfer orders we send our account details on WhatsApp and prepare the order once payment is received.</p>
+
+      <h2>Delivery</h2>
+      <p>Delivery times shown on the site are estimates: same-day in Dubai for orders placed before the cut-off time, and 1&ndash;2 days elsewhere in the UAE. Please make sure someone can receive the order and sign for it. Risk passes to you on delivery.</p>
+
+      <h2>Warranty</h2>
+      <p>Products carry the manufacturer&rsquo;s warranty (or the warranty stated on the product page). Warranty claims can be made at our shop. Warranty does not cover damage caused by misuse, liquids, unauthorised repair or accidents.</p>
+
+      <h2>Returns</h2>
+      <p>See our <a href="returns.html">Returns &amp; refunds</a> page.</p>
+
+      <h2>Liability</h2>
+      <p>Nothing in these terms limits any right you have under UAE consumer protection law. Subject to that, our liability for an order is limited to the amount you paid for it.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the United Arab Emirates as applied in the Emirate of Dubai.</p>
+      <p style="margin-top:28px;color:var(--ink-3);font-size:13px">Last updated: 22 November 2026. Questions about this page? <a href="contact.html">Contact us</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/products.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages.js"></script>
+<script>Pages.simple("Terms & conditions", "The terms that apply when you buy from Aziz Computers.");</script>
+</body>
+</html>

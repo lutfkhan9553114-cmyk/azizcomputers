@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout | Aziz Uthman Electronics</title>
-<meta name="description" content="Complete your order. Cash on delivery, card on delivery, bank transfer or collection from our Dubai shop.">
+<title>Checkout | Aziz Computers</title>
+<meta name="description" content="Complete your order. Pay by card online, cash on delivery, bank transfer or collect from our Dubai shop.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +23,7 @@
 })();
 </script>
 <link rel="stylesheet" href="assets/css/styles.css">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4334465398018586"
-     crossorigin="anonymous"></script>
+<!-- No ads on the payment page: they distract from checkout and hurt customer trust. -->
 <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
@@ -35,7 +34,7 @@
   <div class="page-head">
     <div class="wrap">
       <h1>Checkout</h1>
-      <p>Fill in your delivery details. We confirm every order on WhatsApp before it is dispatched — nothing is charged on this page.</p>
+      <p>Enter your delivery details and choose how to pay. Card payments are taken securely online; for every other method we confirm your order on WhatsApp before it is dispatched.</p>
     </div>
   </div>
 
@@ -93,30 +92,29 @@
           </div>
         </div>
 
-<div class="panel">
+        <div class="panel">
           <h2>Payment method</h2>
           <p class="panel-sub">Choose how you would like to pay.</p>
-          
+
           <div class="pay-options" id="payment-options"></div>
 
-          <!-- ========================================== -->
-          <!-- NEW: Stripe Card Element Container         -->
-          <!-- ========================================== -->
-          <div id="stripe-payment-container" style="margin-top: 20px; display: none; padding: 15px; border: 1px solid var(--border-color, #ccc); border-radius: 8px;">
-            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Enter Credit / Debit Card Details</label>
-            <!-- Stripe.js will inject the card input here -->
+          <!-- Stripe card form: shown only when "Card Online" is selected -->
+          <div id="stripe-payment-container" style="margin-top: 20px; display: none; padding: 15px; border: 1px solid var(--line, #ccc); border-radius: 8px;">
+            <label style="display: block; font-weight: 600; margin-bottom: 8px;">Enter credit / debit card details</label>
             <div id="payment-element"></div>
-            <div id="payment-message" style="color: red; font-size: 14px; margin-top: 8px;"></div>
+            <div id="payment-message" role="alert" style="color: red; font-size: 14px; margin-top: 8px;"></div>
           </div>
-          <!-- ========================================== -->
 
           <div class="note" style="margin-top:16px">
-            Pressing the button below places your order. Online card payments are processed securely via Stripe.
+            Pressing the button below places your order. Card payments are processed securely by Stripe — we never see or store your card number.
           </div>
 
-          <!-- Dynamic button that changes depending on whether they pick WhatsApp or Online Card Payment -->
+          <!-- The label and colour change automatically when you pick Card Online -->
           <button class="btn btn-block" type="button" id="place-order" style="margin-top:18px">Place order on WhatsApp</button>
         </div>
+      </div>
+
+      <aside class="panel summary" id="order-summary" aria-label="Order summary"></aside>
 
     </div>
   </div>
