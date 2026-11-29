@@ -2,7 +2,7 @@
 
 ## Payments and server
 - **Card payments fixed:** `server.js` could not read `products.js` (template-string descriptions), so every card attempt failed. It now loads the data files in an isolated VM context.
-- **VAT:** prices include 5% VAT everywhere. Customers are no longer charged VAT on top. Site and server use the same formula.
+- **VAT (updated 29 Nov):** product prices are WITHOUT VAT. The cart, checkout, WhatsApp message and card payment add 5% VAT on top of items + delivery, shown as a separate "VAT (5%)" line. Site and server use the same whole-fils rule, so the totals always match.
 - **Order alerts:** new Stripe webhook `/api/stripe-webhook` + email (Resend) / Slack-Discord webhook notification with customer details. Needs `STRIPE_WEBHOOK_SECRET` (README section 4).
 - Long carts no longer lose line items in Stripe metadata; real payment time is returned; rate-limit memory is bounded; README/server/package files and `.md` files are not served; JSON errors; security headers.
 - Checkout wakes the Render server early (free plan cold start).

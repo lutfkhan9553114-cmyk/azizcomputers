@@ -15,7 +15,7 @@
    1. Customer picks "Card Online" -> the card form appears.
    2. They press the pay button -> the delivery form is checked, then the
       server is sent ONLY product ids, quantities and delivery details. The
-      server works out the price (goods + delivery + 5% VAT) from products.js.
+      server works out the price (goods + delivery + VAT on top) from products.js.
    3. Stripe confirms the card. If the bank asks for 3-D Secure the customer
       is sent there and returned to this page, which confirms the payment with
       the server and shows the receipt screen.

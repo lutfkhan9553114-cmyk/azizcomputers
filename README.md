@@ -32,8 +32,9 @@ Static pages also work by just opening `index.html`, but card payments need the 
 
 ## 2. Prices, VAT and delivery
 
-Every price in `products.js` is in AED and **includes 5% VAT**. The customer pays
-`items + delivery`; the VAT line is shown as "Includes VAT (5%)" and is never added on top.
+Every price in `products.js` is in AED and **excludes VAT**. The cart and checkout add
+`vatRate` (5%) on top of `items + delivery` and show it as a separate "VAT (5%)" line; the total is
+`items + delivery + VAT`.
 The browser (`app.js`) and the server (`server.js`) use the same rule, and the server
 always recalculates the total itself — it only trusts product ids and quantities from the browser.
 

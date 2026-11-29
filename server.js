@@ -67,8 +67,8 @@ function createApp(options) {
     return cache;
   }
 
-  /* Prices in products.js INCLUDE 5% VAT (the site says so everywhere), so the
-     customer pays subtotal + delivery. VAT is only reported as "of which". */
+  /* Prices in products.js EXCLUDE VAT. VAT (vatRate in config.js) is added on
+     top of goods + delivery, in whole fils — the browser (app.js) does the same. */
   function quote(items) {
     const { products, config } = siteData();
     const merged = {};
@@ -96,9 +96,10 @@ function createApp(options) {
 
     const freeOver = Math.round(Number(config.freeDeliveryOver) * 100);
     const deliveryFils = subtotalFils >= freeOver ? 0 : Math.round((Number(config.deliveryFee) || 0) * 100);
-    const totalFils = subtotalFils + deliveryFils;
     const rate = Number(config.vatRate) || 0;
-    const vatFils = rate > 0 ? Math.round(totalFils * rate / (1 + rate)) : 0;
+    const baseFils = subtotalFils + deliveryFils;
+    const vatFils = rate > 0 ? Math.round(baseFils * rate) : 0;
+    const totalFils = baseFils + vatFils;
     return {
       currency: String(config.currency || 'AED').toLowerCase(),
       subtotalFils, deliveryFils, vatFils, totalFils,
@@ -159,7 +160,7 @@ function createApp(options) {
     const total = ((pi.amount || 0) / 100).toFixed(2) + ' ' + String(pi.currency || '').toUpperCase();
     return [
       'NEW PAID ORDER ' + (m.ref || pi.id),
-      'Amount: ' + total + ' (paid by card, includes VAT ' + (m.vat || '0.00') + ')',
+      'Amount: ' + total + ' (paid by card, incl. VAT ' + (m.vat || '0.00') + ')',
       'Items: ' + (items || '—'),
       'Subtotal ' + (m.subtotal || '—') + ' · Delivery ' + (m.delivery || '—'),
       '',

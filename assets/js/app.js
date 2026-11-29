@@ -397,23 +397,25 @@ var App = (function () {
       return sub >= storeConfig.freeDeliveryOver ? 0 : storeConfig.deliveryFee;
     },
 
-    /* Prices already INCLUDE VAT, so VAT is never added on top. The VAT
-       portion is the share of the total that is tax: total x rate / (1 + rate),
-       to the nearest fils. server.js uses the same rule. Set vatRate to 0 in
-       config.js to hide the VAT line. */
+    /* Prices in products.js are EXCLUDING VAT. VAT is ADDED ON TOP of the
+       goods plus delivery, rounded to the nearest fils. server.js uses exactly
+       the same rule (in whole fils). The rate comes from vatRate in config.js;
+       set it to 0 to switch VAT off. */
     vatPortion: function () {
       var rate = storeConfig.vatRate || 0;
       if (!rate) { return 0; }
-      var gross = Cart.subtotal() + Cart.delivery();
-      return Math.round(gross * rate / (1 + rate) * 100) / 100;
+      var baseFils = Math.round((Cart.subtotal() + Cart.delivery()) * 100);
+      return Math.round(baseFils * rate) / 100;
     },
 
-    /* grand total = goods + delivery (VAT is already inside both) */
-    total: function () { return Cart.subtotal() + Cart.delivery(); },
+    /* grand total = goods + delivery + VAT, in whole fils */
+    total: function () {
+      return Math.round((Cart.subtotal() + Cart.delivery()) * 100 + Cart.vatPortion() * 100) / 100;
+    },
 
-    /* "Includes VAT (5%)" for labels, whatever the rate in config.js is */
+    /* "VAT (5%)" for labels, whatever the rate in config.js is */
     vatLabel: function () {
-      return 'Includes VAT (' + (Math.round((storeConfig.vatRate || 0) * 10000) / 100) + '%)';
+      return 'VAT (' + (Math.round((storeConfig.vatRate || 0) * 10000) / 100) + '%)';
     },
 
     detailed: function () {
@@ -463,8 +465,8 @@ var App = (function () {
       lines.push('Subtotal: ' + money(Cart.subtotal()));
       if (Cart.savings() > 0) { lines.push('You save: ' + money(Cart.savings())); }
       lines.push('Delivery: ' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())));
-      lines.push('*Total (incl. VAT): ' + money(Cart.total()) + '*');
       if (Cart.vatPortion() > 0) { lines.push(Cart.vatLabel() + ': ' + money(Cart.vatPortion())); }
+      lines.push('*Total (incl. VAT): ' + money(Cart.total()) + '*');
 
       if (details) {
         lines.push('');
@@ -1107,8 +1109,8 @@ var App = (function () {
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
         (savings > 0 ? '<div class="trow" style="color:var(--success)"><span>Discount saved</span><span>−' + money(savings) + '</span></div>' : '') +
         '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? (Cart.subtotal() > 0 ? 'Free' : money(0)) : money(Cart.delivery())) + '</span></div>' +
-        '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>' +
-        (Cart.vatPortion() > 0 ? '<div class="trow" style="font-size:12px;color:var(--ink-3)"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '');
+        (Cart.vatPortion() > 0 ? '<div class="trow"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '') +
+        '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>';
 
       var checkout = document.getElementById('cart-checkout');
       var wa = document.getElementById('cart-whatsapp');

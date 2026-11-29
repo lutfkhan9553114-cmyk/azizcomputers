@@ -1,0 +1,184 @@
+# Aziz Computers — "Where do I edit this?" guide
+
+How to use: find what you want to change in the list, open the file named, change the text, save, then follow section 0 to publish.
+Line numbers are approximate (they shift when you add lines). Search for the **bold word** with Ctrl+F instead.
+
+---
+
+## 0. How to publish any change
+
+1. Open the project folder in VS Code (or Notepad).
+2. Edit the file, save it.
+3. (Optional) Test on your computer: `npm start`, open http://localhost:4242
+4. Upload to GitHub: `git add .` → `git commit -m "describe change"` → `git push`
+   (or drag the changed files in the GitHub website: Add file → Upload files).
+5. Wait 1–2 minutes, then refresh the site with Ctrl+F5.
+
+Always edit **text between quote marks** only. Don't delete commas, quotes or brackets. Run `npm test` after editing products: it tells you if you broke something.
+
+---
+
+## 1. Business details → `assets/js/config.js` (top of the file)
+
+| What you want to change | Search for | Notes |
+|---|---|---|
+| Shop name in header | **businessName** | |
+| Legal name (footer, policies) | **legalName** | |
+| Small line under the name | **tagline** | |
+| Logo / favicon | **logo**, **favicon** | Replace the picture in `assets/images/` with the same file name, or change the path |
+| Phone shown on the site | **phone** | e.g. `+971 52 913 5474` |
+| Phone for tap-to-call | **phoneDial** | No spaces |
+| WhatsApp number | **whatsapp** | Digits only, with country code, no `+`. This one number is used everywhere (header button, checkout, success page) |
+| Email shown | **email** | |
+| Address lines | **address** → line1, line2, city, poBox | Leave `poBox` empty to hide it |
+| Map on the Contact page | **googleMapsEmbed** | Google Maps → Share → Embed a map → copy only the `src="..."` value |
+| "Open in Google Maps" link | **googleMapsUrl** | |
+| **Opening hours** | **hours** | Each line: `{ day: '...', time: '...' }`. Add or delete lines freely. Example: `{ day: 'Friday', time: '2:00 PM – 6:00 PM' }` |
+| Social media icons | **social** | Paste full URLs. Empty `''` hides the icon |
+
+## 2. Money, delivery, VAT → `assets/js/config.js` (section 5)
+
+| Change | Search for |
+|---|---|
+| Delivery fee (AED) | **deliveryFee** |
+| Free delivery above (AED) | **freeDeliveryOver** (the top bar updates by itself) |
+| Minimum order | **minimumOrder** |
+| Delivery time sentence | **deliveryTime** |
+| Return days | **returnWindowDays** (also change "7 days" in `returns.html`) |
+| VAT rate | **vatRate** (0.05 = 5%). Prices in `products.js` are **without** VAT; the cart adds this rate on top. Set to `0` to turn VAT off |
+| Payment methods on/off | **paymentMethods** → set `enabled: true` or `false` for each |
+| Payment method wording | same place: `label` and `note` |
+| Logos in footer | **paymentBadges** |
+
+> If you change delivery fee, free-delivery limit or VAT, the website **and** the card payment server both pick it up automatically (the server reads this same file). Push the change to GitHub and Render redeploys.
+
+## 3. Homepage text and look
+
+| Change | File | Search for |
+|---|---|---|
+| Big headline "Components you can hold…" and paragraph | `index.html` | **hero-eyebrow** (about line 44–46) |
+| Hero buttons | `index.html` | **hero-actions** |
+| The 3 small boxes (Delivery / Payment / Warranty) | `index.html` | **hero-stats** |
+| Section titles ("Shop by category", "On offer now"…) | `index.html` | the `<h2>` tags |
+| Same-day delivery cut-off ("Order before 4 PM") and the 4 selling points | `assets/js/config.js` | **usps** — also change "cut-off" wording in `terms.html` |
+| Top slideshow slides (picture, title, button, link) | `assets/js/config.js` | **heroCarousel** — copy one `{ ... }` line to add a slide, delete one to remove |
+| Slide speed | `assets/js/config.js` | **heroCarouselInterval** (milliseconds, 10000 = 10 s) |
+| Banners under the slideshow | `assets/js/config.js` | **adBannersHero** (positions: left / mid / right) |
+| Text panels at the sides | `assets/js/config.js` | **adSideText** (set to `null` to remove) |
+| Video card in "Picked by our counter staff" | `assets/js/config.js` | **featuredVideoAd** |
+| Banner above "On offer" / "Just landed" | `assets/js/config.js` | **dealsAd**, **newArrivalsAd** |
+| Colours (blue light theme, gold dark theme) | `assets/js/config.js` | **theme** → accent, accentDeep, gradient |
+| Default light/dark, hide the toggle | `assets/js/config.js` | **defaultTheme**, **showThemeToggle** |
+| Fonts, spacing, detailed styling | `assets/css/styles.css` | search the class name |
+
+**Adding your own banner picture:** put the file in `assets/images/ADs/`, then in `config.js` set `src: 'assets/images/ADs/your-file.jpg'`. Keep images under ~300 KB (use squoosh.app to shrink them). Videos: keep under ~3 MB, use .mp4.
+
+## 4. Products → `assets/js/products.js`
+
+Each product is one block between `{` and `},`. Copy an existing block to add a product.
+
+| Field | Meaning |
+|---|---|
+| **id** | Unique, no spaces (e.g. `lap-099`) |
+| **name** | Full title |
+| **slug** | Unique web address word, lowercase with dashes |
+| **brand** | Must exist in the `brands` list in `config.js` |
+| **category** | Must match a `slug` in the `categories` list in `config.js` |
+| **price** | Normal price in AED, **without VAT** (5% is added in the cart) |
+| **salePrice** | A **lower** price, or `null` for no sale. Never equal or higher than price |
+| **images** | `['assets/images/products/photo.jpg']` — first one is the main picture |
+| **shortDescription / description** | Text on the product page. Descriptions use backticks `` ` `` — keep them |
+| **specifications** | The spec table on the product page |
+| **stock** | How many you have. `0` = "Out of stock", can't be bought. **Does not go down automatically** — change it yourself |
+| **sku** | Your stock code, unique |
+| **featured** | `true` shows it in "Picked by our counter staff" (8 shown) |
+| **newProduct** | `true` shows it in "Just landed" (keep to a few) |
+| **tags** | Search words |
+
+Daily jobs:
+- **Change a price:** find the product (Ctrl+F the name or sku) → edit `price`.
+- **Put on sale:** set `salePrice` lower than `price`. Remove sale: `salePrice: null`.
+- **Mark sold out:** `stock: 0`.
+- **Remove a product:** delete its whole `{ ... },` block.
+- **Product `aio-001`:** still needs its real price and stock (it's set to 0 stock).
+
+After any product change: run `npm test` (checks mistakes) and `npm run sitemap` (updates Google's list of pages), then publish.
+
+## 5. Categories and brands → `assets/js/config.js` (bottom)
+
+- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically.
+- **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products.
+- **brandLogos** — the logo picture shown for each brand.
+
+## 6. Pages with their own text
+
+| Page | File | What to edit |
+|---|---|---|
+| About us | `about.html` | The text inside the `<p>` / `<h2>` tags |
+| Contact page text | `contact.html` | Text inside tags; phone, email, hours come from `config.js` |
+| Privacy policy | `privacy.html` | Text. Please have a lawyer check it |
+| Terms & conditions | `terms.html` | Text (mentions 5% VAT, delivery, warranty) |
+| Returns & refunds | `returns.html` | Text (7-day window) |
+| "Page not found" | `404.html` | Text |
+| Order confirmed page | `success.html` | Text; WhatsApp number comes from `config.js` |
+| Checkout page wording | `checkout.html` | Text above/below the form |
+| Footer links and text, top bar ("Same-day in Dubai…") | `assets/js/app.js` | Search **site-footer** or **Free delivery over** |
+
+Not sure where a sentence lives? Search the whole folder for a few of its words (VS Code: Ctrl+Shift+F).
+
+## 7. Google / SEO
+
+| Change | Where |
+|---|---|
+| Website address | `config.js` → **siteUrl** |
+| Default Google description | `config.js` → **defaultMetaDescription** |
+| Page title/description of a page | `<title>` and `<meta name="description">` at top of its `.html` file |
+| List of pages for Google | run `npm run sitemap` (rebuilds `sitemap.xml`) |
+| Block pages from Google | `robots.txt` |
+| Your domain name | `CNAME` file (one line) |
+
+## 8. Card payments (Stripe) and order alerts
+
+| Setting | Where | Notes |
+|---|---|---|
+| Secret key `sk_live_...` | **Render → your service → Environment** → `STRIPE_SECRET_KEY` | Never put it in a file or GitHub |
+| Public key `pk_live_...` | `assets/js/stripe-integration.js` → **STRIPE_PUBLISHABLE_KEY** | Safe to be public |
+| Backend address | same file → **API_BASE** (currently `https://azizcomputers.onrender.com`) | Change only if you move the server |
+| Order alert secret | Render → Environment → `STRIPE_WEBHOOK_SECRET` (`whsec_...`) | Create it in Stripe → Developers → Webhooks → endpoint `https://azizcomputers.onrender.com/api/stripe-webhook`, event `payment_intent.succeeded` |
+| Email alerts for each order | Render → Environment → `RESEND_API_KEY`, `NOTIFY_EMAIL`, `NOTIFY_FROM` | Free account at resend.com |
+| Slack/Discord alert | Render → Environment → `NOTIFY_WEBHOOK_URL` | |
+| Extra website addresses allowed | Render → Environment → `ALLOWED_ORIGINS` | Comma separated |
+
+After changing environment variables, Render restarts the server by itself.
+
+## 9. Images
+
+| Image type | Folder | Notes |
+|---|---|---|
+| Product photos | `assets/images/products/` | Name each file clearly, use in `images: [...]` |
+| Banners | `assets/images/ADs/` | |
+| Brand logos | `assets/images/brands/` | |
+| Logo, favicon | `assets/images/logo.png`, `favicon.png` | |
+| Videos | `assets/videos/` | |
+
+To copy all product pictures that load from other websites into your own folder, run `node tools/localize-images.js` (needs internet, only for images you may use).
+
+## 10. Quick problem solver
+
+| Problem | Check |
+|---|---|
+| My change doesn't show | Did you push to GitHub? Press Ctrl+F5. Wait 2 minutes |
+| Whole site is blank | A comma, quote or bracket was deleted. Undo in the editor (Ctrl+Z), or run `npm test` |
+| Card payment says "could not start" | Render → Logs. Check `STRIPE_SECRET_KEY` is set; the first request after idle can take ~60 s |
+| Paid order but no alert | Webhook not set up (section 8); check Stripe → Webhooks for failed deliveries |
+| Product missing from shop | Its `category` or `brand` name has a typo; `stock` is 0; or a missing comma |
+| Total looks different from server | Delivery fee / free-delivery limit / VAT are only in `config.js` — don't write them in other files |
+
+## 11. Never edit / never upload
+
+- `server.js` — only change if you know Node.
+- `node_modules/` and `.env` — never upload to GitHub.
+- `package-lock.json` — generated.
+
+---
+Also see `README.md` (technical overview) and `CHANGES.md` (what was changed in the last update).

@@ -58,8 +58,8 @@ const storeConfig = {
   /* ---- 5. COMMERCE SETTINGS ------------------------------------------- */
   currency: 'AED',
   currencyLocale: 'en-AE',
-  vatRate: 0.05,                 // UAE VAT 5% — prices below are VAT-inclusive
-  vatIncludedInPrices: false,
+  vatRate: 0.05,                 // UAE VAT 5% — ADDED on top of prices in the cart / checkout
+  vatIncludedInPrices: false,    // product prices in products.js are WITHOUT VAT
   deliveryFee: 25,               // AED, flat rate
   freeDeliveryOver: 500,         // AED, subtotal above which delivery is free
   minimumOrder: 0,
@@ -311,8 +311,5 @@ const brandLogos = {
   'Samsung': 'assets/images/brands/samsung.svg',
   'Zotac': 'assets/images/brands/zotac.svg',
   'Gigabyte': 'assets/images/brands/gigabyte.svg',
-  'PNY': 'assets/images/brands/pny.svg',
-  'ASRock':  'assets/images/brands/asrock.svg',
-  'Palit': 'assets/images/brands/palit.svg',
-  'Sapphire': 'assets/images/brands/sapphire.svg'
+  'PNY': 'assets/images/brands/pny.svg' 
 };

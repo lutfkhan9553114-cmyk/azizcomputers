@@ -85,17 +85,18 @@ const fakeStripe = {
 
   await ok('health check answers', async () => { assert.strictEqual((await fetch(base + '/healthz')).status, 200); });
 
-  await ok('card total = goods + delivery, with NO extra VAT on top', async () => {
+  await ok('card total = goods + delivery + 5% VAT on top', async () => {
     const r = await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 1 }], customer });
     const d = await r.json();
     assert.strictEqual(r.status, 200, JSON.stringify(d));
     const goods = priceOf(cheap);
     const delivery = goods >= config.freeDeliveryOver ? 0 : config.deliveryFee;
-    assert.strictEqual(d.amount, goods + delivery);
+    const base = Math.round((goods + delivery) * 100);
+    const vat = Math.round(base * config.vatRate);
+    assert.strictEqual(d.amount, (base + vat) / 100);
     const last = created[created.length - 1];
-    assert.strictEqual(last.amount, Math.round((goods + delivery) * 100));
-    const vat = Math.round((goods + delivery) * 100 * 0.05 / 1.05) / 100;
-    assert.strictEqual(Number(last.metadata.vat), vat);
+    assert.strictEqual(last.amount, base + vat);
+    assert.strictEqual(Number(last.metadata.vat), vat / 100);
   });
 
   await ok('server total matches the browser formula for several carts', async () => {
@@ -106,7 +107,8 @@ const fakeStripe = {
       const d = await r.json();
       const sub = items.reduce((s, it) => s + priceOf(products.find((p) => p.id === it.id)) * it.qty, 0);
       const delivery = sub >= config.freeDeliveryOver ? 0 : config.deliveryFee;
-      assert.strictEqual(d.amount, Math.round((sub + delivery) * 100) / 100);
+      const base = Math.round((sub + delivery) * 100);
+      assert.strictEqual(d.amount, (base + Math.round(base * config.vatRate)) / 100);
     }
   });
 

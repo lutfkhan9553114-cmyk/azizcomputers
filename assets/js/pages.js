@@ -562,7 +562,7 @@ var Pages = (function () {
           '<div class="pdp-price"><span class="now">' + money(C.price(p)) + '</span>' +
             (onSale ? '<span class="was">' + money(p.price) + '</span><span class="off">Save ' + C.discountPct(p) + '%</span>' : '') +
           '</div>' +
-          '<p class="pdp-vat">Price includes 5% VAT · ' + esc(storeConfig.deliveryTime) + '</p>' +
+          '<p class="pdp-vat">Price excludes 5% VAT (added at checkout) · ' + esc(storeConfig.deliveryTime) + '</p>' +
           '<p class="pdp-short">' + esc(p.shortDescription || '') + '</p>' +
 
           '<div class="buybox">' +
@@ -698,7 +698,7 @@ var Pages = (function () {
       return;
     }
 
-    host.innerHTML = '<h2>Order summary</h2><p class="panel-sub">' + items.length + ' product' + (items.length > 1 ? 's' : '') + ' · prices include VAT</p>' +
+    host.innerHTML = '<h2>Order summary</h2><p class="panel-sub">' + items.length + ' product' + (items.length > 1 ? 's' : '') + ' · prices exclude VAT, added below</p>' +
       '<div class="summary-lines">' + items.map(function (it) {
         return '<div class="sline">' + A.imgTag(it.product.images[0], it.product.name) +
           '<span><span class="sn">' + esc(it.product.name) + '</span><br>' +
@@ -709,8 +709,8 @@ var Pages = (function () {
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
         (Cart.savings() > 0 ? '<div class="trow" style="color:var(--success)"><span>You save</span><span>' + money(Cart.savings()) + '</span></div>' : '') +
         '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())) + '</span></div>' +
+        (Cart.vatPortion() > 0 ? '<div class="trow"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '') +
         '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>' +
-        '<div class="trow" style="font-size:12px"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' +
       '</div>' +
       '<a class="btn btn-ghost btn-block btn-sm" href="shop.html">Continue shopping</a>';
   }
