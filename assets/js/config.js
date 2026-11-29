@@ -59,7 +59,7 @@ const storeConfig = {
   currency: 'AED',
   currencyLocale: 'en-AE',
   vatRate: 0.05,                 // UAE VAT 5% — prices below are VAT-inclusive
-  vatIncludedInPrices: true,
+  vatIncludedInPrices: false,
   deliveryFee: 25,               // AED, flat rate
   freeDeliveryOver: 500,         // AED, subtotal above which delivery is free
   minimumOrder: 0,
