@@ -13,8 +13,8 @@ const products = [
     brand: 'Lenovo',
     category: 'desktops',
     subcategory: 'All-in-One Desktop',
-    price: 5,
-    salePrice: null,
+    price: 2499,
+    salePrice: 2299,
     images: ['assets/images/products/allinone.jpg'],
     shortDescription: 'The Lenovo AIO A100 All-in-One Desktop PC. Featuring a sleek and modern Cloud Grey chassis, this compact yet capable system is perfect for home offices, classrooms, or daily productivity tasks.',
     description: `The Lenovo AIO A100 All-in-One Desktop PC. Featuring a sleek and modern Cloud Grey chassis, this compact yet capable system is perfect for home offices, classrooms, or daily productivity tasks. Powered by the Intel Core i3-N305 processor, and backed by 16GB DDR4 RAM and a fast 512GB SSD, the AIO A100 offers reliable multitasking, fast boot times, and smooth everyday computing. Its stunning 23.8" Full HD IPS display delivers vibrant visuals with wide viewing angles—ideal for work, streaming, and video calls. With Wi-Fi 6 for high-speed wireless connectivity, Windows 11 Pro for advanced productivity and security, and included wireless keyboard & mouse, this all-in-one PC is ready to go right out of the box. Whether you\'re working, learning, or browsing, the Lenovo A100 keeps things simple, stylish, and efficient.`,
@@ -30,7 +30,7 @@ const products = [
       'Weight': '4.5 kg',
       'Warranty': '1 year'
     },
-    stock: 0, // TODO: price was AED 5 (test value). Set the real price, then restore stock.
+    stock: 10,
     sku: 'AIO-A100-001',
     featured: false,
     newProduct: false,
