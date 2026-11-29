@@ -311,5 +311,8 @@ const brandLogos = {
   'Samsung': 'assets/images/brands/samsung.svg',
   'Zotac': 'assets/images/brands/zotac.svg',
   'Gigabyte': 'assets/images/brands/gigabyte.svg',
-  'PNY': 'assets/images/brands/pny.svg' 
+  'PNY': 'assets/images/brands/pny.svg',
+  'ASRock':  'assets/images/brands/asrock.svg',
+  'Palit': 'assets/images/brands/palit.svg',
+  'Sapphire': 'assets/images/brands/sapphire.svg'
 };
