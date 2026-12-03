@@ -42,7 +42,7 @@ const storeConfig = {
 
   /* ---- 3. OPENING HOURS ------------------------------------------------ */
   hours: [
-    { day: 'Monday – Saturday', time: '10:00 AM – 06:00 PM' },
+    { day: 'Monday – Saturday', time: '10:00 AM – 09:00 PM' },
     { day: 'Sunday & public holidays', time: 'Closed' }
   ],
 
