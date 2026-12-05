@@ -29,7 +29,7 @@ const storeConfig = {
   /* UAE VAT Tax Registration Number (15 digits). Fill it in and the receipt
      customers print after paying becomes a "Tax Invoice" that shows it.
      Leave '' and it prints as a plain "Receipt". */
-  trn: '',
+  trn: '104971455100003',
 
   address: {
     line1: 'OFFICE 65, FLOOR 03, AL ASHRAM BUILDING',
