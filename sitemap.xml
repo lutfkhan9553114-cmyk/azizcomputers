@@ -2,1675 +2,1789 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.azizcomputers.com/index.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html?category=laptops</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html?category=desktops</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html?category=graphics-cards</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/shop.html?category=keyboards</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/shop.html?category=mice</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/shop.html?category=towers</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html?deals=1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/shop.html?new=1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/about.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/contact.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/returns.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/privacy.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/terms.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://www.azizcomputers.com/product.html?p=hp-wireless-keyboard-and-mouse-combo-cs10</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=logitech-g-g213-prodigy-gaming-keyboard-rgb-lightsync-backlit-keys-spill</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=razer-basilisk-v3-customizable-ergonomic-gaming-mouse-fastest-mouse-switch</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=lenovo-legion-5-15irx10-15-1-oled-wqxga-165-hz-intel-core-i7-14700hx-rtx-5060-8</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-a18-fa808uh-laptop-18-wuxga-ips-144hz-display-amd-ryzen-7-260</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=asus-rog-strix-g16-2025-gaming-laptop-16-inch-fhd-16-10-165-hz-3ms-display</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=acer-aspire-lite-15-al15-72p-71x1-intel-core-i7-13620h-up-to-4-90-ghz-15-6-full</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=hp-omnibook-x-flip-14-kp0023dx-2-in-1-touch-laptop-ai-pc-windows-11-14-0-2k</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-alienware-16x-aurora-gaming-ai-laptop-16-wqxga-240hz-100-dci-p3-intel-24</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-16-plus-2-in-1-ai-laptop-intel-core-ultra-7-256v-i7-1355u-16-fhd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=hp-omen-transcend-14-fb1047nr-laptop-14-3k-oled-display-intel-core-ultra-7-16gb</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=lenovo-legion-5-15irx10-15-1-oled-wqxga-165-hz-intel-core-i7-14700hx-rtx-5060</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-14-plus-laptop-db14250-14-inch-16-10-2-5k-2560x1600-display-intel-core</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-tower-desktop-computer-intel-core-ultra-5-64gb-ddr5-ram-2tb-pcie-ssd</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-ect1250-tower-business-desktop-computer-intel-core-ultra-5-10-core-cpu</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=dell-alienware-16-aurora-gaming-laptop-16-wqxga-120hz-comfortview-plus-display</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-aio-a100-desktop-pc</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-lap-leg5-laptop</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-a16-cvh-gaming-laptop-intel-core-i7-13620h-processor-16gb-ram-1tb-ssd-8gb-nvidia-geforce-rtx-5060-graphics-16-wuxga-165hz-display-windows-11-home-english-arabic-rgb-backlit-keyboard-3-year-warranty-cvhi3ae894sh</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-thin-a15-gaming-laptop-amd-ryzen-7-7735hs-processor-8gb-ddr5-ram-512gb-ssd-4gb-nvidia-rtx-3050-graphics-15-6-144hz-fhd-display-dos-blue-backlit-english-keyboard-1-year-warranty-9s7-16rk11-653</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-cyborg-a15-ai-b2hwfk-laptop-amd-ryzen-7-260-processor-16gb-ddr5-ram-512gb-ssd-8gb-nvidia-rtx-5050-graphics-15-6-fhd-144hz-display-dos-backlit-english-keyboard-1-year-warranty-9s7-15ql42-224</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-cyborg-a15-ai-b2hwfk-laptop-amd-ryzen-7-260-processor-16gb-ddr5-ram-512gb-ssd-8gb-nvidia-rtx-5060-graphics-15-6-fhd-144hz-display-dos-backlit-english-keyboard-1-year-warranty-9s7-15ql42-223</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-legion-7-16iax10-gaming-laptop-intel-core-ultra-7-255hx-processor-32gb-ddr5-ram-2tb-ssd-nvidia-geforce-rtx-5060-8gb-gddr7-16-wqxga-240hz-oled-display-dos-per-key-rgb-backlit-english-arabic-keyboard-1-year-warranty-83ky001pax</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-250-g10-laptop-intel-core-7-150u-processor-8gb-ram-512gb-ssd-intel-iris-xe-graphics-15-6-fhd-display-dos-english-arabic-keyboard-1-year-warranty-ct1h5et</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-stealth-a16-ai-gaming-laptop-amd-ryzen-ai-9-hx-370-processor-32gb-ram-1tb-ssd-8gb-gddr6-nvidia-rtx-4070-16-qhd-display-windows-11-home-1-year-warranty-9s7-15fk15-254-9s7-15fk15-254</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-elitebook-ultra-g1q8-ai-laptop-snapdragon-x-plus-x1p-42-100-processor-16gb-ram-512gb-ssd-14-2-2k-display-windows-11-pro-english-backlit-keyboard-1-year-warranty-9m4e6at-9m4e6at</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-pro-6000-max-q-workstation-graphics-card-gddr7-96gb-512-bit-memory-displayport-21-outputs-pci-express-50-active-blower-cooling-system-1-year-warranty-vcnrtxpro6000mq-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5070-master-graphics-card-gddr7-12gb-192-bit-memory-displayport-hdmi-outputs-pci-express-50-windforce-cooling-system-1-year-warranty-gv-n5070aorusm-12gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-3060-gaming-oc-graphics-card-gddr6-8gb-192-bit-memory-displayport-hdmi-outputs-pci-express-40-1-year-warranty-gv-n3060gaming-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-3060-ventus-2x-oc-graphics-card-gddr6-12gb-192-bit-memory-displayport-hdmi-outputs-pci-express-40-1-year-warranty-912-v397-856</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-geforce-rtx-5060-ti-16gb-twin-edge-oc-graphics-card-16gb-gddr7-128-bit-memory-hdmi-21b-dp-21b-pci-express-50-2602-mhz-core-clock-28-gbps-1-year-warranty-zt-b50620h-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-t1000e-8gb-graphics-card-8gb-gddr6-4-x-mini-displayport-896-cuda-cores-pci-express-30-1-year-warranty-6v9v4aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-pro-4000-blackwell-workstation-graphics-card-24gb-gddr7-192-bit-ecc-memory-displayport-21-outputs-pci-express-50-x16-8960-cuda-cores-1290-ai-tops-blower-active-fan-cooling-1-year-warranty-b11f3aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-a1000-workstation-graphics-card-2304-cuda-cores-gddr6-8gb-128-bit-memory-4x-mini-displayport-14a-outputs-pci-express-40-192-gbs-memory-bandwidth-blower-active-fan-cooling-system-1-year-warranty-vcnrtxa1000-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-pro-4000-blackwell-workstation-graphics-card-8960-cuda-cores-gddr7-24gb-192-bit-ecc-memory-4x-displayport-21b-outputs-pci-express-50-672-gbs-memory-bandwidth-blower-active-fan-cooling-system-1-year-warranty-vcnrtxpro4000-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-4000-ada-generation-workstation-graphics-card-gddr6-20-gb-160-bit-memory-4-x-dp-14a-outputs-pci-express-40-157-ghz-boost-clock-360-gbs-memory-bandwidth-1-year-warranty-8d6b7aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-a400-workstation-graphics-card-gddr6-4-gb-64-bit-memory-dp-14a-outputs-pci-express-40-96-gbs-memory-bandwidth-1-year-warranty-vcnrtxa400-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-2000-ada-workstation-graphics-card-gddr6-16-gb-128-bit-memory-dp-14a-outputs-pci-express-40-224-gbs-memory-bandwidth-1-year-warranty-vcnrtx2000ada-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-geforce-rtx-3050-8-gb-gddr6-eco-edition-gaming-graphic-card-zt-a30500k-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-geforce-gt-730-graphics-card-384-cuda-cores-gddr5-2gb-64-bit-memory-4x-hdmi-outputs-pci-express-20-902-mhz-boost-clock-5010-mhz-memory-clock-1-year-warranty-90yv0h20-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-geforce-gt-730-graphics-card-384-cuda-cores-ddr3-4gb-64-bit-memory-pci-express-20-902-mhz-boost-clock-1600-mhz-memory-clock-1-year-warranty-zt-71115-20l</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-5050-graphics-card-gddr6-8gb-128-bit-memory-hdmi-21b-dp-21b-outputs-pci-express-50-2587-mhz-core-clock-20-gbps-memory-clock-dual-windforce-hawk-fans-1-year-warranty-gv-n5050wf2-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5050-graphics-card-gddr6-8gb-128-bit-memory-hdmi-21b-dp-21b-outputs-pci-express-50-2632-mhz-core-clock-20-gbps-memory-clock-triple-windforce-hawk-fans-1-year-warranty-gv-n5050gaming-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-nvidia-geforce-rtx-5050-twin-edge-graphics-card-gddr6-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-50-2572-mhz-engine-clock-20-gbps-memory-clock-1-year-warranty-zt-b50500e-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-geforce-rtx-4060-ti-graphics-card-gddr6-8gb-128-bit-memory-hdmi-21a-dp-14a-outputs-pci-express-40-2550-mhz-core-clock-18-gbps-memory-clock-triple-fan-windforce-cooling-system-1-year-warranty-gv-n406teagle-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-4060-ti-graphics-card-gddr6-8gb-128-bit-memory-hdmi-21a-dp-14a-outputs-pci-express-40-2550-mhz-core-clock-18-gbps-memory-clock-dual-fan-windforce-cooling-system-1-year-warranty-gv-n406twf2-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-geforce-gt-710-graphics-card-ddr3-2gb-64-bit-memory-dvi-vga-hdmi-pci-express-20-954-mhz-engine-clock-1600-mhz-memory-clock-1-year-warranty-zt-71310-10l</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-v2-geforce-rtx-3050-graphics-card-gddr6-6gb-96-bit-memory-hdmi-21a-dp-14a-outputs-pci-express-40-1477-mhz-core-clock-14000-mhz-memory-clock-dual-fan-windforce-cooling-system-1-year-warranty-gv-n3050wf2oc-v2-6gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5080-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-21b-dp-21b-outputs-pci-express-50-2730-mhz-oc-mode-core-clock-30-gbps-memory-clock-1801-ai-tops-1-year-warranty-90yv0m30-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-astral-geforce-rtx-5080-16-gb-gddr7-oc-edition-graphic-card-90yv0lv0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-a1000-graphics-card-with-mini-bracket-2304-cuda-cores-gddr6-8gb-128-bit-memory-4x-mini-displayport-outputs-pci-express-40-1417-mhz-boost-clock-1-year-warranty-av8j4aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5060-ti-oc-dual-fan-graphics-card-4608-cuda-cores-gddr7-16gb-128-bit-memory-pci-express-50-2692-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-vcg5060t16dfxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-pro-5000-blackwell-graphics-card-14080-cuda-cores-gddr7-72gb-512-bit-memory-pci-express-50-1740-mhz-base-clock-28-gbps-memory-clock-1-year-warranty-vcnrtxpro5000-72-e-du</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-a400-graphics-card-with-mini-bracket-768-cuda-cores-gddr6-4gb-64-bit-memory-4x-mini-displayport-outputs-pci-express-4-0-96-gb-s-memory-bandwidth-single-slot-low-profile-design-1-year-warranty-av8j3aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-2000-ada-workstation-graphics-card-gddr6-16gb-128-bit-memory-4-x-mini-dp-1-4a-outputs-pci-express-4-0-224-gb-s-memory-bandwidth-1-year-warranty-8d6b8aa-8d6b8aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-twin-edge-geforce-rtx-5060-oc-graphics-card-gddr7-8gb-128-bit-memory-displayport-hdmi-outputs-pci-express-5-0-icestorm-cooling-system-white-1-year-warranty-zt-b50600q-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-twin-edge-plus-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2497-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-zt-b50600e2-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-twin-edge-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2497-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-zt-b50600e-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-twin-edge-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2527-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-zt-b50600h-10m-zt-b50600h-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-max-oc-geforce-rtx-5060-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2550-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-1-year-warranty-gv-n5060eaglemax-oc-8-gv-n5060eaglemax-oc-8</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-max-oc-geforce-rtx-5060-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2512-mhz-core-clock-28-gbps-memory-clock-dual-windforce-hawk-fans-1-year-warranty-gv-n5060wf2max-oc-8gd-gv-n5060wf2max-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5070-ti-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2588-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-rgb-halo-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-5060-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2512-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-gv-n5060wf2-oc-8gd-gv-n5060wf2-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-ice-geforce-rtx-5070-small-form-factor-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2587-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-white-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-oc-boost-clock-28-gbps-memory-clock-dual-stormforce-fans-1-year-warranty-912-v536-023-912-v536-023</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5070-eagle-oc-sff-graphics-card-gddr7-12gb-192-bit-memory-hdmi-dp-outputs-pci-express-5-0-2587-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-gv-n5070eagle-oc-12gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5070-world-of-warcraft-midnight-edition-oc-graphics-card-gddr7-12gb-192-bit-memory-displayport-hdmi-outputs-pci-express-5-0-1-year-warranty-912-v532-255</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-ti-twin-edge-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2602-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-zt-b50610h-10m-zt-b50610h-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-pro-2000-blackwell-workstation-graphics-card-4352-cuda-cores-gddr7-16gb-128-bit-memory-4x-mini-displayport-2-1-outputs-pci-express-5-0-288-gb-s-memory-bandwidth-single-slot-blower-cooling-system-1-year-warranty-vcnrtxpro2000-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-4070-ti-super-graphics-card-gddr6x-16gb-256-bit-memory-hdmi-2-1a-dp-1-4a-outputs-pci-express-4-0-2655-mhz-core-clock-21-gbps-memory-clock-rgb-fusion-dual-bios-triple-fan-windforce-cooling-system-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-astral-geforce-rtx-5090-32gb-gddr7-oc-edition-graphic-card-90yv0lw0-m0na00-90yv0lw0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5060-ti-ventus-2x-oc-plus-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-oc-boost-clock-28-gbps-memory-clock-1-year-warranty-912-v536-024-001-912-v536-024-001</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-radeon-rx-9070-xt-gaming-oc-ice-graphics-card-gddr6-16gb-256-bit-memory-displayport-hdmi-outputs-pci-express-5-0-windforce-cooling-system-white-1-year-warranty-gv-r907xgaming-oc-ice</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-eagle-oc-graphics-card-gddr7-8gb-128-bit-memory-displayport-hdmi-outputs-pci-express-5-0-windforce-cooling-system-1-year-warranty-gv-n5060eagle-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5080-ventus-3x-oc-graphics-card-gddr7-16gb-256-bit-memory-displayport-hdmi-outputs-pci-express-5-0-torx-fan-cooling-system-1-year-warranty-912-v531-658</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5070-ti-master-16g-graphics-card-16gb-gddr7-256-bit-memory-hdmi-2-1b-dp-2-1b-pci-express-5-0-2670-mhz-core-clock-28-gbps-1-year-warranty-gv-n507taorus-m-16gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-ti-eagle-max-oc-8g-graphics-card-8gb-gddr7-128-bit-memory-hdmi-2-1b-dp-2-1b-pci-express-5-0-2617-mhz-core-clock-28-gbps-1-year-warranty-gv-n506teaglemax-oc-8</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5070-ventus-2x-oc-white-graphics-card-gddr7-12gb-192-bit-memory-hdmi-dp-outputs-pci-express-5-0-2557-mhz-engine-clock-28-gbps-memory-clock-white-1-year-warranty-912-v532-004</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5070-ventus-2x-oc-graphics-card-gddr7-12gb-192-bit-memory-hdmi-dp-outputs-pci-express-5-0-2557-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-912-v532-009</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asrock-amd-radeon-rx-9070-xt-taichi-oc-graphics-card-16gb-gddr6-boost-clock-up-to-3100mhz-4096-stream-processors-pci-express-5-0-1-year-warranty-90-ga5hzz-00uanf</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-ti-windforce-oc-8g-graphics-card-8gb-gddr7-boost-clock-2587mhz-4608-cuda-cores-pci-express-5-0-1-year-warranty-gv-n506twf2oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-rtx-5090-ai-box-water-cooled-external-graphics-card-2407-gpu-clock-32gb-gddr7-ram-thunderbolt-5-850w-power-supply-smart-deploy-multi-gpu-1-year-warranty-gv-n5090ixeb-32gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=palit-geforce-rtx-5060-ti-infinity-3-graphics-card-16gb-gddr7-boost-clock-up-to-2572mhz-4608-cuda-cores-pci-express-5-0-1-year-warranty-ne7506t019t1-gb2061s</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-twin-edge-geforce-rtx-4060-graphics-card-gddr6-8gb-128-bit-memory-displayport-1-4a-hdmi-outputs-pci-express-4-0-icestorm-2-0-cooling-system-242-ai-tops-1-year-warranty-zt-d40600e-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-2060-gaming-z-6g-graphics-card-gddr6-6gb-192-bit-memory-displayport-v1-4a-hdmi-outputs-pci-express-3-0-twin-frozr-7-cooling-system-1-year-warranty-912-v375-009</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-3050-ventus-2x-xs-oc-graphics-card-gddr6-8gb-128-bit-memory-displayport-v1-4a-hdmi-dl-dvi-d-outputs-pci-express-4-0-1-year-warranty-912-v809-4419</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5090-infinity-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-windforce-hyperboost-cooling-system-3352-ai-tops-rgb-halo-black-1-year-warranty-gv-n5090aorus-if-32gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-amd-radeon-rx-9060-xt-gaming-oc-graphics-card-gddr6-16gb-128-bit-memory-displayport-2-1a-hdmi-2-1b-pci-express-5-0-up-to-3320-mhz-boost-clock-20-gbps-memory-clock-windforce-cooling-system-1-year-warranty-gv-r9060xtgaming-oc-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-amd-radeon-rx-9060-xt-gaming-oc-ice-graphics-card-gddr6-16gb-128-bit-memory-displayport-2-1a-hdmi-2-1b-pci-express-5-0-up-to-3320-mhz-boost-clock-20-gbps-memory-clock-windforce-cooling-system-white-1-year-warranty-gv-906xgaming-oc-ice</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-ti-windforce-max-oc-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-dual-fan-windforce-cooling-system-772-ai-tops-1-year-warranty-gv-n506twf2max-oc-16g</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5080-master-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-triple-fan-windforce-cooling-system-1801-ai-tops-1-year-warranty-gv-n5080aorus-m-16gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5090-master-ice-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-triple-fan-windforce-cooling-system-3352-ai-tops-white-1-year-warranty-gv-5090aorusst-ice-32</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-proart-geforce-rtx-5080-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-triple-fan-axial-tech-cooling-system-1801-ai-tops-1-year-warranty-90yv0n30-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-dual-fan-axial-tech-cooling-system-759-ai-tops-1-year-warranty-90yv0mp3-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-matrix-platinum-geforce-rtx-5090-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2760-mhz-oc-core-clock-28-gbps-memory-clock-liquid-cooled-360mm-aio-system-3352-ai-tops-1-year-warranty-90yv0nf2-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-noctua-oc-edition-geforce-rtx-5080-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2730-mhz-oc-core-clock-30-gbps-memory-clock-dual-noctua-nf-a12x25-pwm-fans-1801-ai-tops-1-year-warranty-90yv0m32-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-pro-5000-blackwell-workstation-graphics-card-14-080-cuda-cores-gddr7-48gb-384-bit-memory-4x-displayport-2-1-outputs-pci-express-5-0-1344-gb-s-memory-bandwidth-blower-active-fan-cooling-system-1-year-warranty-vcnrtxpro5000-edu</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-3050-windforce-oc-v2-graphics-card-gddr6-6gb-96-bit-memory-hdmi-2-1-dp-1-4-outputs-pci-express-4-0-1792-mhz-core-clock-14000-mhz-memory-clock-dual-fan-windforce-cooling-system-1-year-warranty-gv-n3050wf2ocv2-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-radeon-rx-9070-evo-oc-edition-graphics-card-gddr6-16gb-256-bit-memory-hdmi-2-1-dp-2-1-outputs-pci-express-5-0-2610-mhz-oc-mode-core-clock-20-gbps-memory-clock-578-ai-tops-1-year-warranty-90yv0mq0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5090-oc-edition-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2580-mhz-oc-mode-core-clock-28-gbps-memory-clock-3352-ai-tops-1-year-warranty-90yv0ly0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-proart-geforce-rtx-5070-ti-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2610-mhz-oc-mode-core-clock-28-gbps-memory-clock-1406-ai-tops-1-year-warranty-90yv0nr0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5050-oc-edition-graphics-card-gddr6-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2707-mhz-oc-mode-core-clock-20-gbps-memory-clock-421-ai-tops-1-year-warranty-90yv0n70-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-ice-geforce-rtx-5070-ti-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2542-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-white-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-5070-ti-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2497-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-geforce-rtx-5070-ti-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2452-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-geforce-rtx-5070-ti-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2588-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aero-oc-geforce-rtx-5070-ti-rgb-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2588-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-white-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-amd-radeon-rx-9070-xt-graphics-card-gddr6-16gb-256-bit-memory-hdmi-2-1b-dp-2-1a-outputs-pci-express-5-0-3060-mhz-boost-clock-20-gbps-memory-clock-triple-fan-windforce-cooling-system-dual-bios-rgb-lighting-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-elite-amd-radeon-rx-9070-xt-graphics-card-gddr6-16gb-256-bit-memory-hdmi-2-1b-dp-2-1a-outputs-pci-express-5-0-3100-mhz-boost-clock-20-gbps-memory-clock-triple-fan-windforce-cooling-system-dual-bios-rgb-halo-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-geforce-rtx-4070-ti-super-graphics-card-gddr6x-16gb-256-bit-memory-hdmi-2-1a-dp-1-4a-outputs-pci-express-4-0-2640-mhz-core-clock-21-gbps-memory-clock-rgb-fusion-dual-bios-triple-fan-windforce-cooling-system-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5090-xtreme-waterforce-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2655-mhz-core-clock-28-gbps-memory-clock-waterforce-all-in-one-cooling-system-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-master-ice-geforce-rtx-5090-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2655-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-lcd-edge-view-rgb-halo-dual-bios-white-1-year</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-geforce-rtx-5080-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-core-clock-30-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-5080-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2670-mhz-core-clock-30-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5080-master-ice-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2805-mhz-core-clock-30-gbps-memory-clock-triple-windforce-hawk-fans-lcd-edge-view-rgb-halo-dual-bios-white-1-year</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aero-oc-geforce-rtx-5080-small-form-factor-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2730-mhz-core-clock-30-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-white-1-year-warranty</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5070-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2625-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-rgb-halo-dual-bios-1-year-warranty-gv-n5070gaming-oc-12g-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-5070-small-form-factor-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2542-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-1-year-warranty-gv-n5070wf3oc-12gd-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5060-ti-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-28-gbps-memory-clock-triple-rgb-windforce-hawk-fans-dual-bios-1-year-warranty-gv-n506tgamingoc-16gd-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-ti-aero-oc-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-28-gbps-memory-clock-triple-windforce-rgb-hawk-fans-dual-bios-white-1-year-warranty-gv-n506taerooc-16gd-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-rtx-5060-ti-aero-oc-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-28-gbps-memory-clock-triple-windforce-rgb-hawk-fans-dual-bios-white-1-year-warranty-gv-n506taero-oc-8gd-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-amd-radeon-rx-9070-graphics-card-gddr6-16gb-256-bit-memory-hdmi-2-1b-dp-2-1a-outputs-pci-express-5-0-2700-mhz-boost-clock-20-gbps-memory-clock-triple-fan-windforce-cooling-system-1-year-warranty-gv-r9070gaming-oc-16g-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-oc-geforce-rtx-4070-super-graphics-card-gddr6x-12gb-192-bit-memory-hdmi-2-1a-dp-1-4a-outputs-pci-express-4-0-2505-mhz-core-clock-21-gbps-memory-clock-triple-fan-windforce-cooling-system-1-year-warranty-gv-n407swf3oc-12gd-1</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5090-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2550-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-rgb-halo-dual-bios-1-year-warranty-gv-n5090gaming-oc-33</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-5000-ada-generation-workstation-graphics-card-gddr6-32gb-256-bit-memory-4-x-dp-1-4a-outputs-pci-express-4-0-2-5-ghz-boost-clock-576-gb-s-memory-bandwidth-1-year-warranty-8d6b6aa-8d6b6aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=palit-geforce-rtx-5070-gamingpro-oc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2572-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-ne75070t19k9-gb2050a-ne75070t19k9-gb2050a</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=palit-geforce-rtx-5070-gamingpro-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2512-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-ne75070019k9-gb2050a-ne75070019k9-gb2050a</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=palit-geforce-rtx-5060-ti-dual-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2573-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-ne7506t019p1-gb2062d-ne7506t019p1-gb2062d</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-6000-ada-workstation-graphics-card-gddr6-48gb-384-bit-memory-dp-1-4a-outputs-pci-express-4-0-960-gb-s-memory-bandwidth-1-year-warranty-vcnrtx6000ada-edu-sb-vcnrtx6000ada-edu-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5080-epic-x-triple-fan-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2625-mhz-boost-clock-960-gb-s-memory-bandwidth-1-year-warranty-vcg508016tfxpb1-o-vcg508016tfxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5070-ti-verto-triple-fan-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2790-mhz-boost-clock-896-gb-s-memory-bandwidth-1-year-warranty-vcg5070t16tfxpb1-o-vcg5070t16tfxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5070-triple-fan-oc-edition-argb-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2775-mhz-boost-clock-672-gb-s-memory-bandwidth-1-year-warranty-vcg507012tfxxpb1-o-vcg507012tfxxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-4060-ti-verto-dual-fan-oc-edition-graphics-card-gddr6-16gb-128-bit-memory-hdmi-2-1-dp-1-4a-outputs-pci-express-4-0-2550-mhz-boost-clock-288-gb-s-memory-bandwidth-1-year-warranty-vcg4060t16dfxpb1-e-vcg4060t16dfxpb1-e</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-quadro-t400-workstation-graphics-card-low-profile-gddr6-4gb-64-bit-memory-dp-1-4a-outputs-pci-express-3-0-80-gb-s-memory-bandwidth-1-year-warranty-vcnt400-4gb-sb-vcnt400-4gb-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-quadro-t1000-workstation-graphics-card-low-profile-gddr6-8gb-128-bit-memory-dp-1-4a-outputs-pci-express-3-0-160-gb-s-memory-bandwidth-1-year-warranty-vcnt1000-8gb-pb-vcnt1000-8gb-pb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-5000-ada-generation-workstation-graphics-card-gddr6-32gb-256-bit-memory-dp-1-4a-outputs-pci-express-4-0-2-5-ghz-boost-clock-576-gb-s-memory-bandwidth-1-year-warranty-svcnrtx5000ada-sb-svcnrtx5000ada-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-4500-ada-generation-workstation-graphics-card-gddr6-24gb-192-bit-memory-dp-1-4a-outputs-pci-express-4-0-2-6-ghz-boost-clock-432-gb-s-memory-bandwidth-1-year-warranty-svcnrtx4500ada-sb-svcnrtx4500ada-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-4000-ada-generation-workstation-graphics-card-gddr6-20gb-160-bit-memory-dp-1-4a-outputs-pci-express-4-0-1-57-ghz-boost-clock-360-gb-s-memory-bandwidth-1-year-warranty-svcnrtx4000ada-sb-svcnrtx4000ada-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5080-solid-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2640-mhz-boost-clock-30-gbps-memory-clock-white-1-year-warranty-zt-b50800q-10p-zt-b50800q-10p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5070-solid-oc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2542-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-zt-b50700j-10p-zt-b50700j-10p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-ti-twin-edge-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2572-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-zt-b50610e-10m-zt-b50610e-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-5060-ti-amp-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2632-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-zt-b50610f-10m-zt-b50610f-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=sapphire-pulse-amd-radeon-rx-9060-xt-oc-edition-graphics-card-gddr6-8gb-128-bit-memory-hdmi-2-1-dp-2-1a-outputs-pci-express-5-0-3290-mhz-boost-clock-20-gbps-memory-clock-1-year-warranty-11350-04-20g-11350-04-20g</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=sapphire-pulse-amd-radeon-rx-9060-xt-oc-edition-graphics-card-gddr6-16gb-128-bit-memory-hdmi-2-1-dp-2-1a-outputs-pci-express-5-0-3290-mhz-boost-clock-20-gbps-memory-clock-white-1-year-warranty-11350-02-20g-11350-02-20g</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5070-vanguard-soc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2655-mhz-oc-boost-clock-28-gbps-memory-clock-1-year-warranty-912-v532-054-912-v532-054</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5070-gaming-trio-oc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2610-mhz-oc-boost-clock-28-gbps-memory-clock-1-year-warranty-912-v532-019-912-v532-019</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-4060-ti-ventus-2x-oc-edition-graphics-card-gddr6-8gb-128-bit-memory-hdmi-2-1a-dp-1-4a-outputs-pci-express-4-0-2565-mhz-oc-boost-clock-18-gbps-memory-clock-black-1-year-warranty-912-v515-024-912-v515-024</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-astral-liquid-cooled-geforce-rtx-5090-oc-edition-argb-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2610-mhz-core-clock-28-gbps-memory-clock-360mm-radiator-1-year-warranty-90yv0lw2-m0na00-90yv0lw2-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5070-oc-edition-argb-graphics-card-gddr7-12gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2685-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0lz0-m0na00-90yv0lz0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-strix-argb-geforce-rtx-5070-oc-gaming-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2685-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0m80-m0na00-90yv0m80-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5070-oc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2587-mhz-core-clock-28-gbps-memory-clock-sff-compatible-white-1-year-warranty-90yv0m19-m0na00-90yv0m19-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5070-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2542-mhz-core-clock-28-gbps-memory-clock-sff-compatible-1-year-warranty-90yv0m11-m0na00-90yv0m11-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5070-oc-edition-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2572-mhz-core-clock-28-gbps-memory-clock-sff-compatible-1-year-warranty-90yv0m17-m0na00-90yv0m17-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2692-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mr0-m0na00-90yv0mr0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mp0-m0na00-90yv0mp0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2632-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mp2-m0na00-90yv0mp2-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mh2-m0na00-90yv0mh2-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5060-ti-oc-edition-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2692-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mg0-m0na00-90yv0mg0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5060-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2677-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0n00-m0na00-90yv0n00-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5060-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2595-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0n10-m0na00-90yv0n10-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5060-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2565-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0n12-m0na00-90yv0n12-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-4070-ti-super-back-to-the-future-oc-edition-graphics-card-gddr6x-16gb-256-bit-memory-hdmi-2-1a-dp-1-4a-outputs-pci-express-4-0-2670-mhz-core-clock-21-gbps-memory-clock-white-1-year-warranty-90yv0ki0-m0na00-90yv0ki0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=vga-zotac-rtx-4070ti-12gb-ddr6-amp-extreme-airo-zt-d40710b-10p-zt-d40710b-10p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=vga-pny-rtx-a4000-16gb-ddr6-vcnrtxa4000-sb-vcnrtxa4000-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=sapphire-amd-radeon-rx-7900-xt-20gb-gddr6-nitro-plus-graphic-card-11323-01-40g-11323-01-40g</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-radeon-rx-7900-xt-20gb-gddr6-oc-edition-graphic-card-90yv0iv1-m0na00-90yv0iv1-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-nvidia-dual-geforce-rtx-3050-8gb-gddr6-oc-edition-graphic-card-90yv0gh6-m0na00-90yv0gh6-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-nvidia-dual-geforce-rtx-3050-6gb-gddr6-oc-edition-graphic-card-90yv0k60-m0na00-90yv0k60-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5070-12gb-gddr7-oc-edition-graphic-card-90yv0m10-m0na00-90yv0m10-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=vga-asus-rtx-3070-8gb-ddr6-rog-strix-gaming-oc-lhr-90yv0fr7-m0na00-90yv0fr7-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-astral-geforce-rtx-5090-white-oc-edition-graphics-card-gddr7-32gb-512-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2580-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0lwa-m0na00-90yv0lwa-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-astral-geforce-rtx-5080-dhahab-core-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2760-mhz-core-clock-30-gbps-memory-clock-1-year-warranty-90yv0lv6-m0nm00-90yv0lv6-m0nm00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5070-ti-white-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2588-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0md3-m0na00-90yv0md3-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-tuf-gaming-geforce-rtx-5070-ti-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2588-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0md0-m0na00-90yv0md0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5070-ti-oc-edition-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2497-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mf0-m0na00-90yv0mf0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5060-ti-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2572-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0mh0-m0na00-90yv0mh0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5050-oc-edition-graphics-card-gddr6-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2647-mhz-core-clock-20-gbps-memory-clock-1-year-warranty-90yv0n72-m0na00-90yv0n72-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-dual-geforce-rtx-5060-white-oc-edition-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2677-mhz-core-clock-28-gbps-memory-clock-1-year-warranty-90yv0n15-m0na00-90yv0n15-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-geforce-rtx-5070-small-form-factor-graphics-card-gddr7-12gb-192-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2512-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-1-year-warranty-gv-n5070wf3-12gd-gv-n5070wf3-12gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-oc-geforce-rtx-5050-low-profile-graphics-card-gddr6-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2587-mhz-core-clock-20-gbps-memory-clock-1-year-warranty-gv-n5050-oc-8gl-gv-n5050-oc-8gl</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-windforce-geforce-rtx-5060-ti-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2572-mhz-core-clock-28-gbps-memory-clock-dual-rgb-windforce-hawk-fans-1-year-warranty-gv-n506twf2-8gd-gv-n506twf2-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-ice-geforce-rtx-5060-ti-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-core-clock-28-gbps-memory-clock-dual-windforce-hawk-fans-white-1-year-warranty-gv-n506teagle-oc-ice-gv-n506teagle-oc-ice</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-geforce-rtx-5060-ti-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-core-clock-28-gbps-memory-clock-dual-windforce-hawk-fans-1-year-warranty-gv-n506teagle-oc-8gd-gv-n506teagle-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-max-oc-geforce-rtx-5060-ti-graphics-card-gddr7-16gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2617-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-1-year-warranty-gv-n506teaglemaxoc-16-gv-n506teaglemaxoc-16</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-eagle-oc-ice-geforce-rtx-5060-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2550-mhz-core-clock-28-gbps-memory-clock-dual-windforce-hawk-fans-white-1-year-warranty-gv-n5060eagle-oc-ice-gv-n5060eagle-oc-ice</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aero-oc-geforce-rtx-5060-graphics-card-gddr7-8gb-128-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2595-mhz-core-clock-28-gbps-memory-clock-triple-windforce-hawk-fans-dual-bios-white-1-year-warranty-gv-n5060aero-oc-8gd-gv-n5060aero-oc-8gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5060-oc-dual-fan-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2535-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-vcg50608dfxpb1-o-vcg50608dfxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-nvidia-rtx-a2000-ampere-ray-tracing-workstation-oem-graphic-card-gddr6-12gb-192-bit-memory-4-x-mini-dp-outputs-pci-express-4-0-6001-mhz-memory-clock-1-year-warranty-vcnrtxa2000-12gb-sb-vcnrtxa2000-12gb-sb</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-nvidia-geforce-rtx-5080-solid-core-oc-graphics-card-gddr7-16gb-256-bit-memory-hdmi-dp-outputs-pci-express-5-0-2640-mhz-engine-clock-30-gbps-memory-clock-1-year-warranty-zt-b50800j2-10p-zt-b50800j2-10p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-nvidia-geforce-rtx-5050-twin-edge-oc-graphics-card-gddr6-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2602-mhz-engine-clock-20-gbps-memory-clock-1-year-warranty-zt-b50500h-10m-zt-b50500h-10m</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asrock-amd-radeon-rx-6600-challenger-d-graphics-card-gddr6-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-4-0-2491-mhz-boost-clock-14-gbps-memory-clock-1-year-warranty-90-ga2rzz-00uanf-90-ga2rzz-00uanf</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-prime-geforce-rtx-5080-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2655-mhz-core-clock-30-gbps-memory-clock-triple-axial-tech-fans-1-year-warranty-90yv0lx0-m0na00-90yv0lx0-m0na00</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-geforce-gt-710-graphics-card-ddr3-2gb-64-bit-memory-hdmi-2-1b-dvi-d-sub-outputs-pci-express-2-0-954-mhz-boost-clock-1600-mhz-memory-clock-1-year-warranty-gv-n710d3-2gl-gv-n710d3-2gl</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-gaming-oc-geforce-rtx-5080-graphics-card-gddr7-16gb-256-bit-memory-hdmi-2-1b-dp-2-1b-outputs-pci-express-5-0-2730-mhz-core-clock-30-gbps-memory-clock-triple-windforce-hawk-fans-rgb-halo-1-year-warranty-gv-n5080gaming-oc-16g-gv-n5080gaming-oc-16g</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5060-gaming-trio-oc-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2625-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-912-v537-021-912-v537-021</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=msi-geforce-rtx-5060-gaming-oc-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2640-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-912-v537-023-912-v537-023</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=nvidia-rtx-pro-6000-blackwell-workstation-edition-graphics-card-24064-cuda-cores-gddr7-96gb-512-bit-memory-1792-gb-sec-memory-clock-4x-display-port-outputs-pci-express-5-0-4000-ai-tops-1-year-warranty-900-5g144-2200-000-900-5g144-2200-000</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=pny-geforce-rtx-5060-argb-epic-x-rgb-oc-triple-fan-graphics-card-gddr7-8gb-128-bit-memory-hdmi-dp-outputs-pci-express-5-0-2580-mhz-engine-clock-28-gbps-memory-clock-1-year-warranty-vcg50608tfxxpb1-o-vcg50608tfxxpb1-o</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=zotac-gaming-geforce-rtx-3050-twin-edge-oc-graphics-card-gddr6-6gb-96-bit-memory-hdmi-2-1-dp-2-1a-outputs-pci-express-4-0-1477-mhz-engine-clock-14-gbps-memory-clock-1-year-warranty-zt-a30510h-10l-zt-a30510h-10l</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5070-ti-infinity-graphics-card-8960-cuda-cores-gddr7-16gb-256-bit-memory-pci-express-5-0-2670-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-gv-n507taorus-if-16gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-nvidia-rtx-pro-4500-blackwell-workstation-graphics-card-10496-cuda-cores-gddr7-32gb-256-bit-memory-pci-express-5-0-2407-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-b11f2aa</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=gigabyte-aorus-geforce-rtx-5070-infinity-graphics-card-6144-cuda-cores-gddr7-12gb-192-bit-memory-pci-express-5-0-2715-mhz-boost-clock-28-gbps-memory-clock-1-year-warranty-gv-n5070aorus-if-12gd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-laptop-16-fhd-2k-touchscreen-display-12-core-intel-core-ultra-7-155u-16gb-lpddr5x-1tb-ssd-backlit-kb-fingerprint-thunderbolt-4-win-11-home-storm-grey-eat-16gb-usb-pen</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-x1-carbon-gen-13-aura-edition-intel-ultra-7-258v-beats-u7-165-14-28k-2880-x-1800-oled-agar-32gb-ddr5-1tb-ssd-gen-5-1080p-ir-camera-wifi-70-win-11-pro---blackupgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-rog-strix-g16-g615jpr-gaming-laptop-16-fhd-165hz-intel-core-i9-14900hx-32gb-ram-1tb-ssd-geforce-rtx-5070-8gb-english-keyboard-windows-11-eclipse-gray</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-ideapad-slim-3-15iru8-156fhd-display-intel-i3-1315u-8gb-ram-256gb-ssd-integrated-intel-uhd-graphics-win11-arctic-grey-82x70047ax-uae-version</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=acer-nitro-v-anv15-gaming-laptop-13th-gen-intel-core-i7-13620h-10-cores-upto-49ghz16gb-ddr5512gb-ssd6gb-nvidiageforcertx-4050156-fhd-ips-165hzw11wifi-6backlit-kbobsidian-black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-16-2k-touch-laptop-core-ultra-7-256v-16gb-512gb-ssd-windows-11-copilot-pc-luna-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=dell-156-laptop-dc15250-fhd-display-intel-core-i5-1334u-16gb-ddr-4-ram-512gb-ssd-windows-11-home-color---black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-156-i5-gaming-laptop-156-fhd-1920x1080-144hz-intel-core-i5-12450h-nvidia-geforce-rtx-3050-32gb-ram-1tb-ssd-backlit-kb-touchpad-sd-card-readerupgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-3-business-laptop-16-wuxga-display-intel-core-ultra-7-255h-16gb-ddr5-ram-512gb-ssd-intel-arc-graphics-englisharabic-backlit-keyboard-black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-ai-laptop-15-fd2017ne-2026-model-156-fhd-display-intel-core-ultra-5-225u-24gb-ddr5-ram-512gb-ssd-win11-en-ar-keyboard-uae-version-silver-d36d3ea</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-hyperx-omen-gaming-laptop-2026-i7-14650hx-nvidia-geforce-rtx-5060</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-3-business-laptop-16-wuxga-display-intel-core-ultra-7-255h-32gb-ddr5-ram-1tb-ssd-intel-arc-graphics-backlit-keyboard-black-upgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-aio-v100-all-in-one-desktop-238-fhd-ips-display-intel-n100-i3-alternative-16gb-ddr4-512gb-ssd-wi-fi-6-windows-11-pro-wired-keyboard-mouse-black-upgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-loq-gaming-ai-laptop-396-cm-fhd-ips-144hz-100-srgb-freesync-amd-8-core-ryzen-7-170-16gb-ram-512gb-ssd-geforce-rtx-5050-gddr7-440-ai-tops-backlit-nahimic-privacy-camera-win11-icp-acc</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-156-i5-gaming-laptop-156-fhd-1920x1080-144hz-intel-core-i5-12450h-nvidia-geforce-rtx-3050-16gb-ram-1tb-ssd-backlit-kb-touchpad-sd-card-reader-cameraupgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-156-full-hd-touchscreen-laptop-intel-i7-1355u-beats-i9-10880h-32gb-ram-1tb-ssd-intel-iris-xe-graphics-win-11-fast-charge-wi-fi-6-wchargermouse-32gb-ram-1tb-ssd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-2025-omnibook-x-flip-2-in-1-copilot-pc-16-2k-400nits-touch-screen-laptop-ultra-7-256vbeats-ultra-7-155u-16gb-ram-1tb-ssd-23h-battery-win-11-backlit-kb-wstylus-pen</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-3-business-laptop-16-wuxga-display-intel-core-ultra-5-225u-16gb-ddr5-ram-512gb-ssd-intel-graphics-backlit-keyboard-win-11-black-upgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-business-27-13th-i7-all-in-one-desktop-computer-fhd-display-32gb-ram-1tb-ssd-ir-camera-rj-45-wi-fi-6-wired-kb-mouse-windows-11-pro-black-with-adata-512-external-ssd-bundleupgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-e14-gen-7-business-laptop-14-wuxga-anti-glare-intel-core-ultra-7-255h-16-gb-ddr5-5600-512gb-ssd-backlit-fingerprint-win-11-pro-black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-t14-gen-5-business-laptop-14-fhd-ips-intel-ultra-7-155u-32gb-ddr5-ram-1tb-ssd-5mp-webcam-fingerprint-backlit-wi-fi-6e-2-thunderbolt-4-ai-pc-w11p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-g2-16-in-fhd-ai-business-laptop-intel-ultra-7-155h-16-core-beat-i7-13705h-arc-graphics-32gb-ram-ddr5-ssd-pcie-1tb-wi-fi-6e-kb-backlight-fr</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=newest-lenovo-thinkpad-e14-gen-7-business-laptop-14-wuxga-anti-glare-intel-core-ultra-7-255h-32gb-ddr5-ram-1tb-ssd-nvme-backlit-fingerprint-win-11-pro-blackupgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-all-in-one-24-inch-desktop-13th-generation-intel-core-i5-1335u-processor-8gb-ddr4-ram-512gb-nvme-ssd-238-fhd-display-windows-11-shell-white</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-loq-15irx10-gaming-laptop-156-fhd-ips-144hz-display-intel-core-i5-13450hx-16gb-ddr5-ram-512gb-ssd-nvidia-geforce-rtx-5050-8gb-white-backlit-eng-keyboard-luna-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-omen-16-gaming-laptop-intel-ultra-9-285h-16gb-ddr5-ram-1tb-pcie-ssd-16-in-wqxga-2560x1600-240hz-display-nvidia-g-force-rtx-5070-rgb-backlit-keyboard-w11-home</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-i7-touchscreen-laptop-10-core-intel-core-i7-1355u-up-to-5ghz-beat-core-7-160u-16gb-ram-156-in-ssd-fhd-intel-iris-xe-graphics-win-11-pro-wifi6-with-laptop</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-yoga-7i-2-in-1-laptop-16-2k-touchscreen-display-core-ultra-7-155u-up-to-480-ghz-16gb-ddr5-1tb-pcie-ssd-wi-fi-6e-backlit-kb-fp-reader-webcam-keypad-pdg-hdmi-win-11-pro</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-e16-business-laptop-160-ips-fhd-display-intel-13th-gen-i5-1335u-16gb-ram-512gb-ssd-fingerprint-reader-thunderbolt-4-fhd-webcam-wifi-6-win-11p</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-1-business-laptop-160-non-touch-ips-wuxga-display-intel-13th-gen-i5-1335u-16gb-ram-1tb-ssd-backlit-kyb-fingerprint-reader-2-thunderbolt-4-win-11-whub-us-version</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-wultra-7-16g-lpddr5x-1tb-ssd-oled-yoga-pen-16-wuxga</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-all-in-one-27-inch-desktop-13th-generation-intel-core-i7-1355u-processor16gb-ddr4-ram1tb-m2-ssdintel-iris-x-graphics-windows-11-pro---shell-white</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkbook-16-g7-16-fhd-laptop-computer-14th-gen-intel-16-core-ultra-7-255h-32gb-ddr5-ram-2tb-pcie-ssd-wifi-6-bt-52-backlight-keyboard-fingerprint-reader-windows-11-proupgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-15-13th-gen-intel-core-i5-1334u-16gb-ddr4512gb-ssd-anti-glare-micro-edge-fhd-156396cm-windows-11-office-365-silver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-15-gaming-laptop-156-fhd-ips-anti-glare-144hz-intel-8-core-i5-12450h-beat-i7-11800h-16gb-ram-512gb-ssd-geforce-rtx-3050-backlit-bo-fast-charging-win11-wicp-accessory-upgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-15-laptop-for-business-student-156-fhd-micro-edge-display-intel-core-i3-1215u-up-to-440ghz-16gb-ram-512gb-nvme-ssd-720p-webcam-numpad-usb-c-wi-fi-fp-reader-pdg-hdmi-win-11-pro</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-omnibook-x-flip-14-fm0013dx-2-in-1-laptop-laptop-touchscreen-14-wuxga-ips-intel-8-core-ultra-5-226v-intel-arc-130v-gpu-thunderbolt-4-windows-11-home-16gb-ram-512gb-ssd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-156-i5-gaming-laptop-156-fhd-19201080-144hz-intel-core-i5-12450h-nvidia-geforce-rtx-3050-32gb-ram-2tb-ssd-backlit-kb-touchpad-sd-card-reader-webcam-win-11-blue-us-version</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-15-gaming-laptop-2024-156-fhd-ips-144hz-intel-i5-13420h-8-core-nvidia-geforce-rtx-3050-6gb-gddr6-backlit-keyboard-wi-fi-6-win11-home-16gb-ram-512gb-ssd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-3-16-fhd-business-laptop-computer-intel-16-core-ultra-7-255h-beat-i9-13900h-arc-140t-64gb-ddr5-ram-2tb-pcie-ssd-wifi-6e-bluetooth-53-webcam-windows-11-pro</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7-2-in-1-personal-laptop-2026-16-1920x1200-touch-intel-8-core-ultra-7-256v-16gb-lpddr5-512gb-ssd-win11-pro-backlit-kb-wi-fi-7-bt-54-thunderbolt-4-1080p-ir-camera-luna-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-83dl0002us-16-2k-touch-core-ultra-7-16gb-1tb-ssd-w11-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7-laptop-uae-version-intel-core-ultra-7-256v-intel-arc-graphics-16gb-ram-512gb-ssd-14wuxga-oled-display-luna-grey-win11-2y-premium-care-83jq00b0ax</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-27-inch-all-in-one-desktop-pc-fhd-display-13th-gen-intel-core-i7-1355u-16-gb-ram-512-gb-ssd-intel-uhd-graphics-windows-11-non-touch-upgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-gen-3-business-laptop-16-wuxga-display-intel-core-ultra-7-255h-16gb-ddr5-ram-1tb-ssd-intel-arc-graphics-backlit-keyboard-black-upgrade</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-omnibook-x-flip-2-in-1-laptop-2025-16-wuxga-ips-touchscreen-ultra-7-256v-8-core-arc-graphics-140v-16gb-lpddr51tb-ssd-backlit-kb-thunderbolt-4-wi-fi-6e-win11-home</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-15-fd1311tu-laptop-156-fhd-ips-display-intel-core-ultra-5-125h-8gb-ram-512gb-ssd-intel-graphics-english-keyboard-windows-11-pro-natural-silver-ck6u4pauuf</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-newest-v15-gen-4-business-laptop-156-fhd-display-intel-core-i5-13420h-beat-i7-1355u-16gb-ram-1tb-ssd-hdmi-rj45-webcam-numeric-keypad-wi-fi-windows-11-pro-black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=asus-vivobook-15-slim-laptop-cool-silver-156fhd-1920-x-1080-display-intel-core-7-150u-intel-graphics-16gb-ram-512gb-ssdwin11-x1504vap-bq715wl</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-legion-5-15irx10-gaming-laptop-intel-core-i9-14900hx-151-wqxga-oled-165hz-rtx-5070-8gb-32gb-ddr5-1tb-ssd-windows-11-pro-ai-la1-chip-backlit-keyboard-eclipseblack-uae-version</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-omnibook-3-16-bu0007dx-16-2k-touchscreen-laptop-intel-core-ultra-7-255u-2025-pcie-ssd-1920-x-1200-ips-display-wi-fi-windows-11-ms-office-mica-silver-16gb-ram-512gb-ssd</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-victus-fhd-gaming-laptop-396-cm-144hz-rtx-3050-8-core-intel-core-i5-13420h-16gb-ram-512gb-ssd-wi-fi-6-long-battery-life-numeric-keypad-backlit-keyboard-win-11-pro-with</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-laptop-intel-core-ultra-5-322-processor-16gb-ddr5-ram-512gb-nvme-ssd-14-2k-wuxga-oled-touchscreen-display-intel-graphics-windows-11-home-luna-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-legion-5-15irx10-384-cm-wqxga-oled-gaming-laptop-14th-gen-intel-core-i9-14900hx-16ghz-nvidia-geforce-rtx-5070-8gb-gddr7-32gb-ddr5-ram-1tb-nvme-m2-ssd-gigabit-lan-wifi-7-2x2</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7i-2-in-1-business-laptop-160-touch-fhd-ips-intel-core-ultra-7-155u-beats-i7-1335u-16gb-lpddr5x-2tb-ssd-backlit-kyb-fp-reader-2-thunderbolt-4-win11h-wai-copilot-dkz-hub</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-laptop-for-business-and-student-156-inch-hd-touchscreen-intel-6-core-i3-1215u-processor-32gb-ram-1tb-ssd-lntel-uhd-graphics-windows-11-home-with-microsoft-office-lifetime-licenseupgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-t14-gen-5-21mc004yus-14-touchscreen-notebook---wuxga---amd-ryzen-7-pro-8840u---32-gb---512-gb-ssd---english-keyboard---black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded---156-touch-screen-laptop---intel-core-i5-1235u---16gb-memory---512gb-ssd---natural-silver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=dell-latitude-7000-7450-laptop-14-inch-full-hd-plus-intel-core-ultra-5-135u-16gb-ssd-256gb-titan-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-yoga-7-2-in-1-with-ryzen-ai-5-14-oled-touch-16gb-ram-yoga-pen-copilot-pc-amd-ryzen-ai-5-340-processor-wuxga-touchdisplay-1tb-of-ssd-wi-fi-7-fingerprint-reader-and-windows-11-home</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-2023-laptop-13th-genintel-core-i7-1355u-156inch-fhd-2tb-ssd-64gb-ramshared-intel-iris-xe-graphicswindows-11-homeenglish-keyboardsilver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-16-fhd-13th-gen-intel-10-core-i5-1335u-beat-i7-1270p-16gb-ddr4-ram-1tb-pcie-ssd-wifi6-bt-backlit-kb-readerupgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hpupgraded-14-business-laptop-with-14-fhd-display-intel-core-i5-1335u-processor-16gb-ddr4-ram-512gb-nvme-ssd-intel-iris-xe-graphics-backlit-keyboard-windows-11-natural-silver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-2024-yoga-7i-2-in-1-ai-laptop-16-wuxga-touch-intel-12-core-ultra-7-155u-beat-i7-1355u-16gb-lpddr5x-ram-1tb-ssd-backlit-fhd-ir-webcam-ai-copilot-win11-portable-ssdstylus</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-victus-gaming-laptop-12th-gen-intel-8-core-i5-12450h-8gb-ram-512gb-ssd-4gb-nvidia-geforce-rtx-3050-156-fhd-1920-x-1080-144hz-windows-11-home</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-156-touchscreen-laptop-15-inch-hd-student-laptops-12th-gen-intel-10-cores-processor-beat-i7-1195g7-32gb-ram-1tb-pcie-ssd-iris-xe-graphics-wi-fi-6e-win11-silver-bwe-accessories</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-e16-gen-1-business-laptop-160-ips-wuxga-intel-i5-1335u-10-core-16gb-ram-512gb-pcie-ssd-backlit-kyb-fingerprint-thunderbolt-4-wifi-6-win-11-pro</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-e16-business-laptop-16-fhd-anti-glare-intel-13th-gen-10-core-i7-1355u-40gb-ram-1tb-ssd-backlit-fingerprint-ist-hub-fhd-webcam-wi-fi-6-win-11-pro-black</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-hyperx-omen-15-ga0070wm-laptop-153-wuxga-ips-led-165hz-display-intel-core-ultra-7-255h-16gb-ram-1tb-ssd-nvidia-geforce-rtx-5060-8gb-gpu-eng-kb-win11-black-dk3s0uaaba</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-all-in-one-desktop-with-238-fhd-ips-display---13th-gen-intel-core-i5-1335u-processor--intel-iris-xe-graphics---16gb-ddr4-ram---1tb-nvme-ssd--white-keyboard-mouse---windows-11---shell-white</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-2024-newest-15-business-laptop-with-156-fhd-display-intel-core-i3-1315u-processor-8gb-ddr4-ram-512gb-nvme-ssd-intel-iris-xe-graphics-backlit-keyboard-windows-11-natural-silver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-upgraded-thinkpad-e14-g6-14-wuxga-intel-ultra-7-155h14th-gen-processor-32gb-ram-ddr5-1tb-nvme-intel-arcgraphics-windows-11-pro-w-bluetooth-headset</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-omnibook-x-flip-2-in-1-laptop-next-gen-ai-14-fk0001ne-14-2k-touchscreen-amd-ryzen-ai-5-16gb-lpddr5-ram-512gb-ssd-windows-11-meteor-silver-enar-keyboard-uae-version</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkbook-16-g8-ial-laptop-16-wuxga-ips-display-intel-core-ultra-9-185h-16gb-ddr5-ram-512gb-ssd-intel-arc-graphics-backlit-eng-keyboard-arctic-grey</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-156-fhd-business-laptop-with-office-lifetime-license-windows-11-pro-12th-gen-intel-core-i5-1235u-up-to-44-ghz-32gb-ram-1tb-pcie-ssd-numeric-keypad-wi-fi-6-bt-53-wlanbertent-mouse</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-laptop---12th-genintel-core-i5-1235u-156inch-fhd-512gb-ssd-8gb-ramintel-iris-xe-graphicswindows-11-english-keyboardnatural-silverinternational-version---15-fd0999nr</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-omnibook-5-flip-2-in-1-14-fhd-touch-screen-laptop-intel-core-7-150uintel-graphics-copilot-backlit-silver-16gb-ram-ddr5-512gb-ssd-windows-11-home-bundle-with-wireless-mouse</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=lenovo-thinkpad-e16-g2-21ma003rge---16-wuxga-intel-ultra-7-155h-32gb-1tb-windows-11-pro</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-2023-laptop-13th-genintel-core-i7-1355u-156inch-fhd-1tb-ssd-32gb-ramshared-intel-iris-xe-graphicswindows-11-homeenglish-keyboardsilver-upgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-156-inch-windows-laptop-with-ips-micro-edge-full-hd-anti-glare-display-intel-core-i7-1355u-16-gb-ram-1-tb-ssd-windows-11-home-natural-silver-15-fd0182wmupgraded</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=hp-upgraded-2024-newest-15s-laptop-with-156-fhd-display-intel-core-i7-1355u-processor-16gb-ddr4-ram-1tb-nvme-ssd-intel-iris-x-graphics-windows-11-natural-silver</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
