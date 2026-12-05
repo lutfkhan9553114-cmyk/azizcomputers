@@ -7,6 +7,37 @@
 
 const products = [
   {
+    id: 'B0TESTLOQ1',
+    name: 'Lenovo LOQ 15IRX9 Gaming Laptop, 15.6" FHD 144Hz, Intel Core i7-13650HX, 16GB DDR5, 1TB SSD, NVIDIA GeForce RTX 4060 8GB, Windows 11, Luna Grey',
+    slug: 'lenovo-loq-15irx9-gaming-laptop-15-6-fhd-144hz-intel-core-i7-13650hx-16gb-ddr5',
+    brand: 'Lenovo',
+    category: 'laptops',
+    subcategory: 'Gaming Laptop',
+    price: 5740,
+    salePrice: 5599,
+    images: ['https://m.media-amazon.com/images/I/71aaa._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61bbb._AC_.jpg', 'https://m.media-amazon.com/images/I/81ccc._AC_SL1500_.jpg'],
+    shortDescription: 'POWERFUL PERFORMANCE: Intel Core i7-13650HX processor with 14 cores and up to 4.9GHz boost',
+    description: 'POWERFUL PERFORMANCE: Intel Core i7-13650HX processor with 14 cores and up to 4.9GHz boost. NVIDIA GeForce RTX 4060 8GB GDDR6 graphics for smooth 1080p gaming. 15.6" FHD IPS display with 144Hz refresh rate and 100% sRGB. 16GB DDR5-4800 RAM and fast 1TB PCIe NVMe SSD. The Lenovo LOQ 15 brings serious gaming power at a sensible price. Lenovo AI Engine+ tunes performance on the fly.',
+    specifications: {
+      'Model Name': 'LOQ 15IRX9',
+      'Screen Size': '15.6 Inches',
+      'Colour': 'Luna Grey',
+      'Hard Disk Size': '1 TB',
+      'CPU Model': 'Core i7',
+      'RAM Memory Installed Size': '16 GB',
+      'Operating System': 'Windows 11 Home',
+      'Graphics Card Description': 'Dedicated',
+      'Item Weight': '2.4 kg',
+      'Processor Count': '14',
+      'Warranty': '2 years'
+    },
+    stock: 10,
+    sku: '83DV00ABAX',
+    featured: false,
+    newProduct: false,
+    tags: ['lenovo', 'gaming laptop']
+  },
+  {
     id: 'aio-001',
     name: 'Lenovo AIO A100 All-in-One Desktop PC – 23.8″ FHD IPS Display, Intel Core i3-N305, 16GB DDR4 RAM, 512GB SSD, Wi-Fi 6, Windows 11 Pro, Wireless Keyboard & Mouse - Cloud Grey',
     slug: 'lenovo-aio-a100-desktop-pc',
