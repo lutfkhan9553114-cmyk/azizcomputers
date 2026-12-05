@@ -59,8 +59,10 @@ function createApp(options) {
     if (stamp !== cache.mtime) {
       const list = readConst(fs.readFileSync(pFile, 'utf8'), 'products');
       const byId = {};
-      list.forEach((p) => { if (p && p.id) { byId[p.id] = p; } });
+      const bySku = {};
+      list.forEach((p) => { if (p && p.id) { byId[p.id] = p; bySku[p.sku || p.id] = p; } });
       cache.products = byId;
+      cache.bySku = bySku;
       cache.config = readConst(fs.readFileSync(cFile, 'utf8'), 'storeConfig');
       cache.mtime = stamp;
     }
@@ -90,7 +92,9 @@ function createApp(options) {
       if (qty > stock || qty > 99) { throw clientError('Only ' + Math.min(stock, 99) + ' of "' + String(p.name).slice(0, 60) + '" available.'); }
       const price = (p.salePrice != null && p.salePrice < p.price) ? p.salePrice : p.price;
       subtotalFils += Math.round(price * 100) * qty;
-      lines.push((p.sku || p.id) + ' x' + qty);
+      /* "SKU x2 @ 1299.00": the unit price (excl. VAT) at the time of the order,
+         so the receipt stays right even if the catalogue price changes later */
+      lines.push((p.sku || p.id) + ' x' + qty + ' @ ' + (Math.round(price * 100) / 100).toFixed(2));
     });
     if (!lines.length) { throw clientError('Your cart is empty.'); }
 
@@ -127,6 +131,49 @@ function createApp(options) {
     return out;
   }
 
+  /* the reverse: every "SKU x2 @ 1299.00" line, in order, from items, items_2 ... */
+  function itemLines(m) {
+    const n = (k) => (k === 'items' ? 1 : Number(k.slice(6)));
+    return Object.keys(m || {}).filter((k) => /^items(_\d+)?$/.test(k)).sort((a, b) => n(a) - n(b))
+      .map((k) => m[k]).join('; ').split('; ').map((l) => l.trim()).filter(Boolean);
+  }
+
+  const sameSecret = (a, b) => {
+    const x = Buffer.from(String(a || '')), y = Buffer.from(String(b || ''));
+    return x.length > 0 && x.length === y.length && crypto.timingSafeEqual(x, y);
+  };
+
+  /* Full order for the success page and receipt: items with names and photos,
+     the price breakdown and the delivery details the customer typed in. */
+  function orderDetails(pi) {
+    const m = pi.metadata || {};
+    const { products, bySku } = siteData();
+    const num = (v) => (v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v));
+    const items = itemLines(m).map((line) => {
+      const x = /^(.*) x(\d+)(?: @ (\d+(?:\.\d+)?))?$/.exec(line);
+      if (!x) { return { sku: '', name: line, slug: '', image: '', qty: null, unit: null, total: null }; }
+      const p = bySku[x[1]] || products[x[1]];
+      const qty = Number(x[2]);
+      const unit = x[3] === undefined ? null : Number(x[3]);
+      return {
+        sku: x[1],
+        name: p ? String(p.name) : x[1],
+        slug: p ? String(p.slug || '') : '',
+        image: p && Array.isArray(p.images) && p.images[0] ? String(p.images[0]) : '',
+        qty,
+        unit,
+        total: unit === null ? null : Math.round(unit * 100) * qty / 100
+      };
+    });
+    return {
+      details: true,
+      name: m.name || '', phone: m.phone || '', email: m.email || '',
+      address: m.address || '', city: m.city || '',
+      subtotal: num(m.subtotal), delivery: num(m.delivery), vat: num(m.vat),
+      items
+    };
+  }
+
   const app = express();
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -155,8 +202,7 @@ function createApp(options) {
 
   function orderText(pi) {
     const m = pi.metadata || {};
-    const items = ['items'].concat([2, 3, 4, 5, 6, 7, 8].map((i) => 'items_' + i))
-      .map((k) => m[k]).filter(Boolean).join('; ');
+    const items = itemLines(m).join('; ');
     const total = ((pi.amount || 0) / 100).toFixed(2) + ' ' + String(pi.currency || '').toUpperCase();
     return [
       'NEW PAID ORDER ' + (m.ref || pi.id),
@@ -313,14 +359,21 @@ function createApp(options) {
     if (!/^pi_[A-Za-z0-9]+$/.test(id)) { return res.status(400).json({ error: 'Invalid payment.' }); }
     try {
       const pi = await stripe.paymentIntents.retrieve(id);
-      res.json({
+      const out = {
         paid: pi.status === 'succeeded',
         processing: pi.status === 'processing',
         ref: (pi.metadata && pi.metadata.ref) || '',
         total: (pi.amount || 0) / 100,
         currency: String(pi.currency || '').toUpperCase(),
         at: (pi.created || 0) * 1000
-      });
+      };
+      /* Name, address and items only for the customer who paid: Stripe hands
+         their browser the payment's client secret on the way back to the site.
+         The payment id alone (which can end up in a shared link) is not enough. */
+      if (sameSecret(req.query.client_secret, pi.client_secret)) {
+        Object.assign(out, orderDetails(pi));
+      }
+      res.json(out);
     } catch (err) {
       console.error('verify-payment failed:', err && err.message);
       res.status(502).json({ error: 'Could not confirm the payment.' });

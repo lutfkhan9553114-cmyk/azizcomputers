@@ -18,11 +18,15 @@ function ok(name, fn) {
 
 /* a stand-in for the Stripe SDK */
 const created = [];
+let retrieveMeta = null; // metadata the fake "retrieve" returns (null = a bare payment)
 const fakeStripe = {
   paymentIntents: {
     async create(params) { created.push(params); return { id: 'pi_test123', client_secret: 'pi_test123_secret_x', ...params }; },
     async retrieve(id) {
-      return { id, status: 'succeeded', amount: 12345, currency: 'aed', created: 1790000000, metadata: { ref: 'AZ-TEST01' } };
+      return {
+        id, client_secret: id + '_secret_ok', status: 'succeeded', amount: 12345, currency: 'aed', created: 1790000000,
+        metadata: retrieveMeta || { ref: 'AZ-TEST01' }
+      };
     }
   },
   webhooks: {
@@ -140,6 +144,57 @@ const fakeStripe = {
     assert.strictEqual(d.paid, true);
     assert.strictEqual(d.at, 1790000000 * 1000);
     assert.strictEqual((await fetch(base + '/api/verify-payment?payment_intent=bad')).status, 400);
+  });
+
+  await ok('each order line records the unit price paid (excl. VAT)', async () => {
+    const r = await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 2 }], customer });
+    assert.strictEqual(r.status, 200);
+    const m = created[created.length - 1].metadata;
+    assert.strictEqual(m.items, (cheap.sku || cheap.id) + ' x2 @ ' + priceOf(cheap).toFixed(2));
+  });
+
+  await ok('verify-payment: order details only with the right client secret', async () => {
+    const r = await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 2 }], customer });
+    assert.strictEqual(r.status, 200);
+    retrieveMeta = created[created.length - 1].metadata;
+    try {
+      const url = base + '/api/verify-payment?payment_intent=pi_abc123';
+      for (const q of ['', '&client_secret=', '&client_secret=pi_abc123_secret_WRONG', '&client_secret=pi_other_secret_ok']) {
+        const d = await (await fetch(url + q)).json();
+        assert.strictEqual(d.paid, true);
+        ['details', 'name', 'phone', 'email', 'address', 'items'].forEach((k) => assert(!(k in d), k + ' leaked with "' + q + '"'));
+      }
+      const d = await (await fetch(url + '&client_secret=pi_abc123_secret_ok')).json();
+      assert.strictEqual(d.details, true);
+      assert.strictEqual(d.name, customer.name);
+      assert.strictEqual(d.city, customer.city);
+      assert.strictEqual(d.items.length, 1);
+      const it = d.items[0];
+      assert.strictEqual(it.name, cheap.name);
+      assert.strictEqual(it.slug, cheap.slug);
+      assert.strictEqual(it.qty, 2);
+      assert.strictEqual(it.unit, priceOf(cheap));
+      assert.strictEqual(it.total, Math.round(priceOf(cheap) * 100) * 2 / 100);
+      assert.strictEqual(Math.round((d.subtotal + d.delivery + d.vat) * 100), Math.round(Number(retrieveMeta.subtotal) * 100 + Number(retrieveMeta.delivery) * 100 + Number(retrieveMeta.vat) * 100));
+    } finally { retrieveMeta = null; }
+  });
+
+  await ok('verify-payment: a long cart comes back in order, and old orders without prices still work', async () => {
+    const pick = products.filter((p) => p.stock > 0).slice(0, 30);
+    const r = await post('/api/create-payment-intent', { items: pick.map((p) => ({ id: p.id, qty: 1 })), customer });
+    assert.strictEqual(r.status, 200);
+    retrieveMeta = created[created.length - 1].metadata;
+    try {
+      let d = await (await fetch(base + '/api/verify-payment?payment_intent=pi_abc123&client_secret=pi_abc123_secret_ok')).json();
+      assert.deepStrictEqual(d.items.map((i) => i.name), pick.map((p) => p.name));
+      retrieveMeta = { ref: 'AZ-OLD001', name: 'Old', city: 'Dubai', items: (pick[0].sku || pick[0].id) + ' x3; UNKNOWN-SKU x1' };
+      d = await (await fetch(base + '/api/verify-payment?payment_intent=pi_abc123&client_secret=pi_abc123_secret_ok')).json();
+      assert.strictEqual(d.items[0].name, pick[0].name);
+      assert.strictEqual(d.items[0].qty, 3);
+      assert.strictEqual(d.items[0].unit, null);
+      assert.strictEqual(d.items[1].name, 'UNKNOWN-SKU');
+      assert.strictEqual(d.subtotal, null);
+    } finally { retrieveMeta = null; }
   });
 
   await ok('webhook: bad signature is rejected', async () => {

@@ -32,6 +32,7 @@
 .ok-box{background:#0E1013;color:#EDEDE8;border:1px solid rgba(200,162,74,.35);border-radius:var(--radius-lg);padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.25);}
 .ok-box h2{font-family:var(--display);font-weight:500;font-size:22px;margin:0 0 4px;color:#EDEDE8;}
 .ok-box .ok-sub{color:#9AA0A8;font-size:14px;margin:0 0 18px;}
+.ok-lbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8E949C;margin-bottom:6px;}
 
 /* glowing check */
 .ok-hero{text-align:center;padding:40px 26px 34px;background:radial-gradient(120% 90% at 50% 0%,#1d1a10 0%,#0E1013 70%);}
@@ -46,45 +47,91 @@
 .ok-hero.is-pending .ok-check{border-color:#9AA0A8;color:#9AA0A8;animation:none;box-shadow:none;}
 .ok-hero.is-bad .ok-check{border-color:#D9534F;color:#D9534F;animation:none;box-shadow:0 0 30px rgba(217,83,79,.35);}
 
+/* delivery estimate */
+.ok-delivery{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;align-items:start;}
+.ok-eta b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.15;color:#C8A24A;}
+.ok-eta small{display:block;margin-top:6px;color:#B4B9C0;font-size:13.5px;}
+.ok-ship b{display:block;font-size:16px;color:#EDEDE8;}
+.ok-ship p{margin:4px 0 0;color:#B4B9C0;font-size:14px;}
+.ok-next{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid #2A2F36;color:#9AA0A8;font-size:14px;}
+
 /* reference details */
 .ok-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(200,162,74,.25);border:1px solid rgba(200,162,74,.25);border-radius:var(--radius);overflow:hidden;}
 .ok-cell{background:#14171C;padding:14px 16px;}
-.ok-cell span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8E949C;margin-bottom:5px;}
+.ok-cell .ok-lbl{margin-bottom:5px;}
 .ok-cell b{font-size:16px;font-weight:600;color:#EDEDE8;}
 .ok-cell b.mono{font-family:var(--mono);color:#C8A24A;letter-spacing:.03em;}
 .ok-paid{color:#4CD07D !important;}
+.ok-ref-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ok-mini{font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#C8A24A;background:transparent;border:1px solid rgba(200,162,74,.45);border-radius:999px;padding:3px 10px;cursor:pointer;}
+.ok-mini:hover{background:rgba(200,162,74,.14);}
 
-/* timeline */
-.ok-steps{list-style:none;margin:0;padding:0;position:relative;}
-.ok-steps li{position:relative;padding:0 0 22px 46px;}
-.ok-steps li:last-child{padding-bottom:0;}
-.ok-steps li::before{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:2px;background:#2A2F36;}
-.ok-steps li:last-child::before{display:none;}
-.ok-dot{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:#14171C;border:2px solid #3A4048;display:grid;place-items:center;font-size:12px;font-weight:700;color:#8E949C;}
-.ok-steps b{display:block;font-size:15px;color:#9AA0A8;font-weight:600;}
-.ok-steps small{color:#6F757D;font-size:13px;}
-.ok-steps li.is-done .ok-dot{background:#C8A24A;border-color:#C8A24A;color:#1B1508;box-shadow:0 0 16px rgba(200,162,74,.55);}
-.ok-steps li.is-done::before{background:#C8A24A;}
-.ok-steps li.is-done b{color:#EDEDE8;}
-.ok-steps li.is-done small{color:#B4B9C0;}
+/* items and totals */
+.ok-items{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;}
+.ok-item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:14px;align-items:center;}
+.ok-thumb{width:60px;height:60px;border-radius:10px;background:#fff;overflow:hidden;display:grid;place-items:center;}
+.ok-thumb img{width:100%;height:100%;object-fit:contain;}
+.ok-iname{min-width:0;}
+.ok-iname a,.ok-iname span{color:#EDEDE8;font-weight:600;font-size:14.5px;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ok-iname a:hover{color:#C8A24A;}
+.ok-iname small{display:block;color:#8E949C;font-size:13px;margin-top:3px;}
+.ok-iprice{color:#EDEDE8;font-weight:600;white-space:nowrap;}
+.ok-totals{margin:18px 0 0;padding-top:14px;border-top:1px solid #2A2F36;display:grid;gap:8px;}
+.ok-totals div{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;color:#B4B9C0;}
+.ok-totals dt,.ok-totals dd{margin:0;}
+.ok-totals .is-total{padding-top:10px;margin-top:4px;border-top:1px solid rgba(200,162,74,.35);color:#EDEDE8;font-size:17px;font-weight:700;}
+.ok-totals .is-total dd{color:#C8A24A;}
 
-/* courier */
-.ok-courier{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;background:#14171C;border:1px dashed rgba(200,162,74,.45);border-radius:var(--radius);padding:16px;}
-.ok-courier .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8E949C;}
-.ok-courier .val{font-size:17px;font-weight:600;color:#EDEDE8;margin-top:3px;}
-.ok-courier .val.mono{font-family:var(--mono);color:#C8A24A;word-break:break-all;}
-.ok-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+/* buttons */
 .ok-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:var(--radius);font:600 14px var(--sans);cursor:pointer;text-decoration:none;border:1px solid #C8A24A;background:transparent;color:#C8A24A;transition:.2s;}
 .ok-btn:hover{background:#C8A24A;color:#1B1508;}
-.ok-btn[disabled],.ok-btn.is-off{opacity:.45;pointer-events:none;}
 .ok-btn.gold{background:#C8A24A;color:#1B1508;}
 .ok-btn.gold:hover{background:#D8B45C;}
+.ok-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;}
 .ok-wa{width:100%;min-height:56px;font-size:16px;background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 8px 26px rgba(37,211,102,.28);}
 .ok-wa:hover{background:#1EBE5A;border-color:#1EBE5A;color:#fff;}
-.ok-wa svg{width:22px;height:22px;fill:currentColor;}
+.ok-wa svg{width:22px;height:22px;fill:currentColor;stroke:none;}
 .ok-foot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-@media(max-width:560px){.ok-grid{grid-template-columns:1fr;}.ok-box{padding:20px;}}
+.ok-mail{text-align:center;color:#8E949C;font-size:13.5px;margin:0;}
+
+@media(max-width:560px){
+  .ok-grid,.ok-delivery{grid-template-columns:1fr;}
+  .ok-box{padding:20px;}
+  .ok-item{grid-template-columns:48px minmax(0,1fr);}
+  .ok-thumb{width:48px;height:48px;}
+  .ok-iprice{grid-column:2;}
+}
 @media(prefers-reduced-motion:reduce){.ok-check,.ok-check svg{animation:none;stroke-dashoffset:0;}}
+
+/* ===== printable receipt: hidden on screen, the only thing printed ===== */
+#receipt{display:none;}
+@media print{
+  @page{size:A4;margin:14mm;}
+  html,body{background:#fff !important;color:#111 !important;}
+  body > *:not(#receipt){display:none !important;}
+  #receipt{display:block !important;}
+}
+.rc{color:#111;font:10.5pt/1.45 'Public Sans',Arial,sans-serif;}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:14px;border-bottom:2px solid #111;}
+.rc-biz{display:flex;gap:12px;align-items:flex-start;flex:1;min-width:0;}
+.rc-biz img{width:54px;height:54px;object-fit:contain;}
+.rc-biz b{display:block;font-size:12pt;}
+.rc-biz p,.rc-doc p{margin:2px 0 0;font-size:9.5pt;color:#333;}
+.rc-doc{text-align:right;flex:none;white-space:nowrap;}
+.rc-doc h1{margin:0 0 6px;font:700 17pt/1.1 'Public Sans',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;}
+.rc-to{margin:14px 0;font-size:10pt;}
+.rc-to p{margin:0;}
+.rc-lbl{display:block;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:#666;margin-bottom:2px;}
+.rc table{width:100%;border-collapse:collapse;font-size:10pt;}
+.rc th{text-align:left;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#555;border-bottom:1px solid #111;padding:6px;}
+.rc td{padding:7px 6px;border-bottom:1px solid #ddd;vertical-align:top;}
+.rc td small{color:#666;font-size:8.5pt;}
+.rc .n{text-align:right;white-space:nowrap;}
+.rc-sum{margin:12px 0 0 auto;width:280px;}
+.rc-sum div{display:flex;justify-content:space-between;padding:3px 0;}
+.rc-sum .is-total{border-top:2px solid #111;margin-top:4px;padding-top:7px;font-weight:700;font-size:12pt;}
+.rc-foot{margin-top:22px;padding-top:10px;border-top:1px solid #ddd;font-size:9pt;color:#444;}
+.rc-foot p{margin:2px 0;}
 </style>
 </head>
 <body>
@@ -95,7 +142,7 @@
   <div class="wrap">
     <div class="ok-card" id="ok-card">
 
-      <section class="ok-box ok-hero is-pending" id="ok-hero">
+      <section class="ok-box ok-hero is-pending" id="ok-hero" aria-live="polite">
         <div class="ok-check"><svg viewBox="0 0 48 48"><path d="M10 25l9 9 19-21"/></svg></div>
         <h1 id="ok-title">Confirming your payment…</h1>
         <p id="ok-text">One moment — please do not close this page.</p>
@@ -103,50 +150,48 @@
 
       <div id="ok-details" class="ok-card" hidden>
 
+        <section class="ok-box ok-delivery" id="ok-delivery" hidden>
+          <div class="ok-eta">
+            <span class="ok-lbl">Estimated delivery</span>
+            <b id="ok-eta-day">—</b>
+            <small id="ok-eta-note"></small>
+          </div>
+          <div class="ok-ship">
+            <span class="ok-lbl">Delivering to</span>
+            <b id="ok-ship-name"></b>
+            <p id="ok-ship-addr"></p>
+          </div>
+          <p class="ok-next" id="ok-next"></p>
+        </section>
+
         <section class="ok-box">
-          <h2>Order details</h2>
-          <p class="ok-sub">Keep this reference — quote it if you contact us.</p>
+          <h2>Order summary</h2>
+          <p class="ok-sub">Quote your order number if you contact us.</p>
           <div class="ok-grid">
-            <div class="ok-cell"><span>Order number</span><b class="mono" id="ok-ref">—</b></div>
-            <div class="ok-cell"><span>Payment status</span><b class="ok-paid" id="ok-status">—</b></div>
-            <div class="ok-cell"><span>Amount</span><b id="ok-amount">—</b></div>
-            <div class="ok-cell"><span>Date &amp; time</span><b id="ok-date">—</b></div>
+            <div class="ok-cell"><span class="ok-lbl">Order number</span>
+              <div class="ok-ref-row"><b class="mono" id="ok-ref">—</b><button class="ok-mini" type="button" id="ok-copy">Copy</button></div></div>
+            <div class="ok-cell"><span class="ok-lbl">Date &amp; time</span><b id="ok-date">—</b></div>
+            <div class="ok-cell"><span class="ok-lbl">Payment</span><b class="ok-paid" id="ok-status">—</b></div>
+            <div class="ok-cell"><span class="ok-lbl">Total paid</span><b id="ok-amount">—</b></div>
           </div>
-        </section>
-
-        <section class="ok-box">
-          <h2>Order progress</h2>
-          <p class="ok-sub">We test every system before it leaves the shop.</p>
-          <ol class="ok-steps">
-            <li class="is-done"><span class="ok-dot">✓</span><b>Order placed &amp; paid</b><small>Your payment has been received.</small></li>
-            <li><span class="ok-dot">2</span><b>Quality check &amp; rig testing</b><small>Our technicians inspect and stress-test your order.</small></li>
-            <li><span class="ok-dot">3</span><b>Dispatched / out for delivery</b><small>Your courier tracking number appears below.</small></li>
-            <li><span class="ok-dot">4</span><b>Delivered</b><small>Enjoy your new hardware.</small></li>
-          </ol>
-        </section>
-
-        <section class="ok-box">
-          <h2>Courier tracking</h2>
-          <p class="ok-sub">Tracking details are sent to you on WhatsApp when your order is dispatched.</p>
-          <div class="ok-courier">
-            <div><div class="lbl">Courier</div><div class="val" id="ok-courier-name">—</div></div>
-            <div><div class="lbl">Tracking ID</div><div class="val mono" id="ok-track-id">—</div></div>
-          </div>
-          <div class="ok-actions">
-            <button class="ok-btn gold" type="button" id="ok-copy">Copy Tracking ID</button>
-            <a class="ok-btn" id="ok-track-link" href="#" target="_blank" rel="noopener">Track on Courier Website</a>
-          </div>
+          <ul class="ok-items" id="ok-items" hidden></ul>
+          <dl class="ok-totals" id="ok-totals" hidden></dl>
         </section>
 
         <a class="ok-btn ok-wa" id="ok-wa" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2zm5.8 14.05c-.25.7-1.45 1.33-2 1.4-.52.07-1.17.1-1.88-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.27-5.05-4.47-.14-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.32.38-.45.51-.15.15-.3.31-.13.6.18.3.78 1.28 1.67 2.07 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.22.57.35.08.12.08.72-.17 1.42z"/></svg>
-          Send Confirmation to WhatsApp
+          Send my order to WhatsApp
         </a>
 
         <div class="ok-foot">
+          <button class="ok-btn gold" type="button" id="ok-print" hidden>
+            <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>
+            Print / save receipt
+          </button>
           <a class="ok-btn" href="shop.html">Continue shopping</a>
           <a class="ok-btn" href="contact.html">Contact us</a>
         </div>
+        <p class="ok-mail" id="ok-mail" hidden></p>
       </div>
 
       <div class="ok-foot" id="ok-fail-actions" hidden>
@@ -160,37 +205,95 @@
 
 <div id="site-footer"></div>
 
+<!-- filled in after a confirmed payment; only this part is printed -->
+<section id="receipt" class="rc" aria-hidden="true"></section>
+
 <script src="assets/js/config.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/app.js"></script>
 <script>
-/* =====================  EDIT THESE  ===================================== */
+/* =====================  EDIT THIS  ====================================== */
 var SUCCESS_SETTINGS = {
-  /* WhatsApp line: taken from config.js so there is only one number to maintain */
-  whatsapp: String(storeConfig.whatsapp),
-
   /* where server.js runs on Render (used to confirm the payment is real) */
-  apiBase: 'https://azizcomputers.onrender.com',
-
-  /* Courier shown to the customer. Put the real tracking number in once the
-     parcel is booked. {id} in trackUrl is replaced by the tracking number. */
-  courier: {
-    name: 'Aramex',
-    trackingId: '',                       // empty = "assigned on dispatch"
-    trackUrl: 'https://www.aramex.com/track/results?ShipmentNumber={id}'
-  }
+  apiBase: 'https://azizcomputers.onrender.com'
 };
-/* ======================================================================== */
+/* Delivery estimate, VAT number (TRN) and business details: config.js
+   ======================================================================== */
 
 (function () {
   'use strict';
   App.init({ meta: { title: 'Order confirmed' } });
 
+  var C = storeConfig, esc = App.esc, money = App.money;
   function $(id) { return document.getElementById(id); }
-  var S = SUCCESS_SETTINGS;
+  function clip(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
   var q = new URLSearchParams(window.location.search);
   var intentId = q.get('payment_intent');
+  var secret = q.get('payment_intent_client_secret') || '';
   var redirectStatus = q.get('redirect_status');
+
+  /* Stripe adds the payment's private client secret to this address. It is
+     what unlocks the order details below, so take it out of the address bar
+     (and out of any link the customer copies). A refresh is served from this
+     tab's memory. */
+  if (secret && window.history && history.replaceState) {
+    history.replaceState(null, '', location.pathname + '?payment_intent=' + encodeURIComponent(intentId || '') +
+      (redirectStatus ? '&redirect_status=' + encodeURIComponent(redirectStatus) : ''));
+  }
+
+  /* ---- dates: the UAE is UTC+4 all year (no daylight saving) ----------- */
+  var DAY = 864e5, UAE = 4 * 36e5;
+  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function uaeDay(ms) { return Math.floor((ms + UAE) / DAY); }       // day number, counted in UAE time
+  function weekdayOf(n) { return new Date(n * DAY).getUTCDay(); }
+  function hourLabel(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  function dayLabel(n) {
+    var today = uaeDay(Date.now());
+    if (n === today) { return 'Today'; }
+    if (n === today + 1) { return 'Tomorrow'; }
+    var d = new Date(n * DAY);
+    return WEEKDAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+  }
+  function when(ms) {
+    var d = new Date(ms + UAE), h = d.getUTCHours(), m = d.getUTCMinutes();
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ', ' +
+      (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
+  }
+
+  /* Estimated delivery day, from the payment time and the emirate. Rules are
+     in config.js: sameDayCutoffHour, sameDayCities, otherCitiesDeliveryDays,
+     deliveryWeekdays. Public holidays are not known here, hence the note. */
+  function estimate(order) {
+    var days = (C.deliveryWeekdays && C.deliveryWeekdays.length) ? C.deliveryWeekdays : [1, 2, 3, 4, 5, 6];
+    var cutoff = Number(C.sameDayCutoffHour);
+    if (!isFinite(cutoff)) { cutoff = 16; }
+    var range = C.otherCitiesDeliveryDays || [1, 2];
+    var city = String(order.city || '').trim();
+    var sameDay = (C.sameDayCities || []).some(function (c) { return String(c).trim().toLowerCase() === city.toLowerCase(); });
+    var day0 = uaeDay(order.at), hour = new Date(order.at + UAE).getUTCHours();
+    function open(n) { return days.indexOf(weekdayOf(n)) !== -1; }
+    function after(n, count) {
+      var k = n, c = 0, guard = 0;
+      while (c < count && guard++ < 60) { k++; if (open(k)) { c++; } }
+      return k;
+    }
+    if (sameDay && open(day0) && hour < cutoff) {
+      return { from: day0, to: day0, note: 'Paid before ' + hourLabel(cutoff) + ', so it goes out the same day.' };
+    }
+    if (sameDay) {
+      var next = after(day0, 1);
+      return { from: next, to: next, note: open(day0)
+        ? 'Paid after the ' + hourLabel(cutoff) + ' same-day cut-off, so it goes out on the next delivery day.'
+        : 'We don’t deliver on ' + WEEKDAYS[weekdayOf(day0)] + 's, so it goes out on the next delivery day.' };
+    }
+    var lo = Math.max(1, Number(range[0]) || 1), hi = Math.max(lo, Number(range[1]) || lo);
+    return { from: after(day0, lo), to: after(day0, hi),
+      note: 'Delivery to ' + city + ' takes ' + (lo === hi ? lo : lo + '–' + hi) + ' delivery day' + (hi > 1 ? 's' : '') + '.' };
+  }
+
+  function vatLabel() { return 'VAT (' + Math.round((Number(C.vatRate) || 0) * 10000) / 100 + '%)'; }
 
   function hero(kind, title, text) {
     var h = $('ok-hero');
@@ -204,41 +307,135 @@ var SUCCESS_SETTINGS = {
     $('ok-fail-actions').hidden = false;
   }
 
-  function show(order) {
-    /* the order number looks like #AZIZ-XXXXXX (the server's reference, so it
-       matches the payment in your Stripe dashboard) */
-    var ref = '#AZIZ-' + String(order.ref || '').replace(/^AZ-/, '');
-    var paid = order.paid;
-    var amount = Number(order.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    hero('ok', paid ? 'Payment <em>successful</em>' : 'Payment <em>processing</em>',
-      paid ? 'Thank you! Your card payment has been received and your order is confirmed.'
-           : 'Your bank is still processing the payment. Your order is reserved and we will confirm shortly.');
-    $('ok-ref').textContent = ref;
-    $('ok-status').textContent = paid ? 'Paid in ' + (order.currency || 'AED') : 'Processing';
-    $('ok-status').className = paid ? 'ok-paid' : '';
-    $('ok-amount').textContent = (order.currency || 'AED') + ' ' + amount;
-    $('ok-date').textContent = new Date(order.at).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  /* ---- the printable receipt / tax invoice ------------------------------ */
+  function receipt(order) {
+    var a = C.address || {};
+    var title = C.trn ? 'Tax Invoice' : 'Receipt';
+    var rows = order.items.map(function (it, i) {
+      return '<tr><td>' + (i + 1) + '</td>' +
+        '<td>' + esc(it.name) + (it.sku ? '<br><small>SKU ' + esc(it.sku) + '</small>' : '') + '</td>' +
+        '<td class="n">' + (it.qty || '') + '</td>' +
+        '<td class="n">' + (it.unit != null ? money(it.unit) : '') + '</td>' +
+        '<td class="n">' + (it.total != null ? money(it.total) : '') + '</td></tr>';
+    }).join('');
+    var sums = '';
+    if (order.subtotal != null) { sums += '<div><span>Subtotal (excl. VAT)</span><span>' + money(order.subtotal) + '</span></div>'; }
+    if (order.delivery != null) { sums += '<div><span>Delivery</span><span>' + (order.delivery === 0 ? 'Free' : money(order.delivery)) + '</span></div>'; }
+    if (order.vat) { sums += '<div><span>' + vatLabel() + '</span><span>' + money(order.vat) + '</span></div>'; }
+    sums += '<div class="is-total"><span>Total paid</span><span>' + money(order.total) + '</span></div>';
 
-    /* courier */
-    var c = S.courier, id = (c.trackingId || '').trim();
-    $('ok-courier-name').textContent = c.name;
-    $('ok-track-id').textContent = id || 'Assigned on dispatch';
-    var link = $('ok-track-link'), copy = $('ok-copy');
-    if (id) { link.href = c.trackUrl.replace('{id}', encodeURIComponent(id)); }
-    else { link.href = c.trackUrl.replace('{id}', ''); link.classList.add('is-off'); copy.disabled = true; }
+    $('receipt').innerHTML =
+      '<div class="rc-top">' +
+        '<div class="rc-biz">' + (C.logo ? '<img src="' + esc(C.logo) + '" alt="">' : '') +
+          '<div><b>' + esc(C.legalName || C.businessName) + '</b>' +
+          '<p>' + esc([a.line1, a.line2].filter(Boolean).join(', ')) + '</p>' +
+          '<p>' + esc([a.city, a.country].filter(Boolean).join(', ')) + '</p>' +
+          '<p>' + esc([C.phone, C.email].filter(Boolean).join(' · ')) + '</p>' +
+          (C.trn ? '<p><b style="display:inline;font-size:inherit">TRN:</b> ' + esc(C.trn) + '</p>' : '') +
+        '</div></div>' +
+        '<div class="rc-doc"><h1>' + title + '</h1>' +
+          '<p>Order no. <b>' + esc(order.ref) + '</b></p>' +
+          '<p>Date: ' + esc(when(order.at)) + '</p>' +
+          '<p>Payment: Card — paid</p></div>' +
+      '</div>' +
+      '<div class="rc-to"><span class="rc-lbl">Bill to / deliver to</span>' +
+        '<p><b>' + esc(order.name) + '</b></p>' +
+        '<p>' + esc([order.address, order.city].filter(Boolean).join(', ')) + '</p>' +
+        '<p>' + esc([order.phone, order.email].filter(Boolean).join(' · ')) + '</p></div>' +
+      '<table><thead><tr><th>#</th><th>Item</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Amount</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table>' +
+      '<div class="rc-sum">' + sums + '</div>' +
+      '<div class="rc-foot">' +
+        '<p>All amounts in ' + esc(order.currency || C.currency) + '. Item prices exclude VAT; ' + vatLabel() + ' is charged on goods and delivery.</p>' +
+        '<p>Returns within ' + esc(C.returnWindowDays) + ' days, see ' + esc(String(C.siteUrl || '').replace(/^https?:\/\//, '')) + '/returns.html</p>' +
+        '<p>Thank you for shopping with ' + esc(C.businessName) + '.</p>' +
+      '</div>';
+  }
+
+  /* ---- show a confirmed / processing order ------------------------------ */
+  function show(order) {
+    var paid = !!order.paid;
+    var full = !!order.details;
+    var items = full && order.items && order.items.length ? order.items : null;
+    var first = String(order.name || '').trim().split(/\s+/)[0];
+
+    hero('ok', paid ? 'Payment <em>successful</em>' : 'Payment <em>processing</em>',
+      paid ? 'Thank you' + (first ? ', ' + first : '') + '! Your card payment has been received and your order is confirmed.'
+           : 'Your bank is still processing the payment. Your order is reserved and we will confirm shortly.');
+
+    /* order number, date, payment, total */
+    $('ok-ref').textContent = order.ref || '—';
+    $('ok-date').textContent = when(order.at);
+    $('ok-status').textContent = paid ? 'Card · Paid' : 'Card · Processing';
+    $('ok-status').className = paid ? 'ok-paid' : '';
+    $('ok-amount').textContent = money(order.total);
+    var copy = $('ok-copy');
+    if (!order.ref) { copy.hidden = true; }
     copy.addEventListener('click', function () {
-      function done() { copy.textContent = 'Copied ✓'; setTimeout(function () { copy.textContent = 'Copy Tracking ID'; }, 1800); }
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(id).then(done, done); }
-      else { var t = document.createElement('textarea'); t.value = id; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
+      function done() { copy.textContent = 'Copied ✓'; setTimeout(function () { copy.textContent = 'Copy'; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(order.ref).then(done, done); }
+      else { var t = document.createElement('textarea'); t.value = order.ref; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
     });
 
-    /* WhatsApp */
-    var msg = 'Hello Aziz Computers, I just completed my payment successfully! My Order Reference is ' + ref + '.';
-    $('ok-wa').href = 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(msg);
+    /* what they bought */
+    if (items) {
+      $('ok-items').innerHTML = items.map(function (it) {
+        var href = it.slug ? 'product.html?p=' + encodeURIComponent(it.slug) : '';
+        var name = esc(it.name || it.sku || 'Item');
+        var thumb = App.imgTag(it.image, '');
+        return '<li class="ok-item">' +
+          (href ? '<a class="ok-thumb" href="' + href + '" tabindex="-1" aria-hidden="true">' + thumb + '</a>' : '<span class="ok-thumb">' + thumb + '</span>') +
+          '<div class="ok-iname">' + (href ? '<a href="' + href + '">' + name + '</a>' : '<span>' + name + '</span>') +
+            '<small>' + (it.qty ? 'Qty ' + it.qty : '') + (it.unit != null ? ' × ' + esc(money(it.unit)) : '') + '</small></div>' +
+          '<b class="ok-iprice">' + (it.total != null ? esc(money(it.total)) : '') + '</b></li>';
+      }).join('');
+      var rows = [];
+      if (order.subtotal != null) { rows.push(['Subtotal (excl. VAT)', money(order.subtotal)]); }
+      if (order.delivery != null) { rows.push(['Delivery', order.delivery === 0 ? 'Free' : money(order.delivery)]); }
+      if (order.vat) { rows.push([vatLabel(), money(order.vat)]); }
+      $('ok-totals').innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') +
+        '<div class="is-total"><dt>Total paid</dt><dd>' + esc(money(order.total)) + '</dd></div>';
+      $('ok-items').hidden = false;
+      $('ok-totals').hidden = false;
+    }
+
+    /* when it arrives and where */
+    if (paid && full && order.city) {
+      var e = estimate(order);
+      $('ok-eta-day').textContent = e.from === e.to ? dayLabel(e.from) : dayLabel(e.from) + ' – ' + dayLabel(e.to);
+      $('ok-eta-note').textContent = e.note;
+      $('ok-ship-name').textContent = order.name || '';
+      $('ok-ship-addr').textContent = [order.address, order.city].filter(Boolean).join(', ');
+      $('ok-next').textContent = 'We’ll message you on WhatsApp' + (order.phone ? ' at ' + order.phone : '') +
+        ' when your order leaves the shop. Public holidays can add a day.';
+      $('ok-delivery').hidden = false;
+    }
+
+    /* receipt and the email Stripe sends */
+    if (paid && items) {
+      receipt(order);
+      $('ok-print').hidden = false;
+      $('ok-print').addEventListener('click', function () { window.print(); });
+    }
+    if (paid && full && order.email) {
+      $('ok-mail').textContent = 'Your card receipt from Stripe goes to ' + order.email + '.';
+      $('ok-mail').hidden = false;
+    }
+
+    /* WhatsApp: everything the shop needs to find the order at a glance */
+    var lines = ['Hello ' + C.businessName + ', I just paid by card.', '', 'Order: ' + (order.ref || '—'), 'Total paid: ' + money(order.total)];
+    if (items) {
+      lines.push('', 'Items:');
+      items.slice(0, 15).forEach(function (it) { lines.push('- ' + (it.qty ? it.qty + ' × ' : '') + clip(it.name, 70)); });
+      if (items.length > 15) { lines.push('- and ' + (items.length - 15) + ' more'); }
+    }
+    if (full && order.name) { lines.push('', 'Name: ' + order.name); }
+    if (full && (order.address || order.city)) { lines.push('Deliver to: ' + [order.address, order.city].filter(Boolean).join(', ')); }
+    $('ok-wa').href = App.WhatsApp.link(lines.join('\n'));
 
     $('ok-details').hidden = false;
 
-    /* the order is paid: empty the basket (the site stores it under aziz.cart.v1) */
+    /* the order is placed: empty the basket */
     if (paid || order.processing) {
       try { App.Cart.clear(); } catch (e) {}
       try { localStorage.removeItem('aziz.cart.v1'); localStorage.removeItem('cart'); } catch (e) {}
@@ -256,23 +453,25 @@ var SUCCESS_SETTINGS = {
     return;
   }
 
-  /* refresh keeps the same date/time */
+  /* a refresh shows the same order without asking the server again */
   var key = 'aziz.order.' + intentId, cached = null;
   try { cached = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
-  if (cached && cached.paid) { show(cached); } else {
-    fetch(String(S.apiBase).replace(/\/+$/, '') + '/api/verify-payment?payment_intent=' + encodeURIComponent(intentId))
-      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
-      .then(function (r) {
-        if (r.ok && (r.d.paid || r.d.processing)) {
-          var order = { paid: !!r.d.paid, processing: !!r.d.processing, ref: r.d.ref, total: r.d.total, currency: r.d.currency, at: r.d.at || Date.now() };
-          try { sessionStorage.setItem(key, JSON.stringify(order)); } catch (e) {}
-          show(order);
-        } else {
-          fail('We could not confirm your payment', 'If money left your account, please contact us with the time of payment and we will check it.');
-        }
-      })
-      .catch(function () { fail('We could not confirm your payment', 'The payment service did not answer. If money left your account, please contact us.'); });
-  }
+  if (cached && cached.paid && (cached.details || !secret)) { show(cached); return; }
+
+  fetch(String(SUCCESS_SETTINGS.apiBase).replace(/\/+$/, '') + '/api/verify-payment?payment_intent=' + encodeURIComponent(intentId) +
+      (secret ? '&client_secret=' + encodeURIComponent(secret) : ''))
+    .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+    .then(function (r) {
+      if (r.ok && (r.d.paid || r.d.processing)) {
+        var order = r.d;
+        order.at = order.at || Date.now();
+        try { sessionStorage.setItem(key, JSON.stringify(order)); } catch (e) {}
+        show(order);
+      } else {
+        fail('We could not confirm your payment', 'If money left your account, please contact us with the time of payment and we will check it.');
+      }
+    })
+    .catch(function () { fail('We could not confirm your payment', 'The payment service did not answer. If money left your account, please contact us.'); });
 })();
 </script>
 </body>

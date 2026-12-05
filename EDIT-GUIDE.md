@@ -30,6 +30,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Phone for tap-to-call | **phoneDial** | No spaces |
 | WhatsApp number | **whatsapp** | Digits only, with country code, no `+`. This one number is used everywhere (header button, checkout, success page) |
 | Email shown | **email** | |
+| VAT number on receipts | **trn** | Your 15-digit Tax Registration Number. Once filled in, the receipt customers print after paying is titled "Tax Invoice" and shows it |
 | Address lines | **address** → line1, line2, city, poBox | Leave `poBox` empty to hide it |
 | Map on the Contact page | **googleMapsEmbed** | Google Maps → Share → Embed a map → copy only the `src="..."` value |
 | "Open in Google Maps" link | **googleMapsUrl** | |
@@ -44,6 +45,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Free delivery above (AED) | **freeDeliveryOver** (the top bar updates by itself) |
 | Minimum order | **minimumOrder** |
 | Delivery time sentence | **deliveryTime** |
+| Delivery estimate after card payment | **sameDayCutoffHour**, **sameDayCities**, **otherCitiesDeliveryDays**, **deliveryWeekdays** | e.g. `16` = 4 PM cut-off; `[1, 2]` = 1–2 days to other emirates; `0` = Sunday |
 | Return days | **returnWindowDays** (also change "7 days" in `returns.html`) |
 | VAT rate | **vatRate** (0.05 = 5%). Prices in `products.js` are **without** VAT; the cart adds this rate on top. Set to `0` to turn VAT off |
 | Payment methods on/off | **paymentMethods** → set `enabled: true` or `false` for each |
@@ -120,7 +122,7 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 | Terms & conditions | `terms.html` | Text (mentions 5% VAT, delivery, warranty) |
 | Returns & refunds | `returns.html` | Text (7-day window) |
 | "Page not found" | `404.html` | Text |
-| Order confirmed page | `success.html` | Text; WhatsApp number comes from `config.js` |
+| Order confirmed page | `success.html` | Text. Delivery estimate, VAT number (TRN), business details and WhatsApp number come from `config.js` |
 | Checkout page wording | `checkout.html` | Text above/below the form |
 | Footer links and text, top bar ("Same-day in Dubai…") | `assets/js/app.js` | Search **site-footer** or **Free delivery over** |
 

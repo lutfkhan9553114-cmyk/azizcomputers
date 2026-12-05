@@ -26,6 +26,11 @@ const storeConfig = {
   whatsapp: '971529135474',           // digits only, country code first, no "+" or 0
   email: 'info@azizcomputers.com',
 
+  /* UAE VAT Tax Registration Number (15 digits). Fill it in and the receipt
+     customers print after paying becomes a "Tax Invoice" that shows it.
+     Leave '' and it prints as a plain "Receipt". */
+  trn: '',
+
   address: {
     line1: 'OFFICE 65, FLOOR 03, AL ASHRAM BUILDING',
     line2: 'BEHIND AL YOUSAF PERFUMES AL SOUQ AL KABEER BUR DUBAI',
@@ -64,6 +69,14 @@ const storeConfig = {
   freeDeliveryOver: 500,         // AED, subtotal above which delivery is free
   minimumOrder: 0,
   deliveryTime: 'Same-day in Dubai · 1–2 days across the UAE',
+
+  /* Delivery estimate shown to the customer after a card payment.
+     Paid before the cut-off, on a delivery day, in a same-day city = "Today";
+     otherwise the next delivery day. Other emirates: 1–2 delivery days. */
+  sameDayCutoffHour: 16,                 // 16 = 4 PM Dubai time (keep in step with "Order before 4 PM" below)
+  sameDayCities: ['Dubai'],              // spelled as on the checkout form
+  otherCitiesDeliveryDays: [1, 2],       // fastest and slowest, in delivery days
+  deliveryWeekdays: [1, 2, 3, 4, 5, 6],  // days you deliver: 0 Sun, 1 Mon, 2 Tue ... 6 Sat
   returnWindowDays: 7,
 
   /* Payment methods shown in the footer and on checkout.
