@@ -504,7 +504,7 @@ const products = [
     name: 'Dell Ect1250 Tower Business Desktop Computer | Intel Core Ultra 5, 10-Core CPU | 16GB DDR5 RAM, 1TB PCIe NVMe SSD | WiFi 6, Bluetooth 5.4 | Intel UHD Graphics | Wired KB & Mouse',
     slug: 'dell-ect1250-tower-business-desktop-computer-intel-core-ultra-5-10-core-cpu',
     brand: 'Dell',
-    category: 'desktops',
+    category: 'towers',
     subcategory: '',
     price: 3699,
     salePrice: 3599,
