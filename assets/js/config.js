@@ -288,7 +288,7 @@ const categories = [
 // here without also removing them from brandLogos below.
 const brands = [
   'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA', 'ASRock', 'Palit', 'Sapphire',
-  'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer'
+  'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer',
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
