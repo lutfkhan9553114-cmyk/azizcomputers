@@ -315,6 +315,5 @@ const brandLogos = {
   'ASRock':  'assets/images/brands/asrock.svg',
   'Palit': 'assets/images/brands/palit.svg',
   'Sapphire': 'assets/images/brands/sapphire.svg',
-  'LogiTech': 'assets/images/brands/logitech.svg',
   'Razer': 'assets/images/brands/razer.svg'
 };
