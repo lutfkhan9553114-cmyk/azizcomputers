@@ -504,7 +504,9 @@ p{margin:0;}
   flex:0 0 auto;padding:10px 0;
 }
 .brand-pill img{
-  max-height:34px;max-width:130px;width:auto;object-fit:contain;
+  /* fixed height + auto width: logos whose SVG file has no width/height
+     (only a viewBox) still get a size instead of collapsing to 0x0 */
+  height:34px;max-width:130px;width:auto;object-fit:contain;
   opacity:.85;transition:opacity .15s ease;
 }
 .brand-pill:hover img{opacity:1;}
