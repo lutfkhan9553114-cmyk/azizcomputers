@@ -40,12 +40,14 @@ always recalculates the total itself — it only trusts product ids and quantiti
 
 Delivery: customers choose at checkout between
 
-- **Normal** — 1–2 working days after the order day; `deliveryFee` (AED 25), free from `freeDeliveryOver` (AED 500).
-- **Urgent** — the same day when ordered before `urgentCutoffHour` (2 PM; Saturday 1 PM via
-  `urgentCutoffByDay`), otherwise the next working day; `urgentDeliveryFee` (AED 100), or
-  `urgentDeliveryFeeOver` (AED 50) from AED 500.
+- **Normal** — "within 48–72 hours" (`normalDeliveryTime`); `deliveryFee` (AED 25), free from
+  `freeDeliveryOver` (AED 500).
+- **Urgent** — "within 24 hours" (`urgentDeliveryTime`); `urgentDeliveryFee` (AED 100), or
+  `urgentDeliveryFeeOver` (AED 50) from AED 500. Not offered on Saturday after the 1 PM cut-off
+  (`urgentCutoffByDay`) or on Sunday: the checkout hides it and `server.js` refuses it.
 
-Delivery days are `deliveryWeekdays` (Monday–Saturday; orders on Sunday arrive Monday / Tuesday).
+Customers are told a time, never a day name. Delivery days are `deliveryWeekdays`
+(Monday–Saturday; orders are still taken on Sunday, with Normal delivery).
 The numbers are in `config.js` (section 5); the rules are in `assets/js/delivery.js`, which the
 browser and `server.js` both load, so the card total and the delivery day always match.
 `terms.html` explains the rules in words; update it by hand if the numbers change.

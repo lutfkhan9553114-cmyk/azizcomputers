@@ -102,11 +102,14 @@ var Pages = (function () {
       });
     })();
 
-    /* usp strip. {cutoff}, {free}, {urgentFee} in the text are filled in from
-       the delivery settings (config.js section 5), so they never go stale. */
+    /* usp strip. {normal}, {urgent}, {cutoff}, {free}, {urgentFee} in the text
+       are filled in from the delivery settings (config.js section 5), so they
+       never go stale. */
     function uspText(t) {
       var c = storeConfig;
       return String(t || '')
+        .replace(/\{normal\}/g, c.normalDeliveryTime || '48–72 hours')
+        .replace(/\{urgent\}/g, c.urgentDeliveryTime || '24 hours')
         .replace(/\{cutoff\}/g, typeof Delivery !== 'undefined' ? Delivery.cutoffText(c) : Math.round(c.urgentCutoffHour) + ':00')
         .replace(/\{free\}/g, money(c.freeDeliveryOver))
         .replace(/\{urgentFee\}/g, money(c.urgentDeliveryFee));
@@ -177,7 +180,7 @@ var Pages = (function () {
       var stats = [
         { n: shown, suffix: inStock > shown ? '+' : '', label: 'Products in stock', sub: 'On the shelf in Bur Dubai', icon: 'laptop' },
         { n: brands.length, label: 'Brands we carry', sub: 'Genuine, with warranty', icon: 'shield' },
-        { n: 7, label: 'Emirates we deliver to', sub: 'Normal or same-day Urgent', icon: 'truck' },
+        { n: 7, label: 'Emirates we deliver to', sub: 'Normal or 24-hour Urgent', icon: 'truck' },
         { n: categories.length, label: 'Categories', sub: 'Full systems down to cables', icon: 'board' }
       ];
       host.innerHTML = stats.map(function (s) {
@@ -854,13 +857,14 @@ var Pages = (function () {
     });
   }
 
-  /* the delivery promise on a product page: both speeds, for an order placed now */
+  /* the delivery promise on a product page, for an order placed now: both
+     speeds, or Normal only while Urgent is not offered */
   function pdpEta() {
     if (typeof Delivery === 'undefined') { return '<span>' + esc(storeConfig.deliveryTime) + '</span>'; }
     var ch = UI.deliveryChoices(0);
-    return icons.truck +
-      '<span><span class="pdp-eta-row"><b>Urgent delivery:</b> arrives ' + esc(ch.urgent.when) +
-        ' <small>' + esc(ch.urgent.note) + '</small></span>' +
+    return icons.truck + '<span>' +
+      (ch.urgent ? '<span class="pdp-eta-row"><b>Urgent delivery:</b> arrives ' + esc(ch.urgent.when) +
+        (ch.urgent.note ? ' <small>' + esc(ch.urgent.note) + '</small>' : '') + '</span>' : '') +
       '<span class="pdp-eta-row"><b>Normal delivery:</b> arrives ' + esc(ch.normal.when) +
         ' <small>free on orders over ' + esc(money(storeConfig.freeDeliveryOver)) + '</small></span></span>';
   }
@@ -869,17 +873,14 @@ var Pages = (function () {
   function deliveryTerms() {
     var c = storeConfig, free = money(c.freeDeliveryOver);
     if (typeof Delivery === 'undefined') { return '<p>' + esc(c.deliveryTime) + '.</p>'; }
-    return '<p><b>Normal delivery</b> arrives within ' + c.normalDeliveryDays[0] + '–' + c.normalDeliveryDays[1] +
-      ' working days after the day you order: ' + money(c.deliveryFee) + ', free on orders over ' + free + '.</p>' +
-      '<p><b>Urgent delivery</b> arrives the same day when you order before ' + esc(Delivery.cutoffText(c)) +
-      ' on a delivery day, otherwise on the next delivery day: ' + money(c.urgentDeliveryFee) + ', or ' +
-      money(c.urgentDeliveryFeeOver) + ' on orders over ' + free + '.</p>' +
-      '<p>We deliver ' + esc(Delivery.workDaysText(c)) + ' to every emirate. Orders are taken every day' +
-      Delivery.offWeekdays(c).map(function (wd) {
-        var x = Delivery.example(c, wd, 10);
-        return '; an order placed on a ' + esc(x.day) +
-          ' arrives on ' + esc(x.urgent) + ' with Urgent delivery, or by ' + esc(x.normal) + ' with Normal delivery';
-      }).join('') + '. Times are Dubai time; public holidays may add a day.</p>';
+    var off = Delivery.urgentOffText(c);
+    return '<p><b>Normal delivery</b> arrives within ' + esc(c.normalDeliveryTime) + ' of your order: ' +
+      money(c.deliveryFee) + ', free on orders over ' + free + '.</p>' +
+      '<p><b>Urgent delivery</b> arrives within ' + esc(c.urgentDeliveryTime) + ' of your order: ' + money(c.urgentDeliveryFee) +
+      ', or ' + money(c.urgentDeliveryFeeOver) + ' on orders over ' + free + '.' +
+      (off ? ' It is not offered ' + esc(off) + '.' : '') + '</p>' +
+      '<p>We deliver ' + esc(Delivery.workDaysText(c)) + ' to every emirate, and take orders every day. ' +
+      'Times are Dubai time; public holidays may add a day.</p>';
   }
 
   /* =======================================================================
@@ -893,9 +894,10 @@ var Pages = (function () {
     wireCheckout();
   }
 
-  /* Normal / Urgent delivery with live dates and prices for an order placed
+  /* Normal / Urgent delivery with live times and prices for an order placed
      now (rules: delivery.js, numbers: config.js). The choice changes the
-     delivery charge everywhere, and the card payment server charges the same. */
+     delivery charge everywhere, and the card payment server charges the same.
+     On Saturday after the cut-off and on Sunday only Normal is offered. */
   function renderDeliveryOptions() {
     var host = $('#speed-options');
     if (!host) { return; }
@@ -910,19 +912,23 @@ var Pages = (function () {
         '<span class="speed-body">' +
           '<span class="speed-head"><b>' + title + '</b><b class="speed-price">' + price(c.fee) + '</b></span>' +
           '<span class="speed-when">Arrives <strong>' + esc(c.when) + '</strong></span>' +
-          '<span class="speed-note">' + esc(c.note) + '</span>' +
+          (c.note ? '<span class="speed-note">' + esc(c.note) + '</span>' : '') +
           (hint ? '<span class="speed-note">' + esc(hint) + '</span>' : '') +
         '</span></label>';
     }
     var focused = document.activeElement && document.activeElement.name === 'speed' ? document.activeElement.value : null;
-    var urgentHint = 'Same day when ordered before ' + Delivery.cutoffText(storeConfig) +
-      (sub < free ? ' · ' + money(storeConfig.urgentDeliveryFeeOver) + ' on orders over ' + money(free) : '');
+    var off = Delivery.urgentOffText(storeConfig);
+    var urgentHint = [off ? 'Not offered ' + off : '',
+      sub < free ? money(storeConfig.urgentDeliveryFeeOver) + ' on orders over ' + money(free) : ''].filter(Boolean).join(' · ');
     host.innerHTML =
       option('normal', 'Normal delivery', ch.normal, sub < free ? 'Free on orders over ' + money(free) : '') +
-      option('urgent', 'Urgent delivery', ch.urgent, urgentHint);
+      (ch.urgent ? option('urgent', 'Urgent delivery', ch.urgent, urgentHint) : '');
     if (focused) { var back = host.querySelector('input[value="' + focused + '"]'); if (back) { back.focus(); } }
     var note = $('#speed-sub');
-    if (note) { note.textContent = 'Dubai time. We deliver ' + Delivery.workDaysText(storeConfig) + ', to every emirate; orders are taken every day.'; }
+    if (note) {
+      note.textContent = 'Dubai time. We deliver ' + Delivery.workDaysText(storeConfig) + ', to every emirate; orders are taken every day.' +
+        (ch.urgent || !off ? '' : ' Urgent delivery is not offered ' + off + '.');
+    }
     if (!host.dataset.wired) {
       host.dataset.wired = '1';
       host.addEventListener('change', function (e) {

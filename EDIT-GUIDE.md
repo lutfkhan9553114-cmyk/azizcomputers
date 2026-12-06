@@ -45,9 +45,9 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 |---|---|
 | Normal delivery fee (AED) | **deliveryFee** (25) |
 | Free Normal delivery from (AED, before VAT) | **freeDeliveryOver** (500) — the top bar, cart and checkout update by themselves |
-| Urgent (same-day) delivery fee | **urgentDeliveryFee** (100) and **urgentDeliveryFeeOver** (50, for orders from freeDeliveryOver) |
-| Urgent same-day cut-off | **urgentCutoffHour** (`14` = 2 PM) and **urgentCutoffByDay** (`{ 6: 13 }` = Saturday 1 PM; 0 Sun … 6 Sat) |
-| How long Normal delivery takes | **normalDeliveryDays** (`[1, 2]` = 1–2 working days after the order day) |
+| Urgent delivery fee | **urgentDeliveryFee** (100) and **urgentDeliveryFeeOver** (50, for orders from freeDeliveryOver) |
+| Delivery time customers see ("within 24 hours", "within 48–72 hours") | **urgentDeliveryTime** (`'24 hours'`) and **normalDeliveryTime** (`'48–72 hours'`, or e.g. `'1–2 days'`). Change the table in `terms.html` to match |
+| Saturday cut-off (after it, and all Sunday, Urgent is hidden) | **urgentCutoffByDay** (`{ 6: 13 }` = Saturday 1 PM; 0 Sun … 6 Sat). **urgentCutoffHour** (`14` = 2 PM) is the weekday same-day dispatch time; customers are told 24 hours either way |
 | Delivery days | **deliveryWeekdays** (`[1, 2, 3, 4, 5, 6]` = Monday to Saturday; Sunday off, orders still taken) |
 | Minimum order | **minimumOrder** |
 | Delivery sentence used when JavaScript dates are unavailable | **deliveryTime** |
@@ -138,7 +138,7 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 | "Page not found" | `404.html` | Text |
 | Order confirmed page | `success.html` | Text. The delivery day (Normal or Urgent, as chosen at checkout), VAT number (TRN), business details and WhatsApp number come from `config.js` |
 | Checkout page wording | `checkout.html` | Text above/below the form |
-| Footer links and text, top bar ("Order within 2 h 15 min for same-day Urgent delivery…") | `assets/js/app.js` | Search **site-footer** or **deliveryLine** |
+| Footer links and text, top bar ("Order now for Urgent delivery within 24 hours") | `assets/js/app.js` | Search **site-footer** or **deliveryLine** |
 
 Not sure where a sentence lives? Search the whole folder for a few of its words (VS Code: Ctrl+Shift+F).
 

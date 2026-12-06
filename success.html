@@ -272,37 +272,26 @@ var SUCCESS_SETTINGS = {
   /* ---- dates: the UAE is UTC+4 all year (no daylight saving) ----------- */
   var UAE = 4 * 36e5;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  /* "Today (Saturday 12 Dec)", "Tomorrow (Monday 14 Dec)", "Tuesday 15 Dec" */
-  function dayLabel(n) {
-    var rel = Delivery.relative(n, Date.now()), full = Delivery.date(n);
-    return rel === full ? full : rel.charAt(0).toUpperCase() + rel.slice(1) + ' (' + full + ')';
-  }
   function when(ms) {
     var d = new Date(ms + UAE), h = d.getUTCHours(), m = d.getUTCMinutes();
     return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear() + ', ' +
       (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
   }
 
-  /* When the order arrives, from the delivery speed the customer chose and
-     the payment time. Rules: assets/js/delivery.js, numbers: config.js
-     (section 5). Public holidays are not known here, hence the note.
-       Urgent  same day when paid on a delivery day before the cut-off
-               (2 PM, Saturday 1 PM), else the next delivery day
-       Normal  by the 2nd working day after the order day */
+  /* When the order arrives, from the delivery speed the customer chose,
+     told as a time, not a day. Rules: assets/js/delivery.js, numbers:
+     config.js (section 5).
+       Urgent  within 24 hours (not offered on Saturday after 1 PM or on
+               Sunday, so the payment server refuses it then)
+       Normal  within 48–72 hours */
   function speedOf(order) { return order.speed === 'urgent' ? 'urgent' : 'normal'; }   // older orders: Normal
   function speedLabel(order) { return order.speed ? (speedOf(order) === 'urgent' ? 'Urgent delivery' : 'Normal delivery') : 'Delivery'; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function estimate(order) {
-    var p = Delivery.plan(C, order.at), cut = Delivery.hour(p.cutoff);
-    if (speedOf(order) === 'urgent') {
-      return { label: 'Urgent delivery — arrives', day: dayLabel(p.urgent.day),
-        note: p.urgent.sameDay ? 'Paid before the ' + cut + ' cut-off, so it is delivered the same day.'
-          : p.open ? 'Paid after the ' + cut + ' same-day cut-off, so it is delivered on the next delivery day.'
-          : 'We don’t deliver on ' + Delivery.dayName(p.day) + 's, so it is delivered on the next delivery day.' };
-    }
-    var d = p.normal.days, span = d[0] === d[1] ? d[0] : d[0] + '–' + d[1];
-    return { label: 'Normal delivery — arrives by', day: dayLabel(p.normal.to),
-      note: 'Normal delivery takes ' + span + ' working days after the order day' +
-        (p.open ? '' : ' (' + Delivery.dayName(p.day) + ' is not a delivery day)') + '.' };
+    var urgent = speedOf(order) === 'urgent';
+    return { label: (urgent ? 'Urgent' : 'Normal') + ' delivery — arrives',
+      day: cap(Delivery.promise(C, Delivery.plan(C, order.at), urgent ? 'urgent' : 'normal')),
+      note: 'Counted from the time you paid.' };
   }
 
   function vatLabel() { return 'VAT (' + Math.round((Number(C.vatRate) || 0) * 10000) / 100 + '%)'; }

@@ -3,17 +3,20 @@
    --------------------------------------------------------------------------
    One copy of the rules, used by the website (cart, checkout, top bar,
    product page, order confirmation) AND by server.js (the card-payment
-   server), so the price and the delivery day always agree everywhere.
+   server), so the price and the delivery time always agree everywhere.
    The numbers live in config.js, section 5 — change them there, not here.
 
-     Normal  arrives by the 2nd working day after the order day (1–2
-             working days). Free from freeDeliveryOver, else deliveryFee.
-     Urgent  arrives the same day when ordered on a working day before the
-             cut-off (urgentCutoffHour, Saturday urgentCutoffByDay), else
-             on the next working day. urgentDeliveryFee, or
-             urgentDeliveryFeeOver from freeDeliveryOver.
+     Customers are told a time, not a day:
+     Normal  "within 48–72 hours" (normalDeliveryTime). Free from
+             freeDeliveryOver, else deliveryFee.
+     Urgent  "within 24 hours" (urgentDeliveryTime): the same day when
+             ordered on a working day before the cut-off (urgentCutoffHour,
+             Saturday urgentCutoffByDay), else the next working day. NOT
+             offered when a day off is in the way — on Saturday after the
+             cut-off and on Sunday — as it could not beat Normal delivery.
+             urgentDeliveryFee, or urgentDeliveryFeeOver from freeDeliveryOver.
      Working days are deliveryWeekdays. On other days (Sunday) orders are
-     still taken; they are delivered from the next working day.
+     still taken, with Normal delivery.
 
    All times are UAE time (UTC+4 all year — the UAE has no daylight saving).
    Public holidays are not known here; the order pages say so.
@@ -50,24 +53,34 @@ var Delivery = (function () {
     return isFinite(h) ? h : 14;
   }
 
-  /* When an order placed at time "at" (ms) arrives. Days are day numbers;
-     turn them into words with date(), short() or relative(). */
+  /* Urgent delivery for an order placed at time "at" (ms): is it offered,
+     and on which day (a day number) does it arrive. */
   function plan(cfg, at) {
     var d0 = dayOf(at), t = new Date(at + UAE), h = t.getUTCHours() + t.getUTCMinutes() / 60;
     var open = works(cfg, d0), cut = cutoff(cfg, d0);
     var same = open && h < cut;
-    var range = cfg.normalDeliveryDays || [1, 2];
-    var lo = Math.max(1, Number(range[0]) || 1), hi = Math.max(lo, Number(range[1]) || lo);
-    var next = later(cfg, d0, 1);
+    var dayOffNext = !works(cfg, d0 + 1);
     return {
       day: d0,
       open: open,                                  // false on a day off (Sunday)
       cutoff: cut,                                 // today's Urgent cut-off hour
-      afterCutoff: open && !same,
-      minutesLeft: same ? Math.max(1, Math.floor((cut - h) * 60)) : 0,   // to order Urgent for today
-      urgent: { day: same ? d0 : next, sameDay: same },
-      normal: { from: later(cfg, d0, lo), to: later(cfg, d0, hi), days: [lo, hi] }
+      urgent: {
+        /* not offered with a day off in the way: on the day off itself, or
+           after the last cut-off before it (Saturday after 1 PM) */
+        offered: same || (open && !dayOffNext),
+        day: same ? d0 : later(cfg, d0, 1),
+        sameDay: same,
+        /* minutes left to order Urgent, when it is about to stop being
+           offered (Saturday before 1 PM) */
+        closesIn: same && dayOffNext ? Math.max(1, Math.floor((cut - h) * 60)) : 0
+      }
     };
+  }
+
+  /* What the customer is told: Urgent "within 24 hours", Normal "within
+     48–72 hours". The times are set in config.js. */
+  function promise(cfg, p, s) {
+    return 'within ' + (speed(s) === 'urgent' ? cfg.urgentDeliveryTime || '24 hours' : cfg.normalDeliveryTime || '48–72 hours');
   }
 
   /* ---- words ------------------------------------------------------------ */
@@ -105,13 +118,16 @@ var Delivery = (function () {
   }
   function offDays(cfg) { return offWeekdays(cfg).map(function (i) { return DAYS[i]; }).join(' and '); }
 
-  /* an order placed on weekday wd (0 Sun ... 6 Sat) at hour h:
-     { day: 'Sunday', urgent: 'Monday', sameDay: false, normal: 'Tuesday' } */
-  function example(cfg, wd, h) {
-    var n = dayOf(Date.now());
-    while (weekday(n) !== wd) { n++; }
-    var p = plan(cfg, n * DAY - UAE + h * 36e5);
-    return { day: DAYS[wd], urgent: dayName(p.urgent.day), sameDay: p.urgent.sameDay, normal: dayName(p.normal.to) };
+  /* when Urgent is not offered: "on Saturday after 1 PM or on Sunday" ('' if never) */
+  function urgentOffText(cfg) {
+    var on = workDays(cfg), by = cfg.urgentCutoffByDay || {}, parts = [];
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (wd) {
+      var off = on.indexOf(wd) === -1, last = !off && on.indexOf((wd + 1) % 7) === -1;
+      if (!off && !last) { return; }
+      var cut = Number(by[wd] != null ? by[wd] : cfg.urgentCutoffHour);
+      parts.push('on ' + DAYS[wd] + (off ? '' : ' after ' + hour(isFinite(cut) ? cut : 14)));
+    });
+    return parts.join(' or ');
   }
   /* "Monday to Saturday" */
   function workDaysText(cfg) {
@@ -122,8 +138,9 @@ var Delivery = (function () {
 
   return {
     speed: speed, fee: fee, plan: plan,
+    promise: promise, urgentOffText: urgentOffText,
     dayOf: dayOf, date: date, short: short, dayName: dayName, relative: relative,
     hour: hour, left: left, cutoffText: cutoffText, offDays: offDays, offWeekdays: offWeekdays,
-    workDaysText: workDaysText, example: example
+    workDaysText: workDaysText
   };
 })();

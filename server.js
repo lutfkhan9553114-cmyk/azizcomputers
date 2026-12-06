@@ -49,7 +49,9 @@ function readDelivery(src) {
   const ctx = vm.createContext({});
   vm.runInContext(src + '\n;this.__value = Delivery;', ctx, { timeout: 3000 });
   const D = ctx.__value;
-  if (!D || typeof D.fee !== 'function' || typeof D.plan !== 'function') { throw new Error('delivery.js has no Delivery.fee / Delivery.plan'); }
+  if (!D || typeof D.fee !== 'function' || typeof D.plan !== 'function' || typeof D.promise !== 'function') {
+    throw new Error('delivery.js has no Delivery.fee / Delivery.plan / Delivery.promise');
+  }
   return D;
 }
 
@@ -129,16 +131,12 @@ function createApp(options) {
     };
   }
 
-  /* "Saturday 12 Dec (same day)" / "Monday 14 Dec (next delivery day)" /
-     "by Tuesday 15 Dec" — when an order paid at time "at" arrives */
+  /* "within 24 hours" / "within 48–72 hours" — when an order paid at time
+     "at" arrives, in the words the customer was given */
   function eta(speed, at) {
     const { config, delivery } = siteData();
     if (!delivery) { return ''; }
-    const p = delivery.plan(config, at);
-    if (delivery.speed(speed) === 'urgent') {
-      return delivery.date(p.urgent.day) + (p.urgent.sameDay ? ' (same day)' : ' (next delivery day)');
-    }
-    return 'by ' + delivery.date(p.normal.to);
+    return delivery.promise(config, delivery.plan(config, at), speed);
   }
 
   function clientError(message) { const e = new Error(message); e.client = true; return e; }
@@ -241,8 +239,8 @@ function createApp(options) {
       'Items: ' + (items || '—'),
       'Subtotal ' + (m.subtotal || '—') + ' · Delivery ' + (m.delivery || '—'),
       m.delivery_speed === 'urgent'
-        ? 'DELIVERY: URGENT — must arrive ' + (m.delivery_eta || 'today / next delivery day')
-        : 'Delivery: Normal — arrives ' + (m.delivery_eta || 'within 1–2 working days'),
+        ? 'DELIVERY: URGENT — must arrive ' + (m.delivery_eta || 'within 24 hours')
+        : 'Delivery: Normal — arrives ' + (m.delivery_eta || 'within 48–72 hours'),
       '',
       'Customer: ' + (m.name || '—'),
       'Phone / WhatsApp: ' + (m.phone || '—'),
@@ -361,6 +359,17 @@ function createApp(options) {
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { throw clientError('That email address does not look right.'); }
 
       const speed = body.delivery === 'urgent' ? 'urgent' : 'normal';
+      /* Urgent is not offered on Saturday after the cut-off or on Sunday; the
+         checkout hides it then, but a page left open past the cut-off could
+         still ask for it */
+      if (speed === 'urgent') {
+        const { config, delivery } = siteData();
+        if (delivery && delivery.plan(config, now()).urgent.offered === false) {
+          const off = typeof delivery.urgentOffText === 'function' ? delivery.urgentOffText(config) : '';
+          throw clientError('Urgent delivery is not offered ' + (off || 'right now') +
+            '. Please choose Normal delivery and try again.');
+        }
+      }
       const q = quote(items, speed);
       const ref = makeRef();
       const meta = Object.assign({

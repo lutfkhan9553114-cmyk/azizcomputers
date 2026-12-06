@@ -70,18 +70,23 @@ const storeConfig = {
   /* DELIVERY — the rules themselves are in assets/js/delivery.js; the cart,
      checkout, top bar, product page, order confirmation and the card
      payment server all read these numbers. Times are Dubai time.
-       Normal: 1–2 working days after the order day.
-       Urgent: the same day if ordered before the cut-off on a working day,
-               otherwise the next working day. Offered in every emirate. */
+     Customers are told a time, never a day name:
+       Normal: "within 48–72 hours".
+       Urgent: "within 24 hours". Not offered on Saturday after the cut-off
+               or on Sunday (it could not arrive sooner than Normal then):
+               the checkout hides it and the card server refuses it.
+     Offered in every emirate. */
   deliveryFee: 25,               // Normal delivery, AED, on orders under freeDeliveryOver
   freeDeliveryOver: 500,         // AED: Normal delivery is free from this subtotal up
   urgentDeliveryFee: 100,        // Urgent delivery, AED, on orders under freeDeliveryOver
   urgentDeliveryFeeOver: 50,     // Urgent delivery, AED, on orders from freeDeliveryOver up
-  urgentCutoffHour: 14,          // order Urgent before 2 PM for same-day delivery...
-  urgentCutoffByDay: { 6: 13 },  // ...but before 1 PM on Saturday (0 Sun, 1 Mon ... 6 Sat)
-  normalDeliveryDays: [1, 2],    // Normal: between the 1st and 2nd working day after the order day
+  urgentDeliveryTime: '24 hours',     // what customers are told for Urgent: "within 24 hours"
+  normalDeliveryTime: '48–72 hours',  // ...and for Normal: "within 48–72 hours" (or e.g. '1–2 days')
+  urgentCutoffHour: 14,          // Urgent ordered before 2 PM goes out the same day...
+  urgentCutoffByDay: { 6: 13 },  // ...before 1 PM on Saturday (0 Sun, 1 Mon ... 6 Sat); after it, and
+                                 // all Sunday, Urgent is not offered (no delivery the next day)
   deliveryWeekdays: [1, 2, 3, 4, 5, 6],  // days you deliver: Monday to Saturday (Sunday off, orders still taken)
-  deliveryTime: 'Normal delivery in 1–2 working days · Urgent same-day option',
+  deliveryTime: 'Normal delivery within 48–72 hours · Urgent within 24 hours',
 
   returnWindowDays: 7,
 
@@ -129,7 +134,7 @@ const storeConfig = {
   /* ---- 7. SITE / SEO --------------------------------------------------- */
   siteUrl: 'https://www.azizcomputers.com',   // used for canonical + OG tags
   defaultMetaDescription:
-    'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, delivery to every emirate (Urgent same-day option) and cash on delivery.',
+    'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, delivery to every emirate (Urgent 24-hour option) and cash on delivery.',
 
   /* ---- 8. HOMEPAGE PROMO BANNERS -------------------------------------- */
   banners: [
@@ -153,8 +158,8 @@ const storeConfig = {
 
   /* ---- 9. WHY CHOOSE US (homepage strip) ------------------------------ */
   usps: [
-    /* {cutoff} = the Urgent cut-off, {free} = freeDeliveryOver (both from section 5) */
-    { icon: 'truck',  title: 'Delivery to every emirate', text: 'Normal in 1–2 working days, free over {free}. Urgent same-day if you order before {cutoff}.' },
+    /* {normal} / {urgent} = the delivery times, {free} = freeDeliveryOver (all from section 5) */
+    { icon: 'truck',  title: 'Delivery to every emirate', text: 'Normal within {normal}, free over {free}. Urgent within {urgent}.' },
     { icon: 'shield', title: 'Genuine stock, warranty', text: 'Manufacturer warranty on every item we sell.' },
     { icon: 'cash',   title: 'Cash on delivery',        text: 'Pay when it reaches your door across the UAE.' },
     { icon: 'tools',  title: 'In-house build service',  text: 'Assembly, upgrades and repairs at the shop.' }
@@ -199,7 +204,7 @@ const storeConfig = {
     { type: 'promo', theme: 'violet', kicker: 'GAMING LAPTOPS',
       title: 'Play at *full speed*, take it anywhere',
       text: '{count} gaming laptops by {brands}, starting at {from}.',
-      points: ['RTX graphics', 'Urgent same-day delivery', 'Full warranty'],
+      points: ['RTX graphics', 'Urgent 24-hour delivery', 'Full warranty'],
       cta: 'Shop gaming laptops', href: 'shop.html?category=laptops&q=gaming',
       background: 'assets/images/gaming-laptop-ad.jpg',
       products: { category: 'laptops', match: 'gaming', sort: 'featured', show: 3 } },
@@ -264,7 +269,7 @@ const storeConfig = {
     { position: 'left', type: 'image', theme: 'blue', alt: 'HP Victus gaming laptop',
       src: 'assets/images/ADs/left-add.jpg',
       kicker: 'Game ready', title: 'Gaming laptops from *{from}*', text: '{count} models in stock',
-      points: ['Genuine stock, full warranty', 'Urgent same-day delivery option'],
+      points: ['Genuine stock, full warranty', 'Urgent 24-hour delivery option'],
       cta: 'Shop gaming', href: 'shop.html?category=laptops&q=gaming',
       products: { category: 'laptops', match: 'gaming', sort: 'discount', show: 3 } },
     { position: 'mid', type: 'image', theme: 'violet', alt: 'ASUS ROG Strix G16 with RTX 5060',
@@ -379,7 +384,7 @@ const storeConfig = {
   },
   productPageAd: {
     theme: 'violet',
-    points: ['Genuine stock, full warranty', 'Urgent same-day delivery']
+    points: ['Genuine stock, full warranty', 'Urgent 24-hour delivery']
   },
   pageAds: {
     about: {

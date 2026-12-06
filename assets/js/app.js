@@ -482,14 +482,16 @@ var App = (function () {
       }, 0);
     },
 
-    /* 'normal' or 'urgent', picked at checkout; kept for this visit (tab) only */
+    /* 'normal' or 'urgent', picked at checkout; kept for this visit (tab) only.
+       Urgent counts only while it is offered (not Saturday after the cut-off
+       or Sunday): then the order goes Normal. */
     speed: function (set) {
       if (set) {
         speedNow = set === 'urgent' ? 'urgent' : 'normal';
         try { sessionStorage.setItem('aziz.delivery', speedNow); } catch (e) { /* private mode */ }
       }
       if (!speedNow) { try { speedNow = sessionStorage.getItem('aziz.delivery'); } catch (e) { /* ignore */ } }
-      return speedNow === 'urgent' ? 'urgent' : 'normal';
+      return speedNow === 'urgent' && UI.urgentOffered() ? 'urgent' : 'normal';
     },
 
     /* the delivery charge for the chosen speed (rules: delivery.js; numbers:
@@ -504,15 +506,10 @@ var App = (function () {
     /* "Urgent delivery" / "Normal delivery" */
     speedName: function () { return Cart.speed() === 'urgent' ? 'Urgent delivery' : 'Normal delivery'; },
 
-    /* "today (Saturday 12 Dec)" / "by Tuesday 15 Dec" for the chosen speed, ordered now */
+    /* "within 24 hours" / "within 48–72 hours" for the chosen speed, ordered now */
     arrival: function () {
       if (typeof Delivery === 'undefined') { return ''; }
-      var now = Date.now(), p = Delivery.plan(storeConfig, now);
-      if (Cart.speed() === 'urgent') {
-        var r = Delivery.relative(p.urgent.day, now);
-        return r === 'today' || r === 'tomorrow' ? r + ', ' + Delivery.date(p.urgent.day) : r;
-      }
-      return 'by ' + Delivery.date(p.normal.to);
+      return Delivery.promise(storeConfig, Delivery.plan(storeConfig, Date.now()), Cart.speed());
     },
 
     /* Prices in products.js are EXCLUDING VAT. VAT is ADDED ON TOP of the
@@ -1025,31 +1022,37 @@ var App = (function () {
 
     /* ---- live delivery promise (rules: delivery.js) ---------------------- */
 
-    /* the top bar line: "Order within 2 h 15 min for same-day Urgent delivery" */
-    deliveryLine: function () {
-      if (typeof Delivery === 'undefined') { return storeConfig.deliveryTime; }
-      var now = Date.now(), p = Delivery.plan(storeConfig, now);
-      if (p.minutesLeft > 0) { return 'Order within ' + Delivery.left(p.minutesLeft) + ' for same-day Urgent delivery'; }
-      return 'Order now for Urgent delivery ' +
-        (Delivery.relative(p.urgent.day, now) === 'tomorrow' ? 'tomorrow' : 'on ' + Delivery.dayName(p.urgent.day));
+    /* is Urgent delivery offered right now? (not on Saturday after the cut-off or on Sunday) */
+    urgentOffered: function () {
+      return typeof Delivery === 'undefined' || Delivery.plan(storeConfig, Date.now()).urgent.offered;
     },
 
-    /* both choices for an order placed now (checkout and product page) */
+    /* the top bar line: "Order now for Urgent delivery within 24 hours"; on
+       Saturday morning a countdown to the 1 PM cut-off; while Urgent is not
+       offered, the Normal delivery time */
+    deliveryLine: function () {
+      if (typeof Delivery === 'undefined') { return storeConfig.deliveryTime; }
+      var p = Delivery.plan(storeConfig, Date.now());
+      if (!p.urgent.offered) { return 'Order now for delivery ' + Delivery.promise(storeConfig, p, 'normal'); }
+      var when = Delivery.promise(storeConfig, p, 'urgent');
+      if (p.urgent.closesIn > 0) { return 'Order in the next ' + Delivery.left(p.urgent.closesIn) + ' for Urgent delivery ' + when; }
+      return 'Order now for Urgent delivery ' + when;
+    },
+
+    /* both choices for an order placed now (checkout and product page);
+       urgent is null while it is not offered */
     deliveryChoices: function (subtotal) {
-      var now = Date.now(), p = Delivery.plan(storeConfig, now);
-      var when = Delivery.relative(p.urgent.day, now);
+      var p = Delivery.plan(storeConfig, Date.now()), urgent = Delivery.promise(storeConfig, p, 'urgent');
       return {
-        urgent: {
+        urgent: !p.urgent.offered ? null : {
           fee: Delivery.fee(storeConfig, 'urgent', subtotal),
-          when: when === 'today' || when === 'tomorrow' ? when + ', ' + Delivery.date(p.urgent.day) : Delivery.date(p.urgent.day),
-          note: p.minutesLeft > 0 ? 'Order within ' + Delivery.left(p.minutesLeft) + ' for same-day delivery'
-            : (p.open ? 'Today’s ' + Delivery.hour(p.cutoff) + ' same-day cut-off has passed'
-              : 'No deliveries on ' + Delivery.dayName(p.day) + 's')
+          when: urgent,
+          note: p.urgent.closesIn > 0 ? 'Only for the next ' + Delivery.left(p.urgent.closesIn) + ' today' : ''
         },
         normal: {
           fee: Delivery.fee(storeConfig, 'normal', subtotal),
-          when: 'by ' + Delivery.date(p.normal.to),
-          note: p.normal.days[0] + '–' + p.normal.days[1] + ' working days'
+          when: Delivery.promise(storeConfig, p, 'normal'),
+          note: ''
         }
       };
     },
