@@ -96,11 +96,12 @@ var Pages = (function () {
 
      /* category tiles */
     set('#category-grid', categories.map(function (c) {
+      var n = C.countIn(c.slug), count = n + (n === 1 ? ' item' : ' items');
       return '<a class="cat-tile" href="shop.html?category=' + encodeURIComponent(c.slug) +
-        '" aria-label="' + esc(c.name) + ', ' + C.countIn(c.slug) + ' items">' +
+        '" aria-label="' + esc(c.name) + ', ' + count + '">' +
         A.imgTag(c.image, c.name) +
         '<span class="cat-tile-label"><h3>' + esc(c.name) + '</h3>' +
-        '<span>' + C.countIn(c.slug) + ' items</span></span></a>';
+        '<span>' + count + '</span></span></a>';
     }).join(''));
 
     /* featured products, with an optional video ad taking one card's place */
@@ -147,13 +148,34 @@ var Pages = (function () {
 
     /* brands (duplicated for seamless infinite marquee scrolling) */
     var brandItemsHtml = brands.map(function (b) {
-      var logo = (typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '';
+      /* logos carry the deploy tag too (see the loader in each page's <head>),
+         so a logo replaced under the same file name shows up after a push */
+      var tag = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
+      var logo = tag((typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '');
+      var dark = tag((typeof brandLogosDark !== 'undefined' && brandLogosDark[b]) ? brandLogosDark[b] : '');
+      var fallback = ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
+      /* with a dark-theme copy, both are listed and CSS shows the right one
+         (a hidden lazy image is never downloaded) */
       var inner = logo
-        ? '<img src="' + esc(logo) + '" alt="' + esc(b) + '" loading="lazy" onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));">'
+        ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(logo) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' +
+          (dark ? '<img class="logo-d" src="' + esc(dark) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' : '')
         : '<span class="brand-pill-text">' + esc(b) + '</span>';
       return '<a class="brand-pill" href="shop.html?brand=' + encodeURIComponent(b) + '" aria-label="' + esc(b) + '">' + inner + '</a>';
     }).join('');
     set('#brand-strip', brandItemsHtml + brandItemsHtml);
+    /* optical sizing: a square logo (HP, Dell) and a long wordmark (Gigabyte)
+       get the same visual weight instead of the same height */
+    [].forEach.call(document.querySelectorAll('#brand-strip img'), function (img) {
+      function size() {
+        var r = img.naturalWidth / img.naturalHeight;
+        if (!r || !isFinite(r)) { return; }
+        var h = Math.max(20, Math.min(44, Math.sqrt(3800 / r)));
+        var w = Math.min(160, h * r);
+        img.style.width = Math.round(w) + 'px';
+        img.style.height = Math.round(w / r) + 'px';
+      }
+      if (img.complete) { size(); } else { img.addEventListener('load', size); }
+    });
 
     /* store info block */
     var a = storeConfig.address;
@@ -441,9 +463,16 @@ var Pages = (function () {
     } else {
       var html = '<button type="button" data-page="' + (shopState.page - 1) + '"' +
         (shopState.page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹</button>';
+      /* first, last and the pages around the current one, with "…" between,
+         so 24 pages don't fill four rows on a phone */
+      var cur = shopState.page, prev = 0;
       for (var i = 1; i <= pages; i++) {
+        var near = Math.abs(i - cur) <= 1 || (cur <= 3 && i <= 5) || (cur >= pages - 2 && i >= pages - 4);
+        if (!(i === 1 || i === pages || near)) { continue; }
+        if (i - prev > 1) { html += '<span class="pg-gap" aria-hidden="true">…</span>'; }
         html += '<button type="button" data-page="' + i + '"' +
-          (i === shopState.page ? ' aria-current="true"' : '') + '>' + i + '</button>';
+          (i === cur ? ' aria-current="true"' : '') + '>' + i + '</button>';
+        prev = i;
       }
       html += '<button type="button" data-page="' + (shopState.page + 1) + '"' +
         (shopState.page === pages ? ' disabled' : '') + ' aria-label="Next page">›</button>';
@@ -553,7 +582,7 @@ var Pages = (function () {
 
         '<div>' +
           '<p class="pdp-brand">' + esc(p.brand) + '</p>' +
-          '<h1>' + esc(p.name) + '</h1>' +
+          '<h1' + (p.name.length > 90 ? ' class="is-long"' : '') + '>' + esc(p.name) + '</h1>' +
           '<div class="pdp-meta">' + stockChip +
             '<span class="sku">SKU: ' + esc(p.sku) + '</span>' +
             '<span class="chip">' + esc(C.categoryName(p.category)) + '</span>' +
@@ -837,6 +866,10 @@ var Pages = (function () {
         'style="width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:3px">' + icons[k] + '</a>';
     }).join('');
     set('#contact-social', socialLinks);
+    /* no profiles filled in (config.js -> social): hide the empty "Follow us" */
+    if (!socialLinks) {
+      ['#contact-social', '#contact-social-title'].forEach(function (s) { var el = $(s); if (el) { el.hidden = true; } });
+    }
 
     /* contact form — sends through WhatsApp or email, no backend required */
     var btn = $('#contact-send');

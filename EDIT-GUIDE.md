@@ -112,7 +112,8 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 
 - **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically.
 - **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products.
-- **brandLogos** — the logo picture shown for each brand.
+- **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.
+- **brandLogosDark**: a copy of the logo for the dark theme, with white lettering (for example `msi-dark.svg`). Add one when a logo's lettering is black or dark. Brands left out use the same logo in both themes.
 
 ## 6. Pages with their own text
 

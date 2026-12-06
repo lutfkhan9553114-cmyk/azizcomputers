@@ -115,22 +115,21 @@
     return text.indexOf('card online') !== -1;
   }
 
+  /* The button takes the site theme's colours from CSS classes: btn-gold is
+     the accent (blue in the light theme, gold in the dark theme). */
+  var LOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  function label(btn, text, card) {
+    var icon = card ? LOCK : (window.App && App.icons && App.icons.whatsapp) || '';
+    btn.innerHTML = icon + '<span>' + esc(text) + '</span>';
+  }
+
   function styleButton(card) {
     var btn = $('place-order');
     if (!btn) { return; }
-    btn.style.display = 'block';
     btn.disabled = false;
-    if (card) {
-      btn.textContent = 'Pay Securely Now';
-      btn.style.backgroundColor = '#d4af37';
-      btn.style.color = '#000000';
-      btn.style.border = 'none';
-    } else {
-      btn.textContent = 'Place order on WhatsApp';
-      btn.style.backgroundColor = '#25D366';
-      btn.style.color = '#ffffff';
-      btn.style.border = 'none';
-    }
+    btn.classList.toggle('btn-gold', card);
+    btn.classList.toggle('btn-whatsapp', !card);
+    label(btn, card ? 'Pay securely now' : 'Place order on WhatsApp', card);
   }
 
   function onPaymentChoice(e) {
@@ -182,9 +181,9 @@
     if (!ensureElements()) { return; }
 
     btn.disabled = true;
-    btn.textContent = 'Processing Payment...';
+    label(btn, 'Processing payment…', true);
     message('');
-    function reset(text) { btn.disabled = false; btn.textContent = 'Pay Securely Now'; if (text) { message(text, true); } }
+    function reset(text) { btn.disabled = false; label(btn, 'Pay securely now', true); if (text) { message(text, true); } }
 
     try {
       /* 1. let Stripe check the card details are complete */
@@ -297,6 +296,10 @@
         pay();
       }, true);
     }
+
+    /* show the right button (and card form) for the option picked on load */
+    var picked = options ? options.querySelector('input:checked') : null;
+    if (picked) { onPaymentChoice({ target: picked }); } else { styleButton(false); }
   }
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }

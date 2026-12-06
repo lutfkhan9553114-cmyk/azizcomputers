@@ -388,3 +388,22 @@ const brandLogos = {
   'LogiTech': 'assets/images/brands/logitech.svg',
   'Razer': 'assets/images/brands/razer.svg'
 };
+
+/* The same logos for the DARK theme: a copy with white lettering, for logos
+   whose normal colours vanish on a dark background. A brand left out here
+   uses its normal logo in both themes. */
+const brandLogosDark = {
+  'HP': 'assets/images/brands/hp-dark.svg',
+  'Asus': 'assets/images/brands/asus-dark.svg',
+  'MSI': 'assets/images/brands/msi-dark.svg',
+  'NVIDIA': 'assets/images/brands/nvidia-dark.svg',
+  'Microsoft': 'assets/images/brands/microsoft-dark.svg',
+  'Samsung': 'assets/images/brands/samsung-dark.svg',
+  'Zotac': 'assets/images/brands/zotac-dark.svg',
+  'Gigabyte': 'assets/images/brands/gigabyte-dark.svg',
+  'PNY': 'assets/images/brands/pny-dark.svg',
+  'Palit': 'assets/images/brands/palit-dark.svg',
+  'Sapphire': 'assets/images/brands/sapphire-dark.svg',
+  'LogiTech': 'assets/images/brands/logitech-dark.svg',
+  'Razer': 'assets/images/brands/razer-dark.svg'
+};

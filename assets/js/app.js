@@ -668,7 +668,9 @@ var App = (function () {
     var href = 'product.html?p=' + encodeURIComponent(p.slug);
 
     var flags = '';
-    if (onSale) { flags += '<span class="chip chip-sale">-' + Catalog.discountPct(p) + '%</span>'; }
+    /* the red "-X%" chip only for a real saving; 1-4% still shows as the
+       crossed-out old price */
+    if (Catalog.discountPct(p) >= 5) { flags += '<span class="chip chip-sale">-' + Catalog.discountPct(p) + '%</span>'; }
     if (p.newProduct) { flags += '<span class="chip chip-new">New</span>'; }
 
     var stockChip = out
@@ -800,11 +802,11 @@ var App = (function () {
 
       host.innerHTML = '' +
         '<div class="topbar"><div class="wrap">' +
-          '<div class="topbar-left"><b>' + esc(storeConfig.deliveryTime) + '</b> · Free delivery over ' + money(storeConfig.freeDeliveryOver) + '</div>' +
+          '<div class="topbar-left"><b>' + esc(storeConfig.deliveryTime) + '</b><span class="topbar-extra"> · Free delivery over ' + money(storeConfig.freeDeliveryOver) + '</span></div>' +
           '<div class="topbar-right">' +
             '<a class="hide-sm" href="tel:' + esc(storeConfig.phoneDial) + '">' + esc(storeConfig.phone) + '</a>' +
             '<a class="hide-sm" href="shop.html?saved=1">Saved items</a>' +
-            '<a href="contact.html">Store &amp; support</a>' +
+            '<a class="hide-xs" href="contact.html">Store &amp; support</a>' +
             (storeConfig.showThemeToggle === false ? '' :
               '<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"></button>') +
           '</div>' +
