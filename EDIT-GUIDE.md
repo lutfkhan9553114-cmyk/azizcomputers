@@ -76,6 +76,12 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Text panels at the sides | `assets/js/config.js` | **adSideText** (set to `null` to remove) |
 | Video card in "Picked by our counter staff" | `assets/js/config.js` | **featuredVideoAd** |
 | Banner under "On offer" / "Just landed" | `assets/js/config.js` | **dealsAd**, **newArrivalsAd**. `type: 'deals'` / `'new'` builds the strip from live products: the biggest discount, 3 product tiles and the tick points. `type: 'image'` shows your own picture, never cropped |
+| "Look inside our top laptops" (the laptop that comes apart as you scroll) | `assets/js/config.js` | **insideLaptops** — up to 4 `{ id, theme }` (product id from products.js; theme `red` / `blue` / `emerald` / `violet` / `gold`). The parts and labels come from that laptop's own listing, so a laptop whose name doesn't list its processor, storage and screen is skipped. **insideOnProductPages**: `false` stops it showing on every laptop's own page |
+| Ad strip in the middle of the shop grid | `assets/js/config.js` | **shopGridAd** — `themes` is the colour order from page to page, `points` the ticks |
+| Ad strip under "Related products" on product pages | `assets/js/config.js` | **productPageAd** |
+| Ad strips on About, Contact, Privacy, Terms, Returns and the "page not found" page | `assets/js/config.js` | **pageAds** — one entry per page, same options as **dealsAd**. Set one to `null` to remove it |
+| "Brands we carry" ribbon above the footer (every page) | `assets/js/config.js` | **brands** — it is built from that list, with each brand's product count |
+| Animations (cards appearing one by one, counting numbers, card tilt) | `assets/js/fx.js` | They switch themselves off for visitors who have "reduce motion" turned on |
 | Colours (blue light theme, gold dark theme) | `assets/js/config.js` | **theme** → accent, accentDeep, gradient |
 | Default light/dark, hide the toggle | `assets/js/config.js` | **defaultTheme**, **showThemeToggle** |
 | Fonts, spacing, detailed styling | `assets/css/styles.css` | search the class name |

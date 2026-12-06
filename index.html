@@ -54,10 +54,11 @@ loadAssets(['assets/css/styles.css']);
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-fx" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <span class="hero-eyebrow">TRADING IN DUBAI SINCE DAY ONE</span>
-        <h1>Components you can hold before you buy them.</h1>
+        <h1><span class="w" style="--i:0">Components</span> <span class="w" style="--i:1">you</span> <span class="w" style="--i:2">can</span> <span class="w hl" style="--i:3">hold</span> <span class="w" style="--i:4">before</span> <span class="w" style="--i:5">you</span> <span class="w" style="--i:6">buy</span> <span class="w" style="--i:7">them.</span></h1>
         <p>Graphics cards, processors, laptops and peripherals — stocked in Bur Dubai, delivered across the Emirates, and backed by warranty you can walk into a shop to claim.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="shop.html">Shop all products</a>
@@ -87,6 +88,9 @@ loadAssets(['assets/css/styles.css']);
   <!-- WHY CHOOSE US -->
   <section class="usp"><div class="wrap" id="usp-strip"></div></section>
 
+  <!-- THE NUMBERS (count up as they come into view) -->
+  <section class="stats-band" aria-label="Aziz Computers in numbers"><div class="wrap" id="stats-band"></div></section>
+
   <!-- CATEGORIES -->
   <section class="section">
     <div class="wrap">
@@ -114,6 +118,21 @@ loadAssets(['assets/css/styles.css']);
         <a class="link-more" href="shop.html">All products</a>
       </div>
       <div class="grid-products cols-4" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <!-- LOOK INSIDE: exploded laptops (config.js -> insideLaptops) -->
+  <section class="section xv-section" id="inside">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="rule-gold"></div>
+          <h2>Look inside our top laptops</h2>
+          <p>Scroll down and watch them come apart, every part labelled from the spec sheet.</p>
+        </div>
+        <a class="link-more" href="shop.html?category=laptops&amp;q=gaming">All gaming laptops</a>
+      </div>
+      <div id="xv-home"></div>
     </div>
   </section>
 
@@ -156,22 +175,6 @@ loadAssets(['assets/css/styles.css']);
     </div>
   </section>
 
-  <!-- BRANDS -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="rule-gold"></div>
-          <h2>Brands we carry</h2>
-          <p>Looking for something we don't list? We can usually source it.</p>
-        </div>
-      </div>
-      <div class="brand-marquee">
-        <div class="brand-strip" id="brand-strip"></div>
-      </div>
-    </div>
-  </section>
-
   <!-- STORE INFO -->
   <section class="section">
     <div class="wrap">
@@ -186,7 +189,7 @@ loadAssets(['assets/css/styles.css']);
 
 <div id="site-footer"></div>
 
-<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js', 'assets/js/pages.js']);</script>
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js', 'assets/js/fx.js', 'assets/js/pages.js']);</script>
 <script>Pages.home();</script>
 </body>
 </html>

@@ -168,36 +168,30 @@ var Pages = (function () {
         '<a class="btn btn-gold btn-sm" href="' + esc(b.href) + '">' + esc(b.cta) + '</a></div></div>';
     }).join(''));
 
-    /* brands (duplicated for seamless infinite marquee scrolling) */
-    var brandItemsHtml = brands.map(function (b) {
-      /* logos carry the deploy tag too (see the loader in each page's <head>),
-         so a logo replaced under the same file name shows up after a push */
-      var tag = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
-      var logo = tag((typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '');
-      var dark = tag((typeof brandLogosDark !== 'undefined' && brandLogosDark[b]) ? brandLogosDark[b] : '');
-      var fallback = ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
-      /* with a dark-theme copy, both are listed and CSS shows the right one
-         (a hidden lazy image is never downloaded) */
-      var inner = logo
-        ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(logo) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' +
-          (dark ? '<img class="logo-d" src="' + esc(dark) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' : '')
-        : '<span class="brand-pill-text">' + esc(b) + '</span>';
-      return '<a class="brand-pill" href="shop.html?brand=' + encodeURIComponent(b) + '" aria-label="' + esc(b) + '">' + inner + '</a>';
-    }).join('');
-    set('#brand-strip', brandItemsHtml + brandItemsHtml);
-    /* optical sizing: a square logo (HP, Dell) and a long wordmark (Gigabyte)
-       get the same visual weight instead of the same height */
-    [].forEach.call(document.querySelectorAll('#brand-strip img'), function (img) {
-      function size() {
-        var r = img.naturalWidth / img.naturalHeight;
-        if (!r || !isFinite(r)) { return; }
-        var h = Math.max(20, Math.min(44, Math.sqrt(3800 / r)));
-        var w = Math.min(160, h * r);
-        img.style.width = Math.round(w) + 'px';
-        img.style.height = Math.round(w / r) + 'px';
-      }
-      if (img.complete) { size(); } else { img.addEventListener('load', size); }
-    });
+    /* the numbers band: counts up as it scrolls into view (fx.js) */
+    (function () {
+      var host = document.getElementById('stats-band');
+      if (!host) { return; }
+      var inStock = C.all().filter(C.inStock).length;
+      var shown = inStock > 50 ? Math.floor(inStock / 10) * 10 : inStock;
+      var stats = [
+        { n: shown, suffix: inStock > shown ? '+' : '', label: 'Products in stock', sub: 'On the shelf in Bur Dubai', icon: 'laptop' },
+        { n: brands.length, label: 'Brands we carry', sub: 'Genuine, with warranty', icon: 'shield' },
+        { n: 7, label: 'Emirates we deliver to', sub: 'Normal or same-day Urgent', icon: 'truck' },
+        { n: categories.length, label: 'Categories', sub: 'Full systems down to cables', icon: 'board' }
+      ];
+      host.innerHTML = stats.map(function (s) {
+        return '<div class="stat"><span class="stat-ico">' + (icons[s.icon] || icons.check) + '</span>' +
+          '<b data-count="' + s.n + '"' + (s.suffix ? ' data-suffix="' + s.suffix + '"' : '') + '>' + s.n + (s.suffix || '') + '</b>' +
+          '<span class="stat-l">' + esc(s.label) + '</span><small>' + esc(s.sub) + '</small></div>';
+      }).join('');
+    })();
+
+    /* "Look inside": the exploded laptops (fx.js, config.js -> insideLaptops) */
+    if (typeof Fx === 'undefined' || !Fx.inside('#xv-home', storeConfig.insideLaptops)) {
+      var xvSection = document.getElementById('inside');
+      if (xvSection) { xvSection.remove(); }
+    }
 
     /* store info block */
     var a = storeConfig.address;
@@ -476,7 +470,11 @@ var Pages = (function () {
       var ec = $('#empty-clear');
       if (ec) { ec.addEventListener('click', clearAll); }
     } else {
-      set('#shop-grid', pageItems.map(A.productCard).join(''));
+      var cards = pageItems.map(A.productCard);
+      /* an ad row across the grid after the second row of cards */
+      var gridAd = shopGridAd(pageItems);
+      if (gridAd && cards.length > 8) { cards.splice(8, 0, gridAd); }
+      set('#shop-grid', cards.join(''));
     }
 
     /* pagination */
@@ -512,6 +510,48 @@ var Pages = (function () {
         });
       }
     }
+  }
+
+  /* The banner row inside the shop grid (config.js -> shopGridAd): deals in
+     the category being browsed, or across the shop, skipping the products
+     already on the page. The colour changes from page to page. */
+  function shopGridAd(onPage) {
+    var cfg = storeConfig.shopGridAd;
+    if (!cfg) { return ''; }
+    var cat = shopState.categories.length === 1 ? shopState.categories[0] : null;
+    var themes = cfg.themes && cfg.themes.length ? cfg.themes : ['violet'];
+    var theme = themes[(shopState.page - 1) % themes.length];
+    var ids = onPage.map(function (p) { return p.id; });
+    var catName = cat ? C.categoryName(cat).toLowerCase() : '';
+    var strip = cat ? A.Promo.strip({
+      type: 'deals', theme: theme, kicker: 'PRICE DROPS · ' + C.categoryName(cat),
+      title: 'Up to *{maxOff}% off* ' + catName, cta: 'All {deals} ' + catName + ' deals',
+      points: cfg.points, href: 'shop.html?category=' + encodeURIComponent(cat) + '&deals=1',
+      products: { category: cat, only: 'deals', sort: 'discount' }
+    }, ids) : null;
+    if (!strip && !shopState.deals) {
+      strip = A.Promo.strip({ type: 'deals', theme: theme, points: cfg.points, href: 'shop.html?deals=1' }, ids);
+    }
+    if (!strip && !shopState.newOnly) {
+      strip = A.Promo.strip({ type: 'new', theme: theme, points: cfg.points, href: 'shop.html?new=1' }, ids);
+    }
+    return strip ? '<div class="grid-ad">' + strip + '</div>' : '';
+  }
+
+  /* A designed ad strip at the end of a page (config.js -> pageAds[key]).
+     Nothing shows when its products are all sold out. */
+  function pageAd(key, exclude) {
+    var ads = storeConfig.pageAds || {};
+    var list = [].concat(ads[key] || []);
+    var html = list.map(function (ad) { return ad ? A.Promo.strip(ad, exclude) : null; }).filter(Boolean)
+      .map(function (h) { return '<div class="page-ad">' + h + '</div>'; }).join('');
+    if (!html) { return; }
+    var main = document.querySelector('main');
+    if (!main) { return; }
+    var sec = document.createElement('section');
+    sec.className = 'section section--tight page-ads';
+    sec.innerHTML = '<div class="wrap">' + html + '</div>';
+    main.appendChild(sec);
   }
 
   /* =======================================================================
@@ -590,16 +630,29 @@ var Pages = (function () {
       return '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(p.specifications[k]) + '</td></tr>';
     }).join('');
 
+    var many = p.images.length > 1;
+    var inside = typeof Fx !== 'undefined' && storeConfig.insideOnProductPages !== false && Fx.worthIt(p);
     set('#pdp-root',
       '<div class="pdp">' +
-        '<div>' +
-          '<div class="gallery-main" id="gallery-main">' + A.imgTag(p.images[pdpState.image], p.name) + '</div>' +
-          '<div class="gallery-thumbs" id="gallery-thumbs">' +
+        /* the photo sits in a framed box that never grows taller than the
+           window: whole photo, zoom under the pointer, arrows and swipe */
+        '<div class="pdp-gallery">' +
+          '<div class="gallery-main" id="gallery-main" tabindex="0" aria-label="Product photos' + (many ? ', use the arrow keys for more' : '') + '">' +
+            '<div class="gallery-zoom" id="gallery-zoom">' + A.imgTag(p.images[pdpState.image], p.name) + '</div>' +
+            (C.discountPct(p) >= 5 ? '<span class="gallery-badge">−' + C.discountPct(p) + '%</span>' : '') +
+            (many
+              ? '<button class="gallery-nav prev" type="button" data-step="-1" aria-label="Previous photo">' + icons.chevronLeft + '</button>' +
+                '<button class="gallery-nav next" type="button" data-step="1" aria-label="Next photo">' + icons.chevronRight + '</button>' +
+                '<span class="gallery-count" id="gallery-count">' + (pdpState.image + 1) + ' / ' + p.images.length + '</span>'
+              : '') +
+          '</div>' +
+          (many ? '<div class="gallery-thumbs" id="gallery-thumbs">' +
             p.images.map(function (src, i) {
               return '<button type="button" data-img="' + i + '" aria-current="' + (i === pdpState.image ? 'true' : 'false') +
                 '" aria-label="View image ' + (i + 1) + '">' + A.imgTag(src, '') + '</button>';
             }).join('') +
-          '</div>' +
+          '</div>' : '') +
+          (inside ? '<a class="pdp-inside-link" href="#look-inside">' + icons.cpu + '<span><b>Look inside this laptop</b><small>See every part, labelled</small></span><span aria-hidden="true">↓</span></a>' : '') +
         '</div>' +
 
         '<div>' +
@@ -662,15 +715,49 @@ var Pages = (function () {
         '<p>For warranty help, message us on WhatsApp at ' + esc(storeConfig.phone) + ' with your order reference.</p>' +
       '</div>' +
 
+      (inside
+        ? '<section class="section section--tight pdp-inside" id="look-inside">' +
+            '<div class="section-head"><div><div class="rule-gold"></div><h2>Look inside</h2>' +
+            '<p>Scroll down and this laptop comes apart, every part labelled from its specifications.</p></div></div>' +
+            '<div id="pdp-xv"></div>' +
+          '</section>'
+        : '') +
+
       '<section class="section section--tight" style="padding-bottom:0">' +
         '<div class="section-head"><div><div class="rule-gold"></div><h2>Related products</h2></div>' +
         '<a class="link-more" href="shop.html?category=' + encodeURIComponent(p.category) + '">All ' + esc(C.categoryName(p.category)) + '</a></div>' +
         '<div class="grid-products cols-4" id="related-grid">' + C.related(p, 4).map(A.productCard).join('') + '</div>' +
       '</section>' +
 
+      '<div class="pdp-ad" id="pdp-ad"></div>' +
       recentlyViewedBlock(p.id));
 
     wirePdp();
+
+    if (inside) {
+      var mine = (storeConfig.insideLaptops || []).filter(function (it) { return it.id === p.id; })[0];
+      if (!Fx.inside('#pdp-xv', [{ id: p.id, theme: mine && mine.theme }], { single: true, kicker: 'Look inside' })) {
+        var sec = document.getElementById('look-inside');
+        if (sec) { sec.remove(); }
+        var lnk = document.querySelector('.pdp-inside-link');
+        if (lnk) { lnk.remove(); }
+      }
+    }
+
+    /* more deals in the same category, under the related products */
+    var adHost = document.getElementById('pdp-ad');
+    if (adHost) {
+      var catName = C.categoryName(p.category);
+      var shownIds = [p.id].concat(C.related(p, 4).map(function (r) { return r.id; }));
+      var strip = A.Promo.strip({
+        type: 'deals', theme: (storeConfig.productPageAd || {}).theme || 'violet',
+        kicker: 'MORE DEALS · ' + catName, title: 'Up to *{maxOff}% off* ' + catName.toLowerCase(),
+        cta: 'See all {deals} deals', points: (storeConfig.productPageAd || {}).points,
+        href: 'shop.html?category=' + encodeURIComponent(p.category) + '&deals=1',
+        products: { category: p.category, only: 'deals', sort: 'discount' }
+      }, shownIds) || A.Promo.strip({ type: 'deals', theme: 'violet', href: 'shop.html?deals=1' }, shownIds);
+      if (strip && storeConfig.productPageAd !== null) { adHost.innerHTML = strip; } else { adHost.remove(); }
+    }
   }
 
   function recentlyViewedBlock(excludeId) {
@@ -684,16 +771,59 @@ var Pages = (function () {
 
   function wirePdp() {
     var p = pdpState.product;
+    var main = $('#gallery-main'), thumbs = $('#gallery-thumbs'), n = p.images.length;
 
-    $('#gallery-thumbs').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-img]');
-      if (!b) { return; }
-      pdpState.image = parseInt(b.getAttribute('data-img'), 10);
-      set('#gallery-main', A.imgTag(p.images[pdpState.image], p.name));
-      Array.prototype.forEach.call($('#gallery-thumbs').children, function (node, i) {
-        node.setAttribute('aria-current', i === pdpState.image ? 'true' : 'false');
+    function showImage(i) {
+      pdpState.image = (i + n) % n;
+      set('#gallery-zoom', A.imgTag(p.images[pdpState.image], p.name).replace('<img ', '<img class="is-new" '));
+      var count = $('#gallery-count');
+      if (count) { count.textContent = (pdpState.image + 1) + ' / ' + n; }
+      if (thumbs) {
+        Array.prototype.forEach.call(thumbs.children, function (node, k) {
+          node.setAttribute('aria-current', k === pdpState.image ? 'true' : 'false');
+          if (k === pdpState.image) {
+            /* keep the picked thumbnail in view without moving the page */
+            var left = node.offsetLeft - (thumbs.clientWidth - node.offsetWidth) / 2;
+            if (thumbs.scrollTo) { thumbs.scrollTo({ left: left, behavior: 'smooth' }); } else { thumbs.scrollLeft = left; }
+          }
+        });
+      }
+    }
+    if (thumbs) {
+      thumbs.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-img]');
+        if (b) { showImage(parseInt(b.getAttribute('data-img'), 10)); }
       });
+    }
+    main.addEventListener('click', function (e) {
+      var step = e.target.closest('[data-step]');
+      if (step) { showImage(pdpState.image + parseInt(step.getAttribute('data-step'), 10)); }
     });
+    main.addEventListener('keydown', function (e) {
+      if (n < 2) { return; }
+      if (e.key === 'ArrowRight') { showImage(pdpState.image + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { showImage(pdpState.image - 1); e.preventDefault(); }
+    });
+    /* swipe on touch screens */
+    var sx = null, sy = null;
+    main.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    main.addEventListener('touchend', function (e) {
+      if (sx === null || n < 2) { return; }
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { showImage(pdpState.image + (dx < 0 ? 1 : -1)); }
+      sx = null;
+    });
+    /* zoom under the pointer (mouse and trackpad only) */
+    if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      main.addEventListener('pointermove', function (e) {
+        if (e.target.closest('.gallery-nav')) { main.classList.remove('is-zoom'); return; }
+        var r = main.getBoundingClientRect();
+        main.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        main.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        main.classList.add('is-zoom');
+      });
+      main.addEventListener('pointerleave', function () { main.classList.remove('is-zoom'); });
+    }
 
     function setQty(n) {
       var max = Math.max(1, Math.min(Number(p.stock) || 1, 99));
@@ -935,6 +1065,7 @@ var Pages = (function () {
       active: 'contact',
       meta: { title: 'Contact & Store Location', description: 'Call, WhatsApp or visit ' + storeConfig.businessName + ' in Dubai. Opening hours, address and directions.' }
     });
+    pageAd('contact');
 
     var a = storeConfig.address;
 
@@ -1028,11 +1159,13 @@ var Pages = (function () {
       '<a class="btn btn-whatsapp btn-sm" href="' + A.WhatsApp.enquiry('your services') + '" target="_blank" rel="noopener">' +
         icons.whatsapp + ' Message us</a>' +
       '<a class="btn btn-outline btn-sm" href="contact.html">Visit the store</a>');
+    pageAd('about');
   }
 
   /* Plain content pages (privacy, terms, returns): header, footer, page title */
-  function simple(title, description) {
+  function simple(title, description, adKey) {
     A.init({ meta: { title: title, description: description } });
+    pageAd(adKey || ({ 'Privacy policy': 'privacy', 'Terms & conditions': 'terms', 'Returns & refunds': 'returns' }[title] || 'info'));
   }
 
   /* =======================================================================
@@ -1040,6 +1173,18 @@ var Pages = (function () {
      ===================================================================== */
   function notFound() {
     A.init({ meta: { title: 'Page not found' } });
+    /* something to do instead of leaving: what is popular right now */
+    var main = document.querySelector('main');
+    var picks = C.all().filter(function (p) { return p.featured && C.inStock(p); }).slice(0, 4);
+    if (main && picks.length) {
+      var sec = document.createElement('section');
+      sec.className = 'section section--tight';
+      sec.innerHTML = '<div class="wrap"><div class="section-head"><div><div class="rule-gold"></div><h2>Popular right now</h2>' +
+        '<p>While you are here, these are flying off the shelf.</p></div><a class="link-more" href="shop.html">All products</a></div>' +
+        '<div class="grid-products cols-4">' + picks.map(A.productCard).join('') + '</div></div>';
+      main.appendChild(sec);
+    }
+    pageAd('notFound', picks.map(function (p) { return p.id; }));
   }
 
   /* called by App when the cart changes, so open pages stay in sync */

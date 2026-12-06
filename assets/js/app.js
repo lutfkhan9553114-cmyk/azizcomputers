@@ -216,6 +216,82 @@ var App = (function () {
         same = same.concat(brandMatch);
       }
       return same.slice(0, limit || 4);
+    },
+
+    /* The main parts of a computer, read from its name and specifications:
+       { cpu, gpu, ram, ssd, display, wifi, keyboard, colour } (only the ones
+       found). Used by the exploded views (fx.js) and the spec chips that
+       slide over a product photo on hover. Anything not stated in the
+       listing is left out rather than guessed. */
+    parts: function (p) {
+      if (p._parts) { return p._parts; }
+      var s = p.specifications || {};
+      var n = String(p.name || '').replace(/[®™]/g, '').replace(/\s+/g, ' ');
+      var all = n + ' | ' + Object.keys(s).map(function (k) { return k + ': ' + s[k]; }).join(' | ').replace(/[®™]/g, '');
+      function m(re, src) { return re.exec(src || all); }
+      var out = {}, c, g, r, d;
+      /* processor */
+      if ((c = m(/\bCore\s*Ultra\s*(\d)\s*(\d{3}[A-Z]{0,3})\b/i)) || (c = m(/\bUltra\s*(\d)[\s-]*(\d{3}[A-Z]{0,3})\b/i))) {
+        out.cpu = 'Intel Core Ultra ' + c[1] + ' ' + c[2].toUpperCase();
+      } else if ((c = m(/\bi([3579])[\s-]?(\d{4,5}[A-Z]{0,3})\b/i))) {
+        out.cpu = 'Intel Core i' + c[1] + '-' + c[2].toUpperCase();
+      } else if ((c = m(/\bRyzen\s*(AI\s*)?(\d)\s*(?:PRO\s*)?(HX\s*)?(\d{3,4}[A-Z]{0,3})?\b/i))) {
+        out.cpu = 'AMD Ryzen ' + (c[1] ? 'AI ' : '') + c[2] + (c[3] ? ' HX' : '') + (c[4] ? ' ' + c[4].toUpperCase() : '');
+      } else if ((c = m(/\bCore\s*([3579])\s*(\d{3}[A-Z]{1,2})\b/i))) {
+        out.cpu = 'Intel Core ' + c[1] + ' ' + c[2].toUpperCase();
+      }
+      /* graphics: the memory only when the listing says it is graphics memory */
+      if ((g = m(/\b(RTX|GTX)\s*(A?\d{3,4})\s*(Ti|SUPER)?\b/i))) {
+        out.gpu = 'NVIDIA GeForce ' + g[1].toUpperCase() + ' ' + g[2] + (g[3] ? ' ' + (/ti/i.test(g[3]) ? 'Ti' : 'SUPER') : '');
+        var after = all.slice(g.index + g[0].length, g.index + g[0].length + 40);
+        var v = /^[\s,]*(?:Laptop\s*GPU[\s,]*)?(\d{1,2})\s*GB\s*\(?\s*(GDDR\d\w?|VRAM|GPU|Graphics)/i.exec(after);
+        if (v) { out.gpu += ' ' + v[1] + ' GB' + (/GDDR/i.test(v[2]) ? ' ' + v[2].toUpperCase() : ''); }
+      } else if ((g = m(/\bRadeon\s*(RX\s*)?(\d{3,4}[A-Z]{0,2})\b/i))) {
+        out.gpu = 'AMD Radeon ' + (g[1] ? 'RX ' : '') + g[2].toUpperCase();
+      } else if ((g = m(/\bIntel\s*(Arc|Iris\s*Xe)\b/i))) {
+        out.gpu = 'Intel ' + g[1].replace(/\s+/, ' ') + ' graphics';
+      }
+      /* memory */
+      if ((r = m(/\b(\d{1,3})\s*GB\s*(LPDDR\dX?|DDR\d)\b/i, n) || m(/\b(\d{1,3})\s*GB\s*(?:of\s*)?(?:RAM|Memory)\b/i, n))) {
+        out.ram = r[1] + ' GB ' + (r[2] ? r[2].toUpperCase() : 'RAM');
+      }
+      /* storage */
+      if ((d = m(/\b(\d(?:\.\d)?)\s*TB\b[^|,]{0,24}?\bSSD\b/i, n) || m(/\b(\d{3,4})\s*GB\b[^|,]{0,24}?\bSSD\b/i, n) ||
+          m(/\b(\d(?:\.\d)?)\s*TB\s*(?:PCIe|NVMe|M\.2)/i, n))) {
+        var gen = /Gen\s*(\d)/i.exec(d[0]);
+        out.ssd = d[1] + (/TB/i.test(d[0]) ? ' TB ' : ' GB ') + (gen ? 'PCIe Gen ' + gen[1] + ' ' : (/PCIe|NVMe/i.test(d[0]) ? 'NVMe ' : '')) + 'SSD';
+      }
+      /* screen */
+      var sz = m(/\b(1[0-8](?:\.\d)?)\s*(?:["″”]|''|-?\s?inch(?:es)?\b)/i, n);
+      var hz = m(/\b(\d{2,3})\s*Hz\b/i, n);
+      var res = m(/\b(WQUXGA|WQXGA|WUXGA|QHD\+?|FHD\+?|UHD\+?|2\.5K|2\.8K|3K|4K)(?=\W|$)(?!\s*Graphics)/i, n);
+      var panel = m(/\b(OLED|IPS|Mini[- ]?LED)\b/i, n);
+      if (sz || hz || res || panel) {
+        out.display = [sz && sz[1] + '″', res && res[1].toUpperCase(), panel && panel[1].replace(/^mini[- ]?led$/i, 'Mini-LED').replace(/^(oled|ips)$/i, function (x) { return x.toUpperCase(); }),
+          hz && hz[1] + ' Hz'].filter(Boolean).join(' · ');
+      }
+      var w = m(/\bWi-?Fi\s*(\d[E]?)\b/i);
+      if (w) { out.wifi = 'Wi-Fi ' + w[1].toUpperCase(); }
+      var k = m(/\b(?:(per-key|\d-zone)\s*)?(RGB|White)\b[\w\s-]{0,14}?(?:Keyboard|KB)\b/i) || m(/\b(Backlit|Esports-ready)\s*(?:Keyboard|KB)\b/i);
+      if (k) {
+        out.keyboard = /rgb/i.test(k[0]) ? (k[1] && /zone|key/i.test(k[1]) ? k[1] + ' ' : '') + 'RGB backlit'
+          : (/white/i.test(k[0]) ? 'White backlit' : (/esports/i.test(k[0]) ? 'Esports-ready' : 'Backlit'));
+      }
+      var col = s.Colour || s.Color || (/\b(Eclipse|Jaeger|Volt|Mecha|Storm|Interstellar|Lunar|Glacier|Platinum|Midnight|Cosmic|Mica)\s+[A-Z][a-z]+\b/.exec(n) || [])[0];
+      if (col && col.length < 28) { out.colour = col; }
+      p._parts = out;
+      return out;
+    },
+
+    /* up to three short facts for the hover chips: "RTX 5060", "i7-13650HX", "16 GB" */
+    keySpecs: function (p) {
+      var x = Catalog.parts(p), list = [];
+      if (x.gpu && !/Intel/.test(x.gpu)) { list.push(x.gpu.replace(/^(NVIDIA GeForce|AMD) /, '').replace(/\s+\d+\s*GB.*$/, '')); }
+      if (x.cpu) { list.push(x.cpu.replace(/^Intel Core /, '').replace(/^AMD /, '')); }
+      if (x.ram) { list.push(x.ram.replace(/ (RAM|DDR\d|LPDDR\dX?)$/, '') + ' RAM'); }
+      if (list.length < 3 && x.ssd) { list.push(x.ssd.replace(/ (PCIe Gen \d |NVMe )?SSD$/, ' SSD')); }
+      if (list.length < 3 && x.display) { list.push(x.display.split(' · ').slice(0, 2).join(' ')); }
+      return list.slice(0, 3);
     }
   };
 
@@ -821,6 +897,9 @@ var App = (function () {
 
   /* --------------------------------------------------------- product card */
 
+  /* One product tile (every grid on the site). The title is held to two
+     lines and the key specs slide over the photo on hover, so the card
+     invites a click through to the product page for the rest. */
   function productCard(p) {
     var onSale = Catalog.discountPct(p) > 0;
     var out = !Catalog.inStock(p);
@@ -838,15 +917,21 @@ var App = (function () {
         ? '<span class="chip chip-low">Only ' + p.stock + ' left</span>'
         : '<span class="chip chip-stock">In stock</span>');
 
+    var save = onSale ? p.price - Catalog.price(p) : 0;
     var priceBlock = '<div class="price"><span class="now">' + money(Catalog.price(p)) + '</span>' +
-      (onSale ? '<span class="was">' + money(p.price) + '</span>' : '') + '</div>';
+      (onSale ? '<span class="was">' + money(p.price) + '</span>' : '') + '</div>' +
+      (save >= 10 ? '<span class="pcard-save">Save ' + money(save) + '</span>' : '');
 
     var saved = Wishlist.has(p.id);
+    var specs = Catalog.keySpecs(p);
 
     return '' +
       '<article class="pcard" data-id="' + esc(p.id) + '">' +
         '<a class="pcard-media" href="' + href + '" aria-label="' + esc(p.name) + '">' +
           imgTag(p.images && p.images[0], p.name) +
+          (specs.length ? '<span class="pcard-specs" aria-hidden="true">' + specs.map(function (t) {
+            return '<span>' + esc(t) + '</span>';
+          }).join('') + '</span>' : '') +
         '</a>' +
         '<div class="pcard-flags">' + flags + '</div>' +
         '<button class="pcard-wish" type="button" data-wish="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') +
@@ -859,9 +944,11 @@ var App = (function () {
         '<div class="pcard-foot">' +
           priceBlock +
           '<div class="pcard-actions">' +
-            '<button class="btn btn-primary btn-sm" type="button" data-add="' + esc(p.id) + '"' + (out ? ' disabled' : '') + '>' +
-              (out ? 'Out of stock' : 'Add to cart') + '</button>' +
-            '<a class="btn btn-ghost btn-sm" href="' + href + '">Details</a>' +
+            '<button class="btn btn-primary btn-sm pcard-add" type="button" data-add="' + esc(p.id) + '"' + (out ? ' disabled' : '') +
+              ' aria-label="' + (out ? 'Out of stock' : 'Add ' + esc(p.name) + ' to cart') + '">' +
+              (out ? 'Out of stock' : icons.cart + '<span class="pcard-l">Add to cart</span><span class="pcard-s">Add</span>') + '</button>' +
+            '<a class="btn btn-ghost btn-sm pcard-more" href="' + href + '" tabindex="-1">' +
+              '<span class="pcard-l">Details</span><span class="pcard-s">View</span><span class="pcard-arrow" aria-hidden="true">→</span></a>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -1107,7 +1194,7 @@ var App = (function () {
         return '<span class="pay-badge">' + esc(b) + '</span>';
       }).join('');
 
-      host.innerHTML = '' +
+      host.innerHTML = UI.brandBand() +
         '<footer class="footer"><div class="wrap">' +
           '<div class="footer-grid">' +
             '<div class="footer-about">' +
@@ -1143,6 +1230,58 @@ var App = (function () {
 
         '<button class="cart-fab" type="button" id="cart-fab" aria-haspopup="dialog" aria-controls="cart-drawer" aria-label="Open cart">' +
           icons.cart + '<span class="count" id="cart-fab-count" hidden>0</span></button>';
+    },
+
+    /* "Brands we carry": a moving ribbon of logos above the footer on every
+       page (config.js -> brands, brandLogos, brandLogosDark) */
+    brandBand: function () {
+      if (typeof brands === 'undefined' || !brands.length) { return ''; }
+      /* logos carry the deploy tag too (see the loader in each page's <head>),
+         so a logo replaced under the same file name shows up after a push */
+      function tag(u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; }
+      var items = brands.map(function (b) {
+        var logo = tag((typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '');
+        var dark = tag((typeof brandLogosDark !== 'undefined' && brandLogosDark[b]) ? brandLogosDark[b] : '');
+        var count = products.filter(function (p) { return p.brand === b; }).length;
+        var fallback = ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
+        /* with a dark-theme copy, both are listed and CSS shows the right one
+           (a hidden lazy image is never downloaded) */
+        var inner = logo
+          ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(logo) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' +
+            (dark ? '<img class="logo-d" src="' + esc(dark) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' : '')
+          : '<span class="brand-pill-text">' + esc(b) + '</span>';
+        return '<a class="brand-pill" href="shop.html?brand=' + encodeURIComponent(b) + '" aria-label="' + esc(b) +
+          (count ? ', ' + count + ' products' : '') + '">' + inner +
+          (count ? '<span class="brand-pill-n" aria-hidden="true">' + count + '</span>' : '') + '</a>';
+      }).join('');
+      return '<section class="brand-band" aria-labelledby="brand-band-title"><div class="wrap">' +
+          '<div class="brand-band-head">' +
+            '<div><span class="brand-band-k">GENUINE STOCK · OFFICIAL WARRANTY</span>' +
+              '<h2 id="brand-band-title">Brands we carry</h2></div>' +
+            '<p>Looking for something we don\'t list? We can usually source it. <a class="link-more" href="contact.html">Ask us</a></p>' +
+          '</div>' +
+          /* the list twice, the second copy hidden from screen readers and
+             the keyboard, so the ribbon can loop without a gap */
+          '<div class="brand-marquee"><div class="brand-strip">' + items +
+            items.replace(/<a class="brand-pill"/g, '<a class="brand-pill" aria-hidden="true" tabindex="-1"') +
+          '</div></div>' +
+        '</div></section>';
+    },
+
+    /* optical sizing: a square logo (HP, Dell) and a long wordmark (Gigabyte)
+       get the same visual weight instead of the same height */
+    sizeLogos: function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.brand-strip img'), function (img) {
+        function size() {
+          var r = img.naturalWidth / img.naturalHeight;
+          if (!r || !isFinite(r)) { return; }
+          var h = Math.max(20, Math.min(40, Math.sqrt(3400 / r)));
+          var w = Math.min(150, h * r);
+          img.style.width = Math.round(w) + 'px';
+          img.style.height = Math.round(w / r) + 'px';
+        }
+        if (img.complete) { size(); } else { img.addEventListener('load', size); }
+      });
     },
 
     renderDrawer: function () {
@@ -1616,6 +1755,7 @@ var App = (function () {
     Cart.load();
     UI.renderHeader(opts.active);
     UI.renderFooter();
+    UI.sizeLogos();
     UI.renderDrawer();
     UI.renderCart();
     UI.wireGlobalActions();

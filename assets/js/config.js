@@ -337,13 +337,68 @@ const storeConfig = {
     type: 'new', theme: 'blue', href: 'shop.html?new=1',
     points: ['Full warranty', 'Delivery to every emirate'],
     text: 'New lines land every month — follow us on Instagram to see them the day they arrive.'
-  }
+  },
   /* Your own picture instead, e.g. the HP banner (shown whole, not cropped):
   newArrivalsAd: {
     type: 'image', href: 'shop.html?new=1', alt: 'HP Spectre x360 banner',
     src: 'assets/images/Hp-banner.jpg',
     text: 'New lines land every month.'
   } */
+
+  /* ---- 14. "LOOK INSIDE" — EXPLODED LAPTOPS ---------------------------
+     The homepage section where a laptop comes apart as the visitor scrolls,
+     each part labelled from that laptop's own listing (processor, graphics,
+     memory, storage, screen...). Up to 4 laptops, picked with the tabs.
+       id     the product id from products.js
+       theme  'gold' | 'blue' | 'violet' | 'emerald' | 'red' (its glow colour)
+     A laptop that is sold out, or whose name doesn't say enough about its
+     parts, is skipped. With none left, the section hides itself.
+     insideOnProductPages: also show it on the page of every laptop whose
+     listing names its parts (false to turn that off). */
+  insideLaptops: [
+    { id: 'B0DZZWMB2L', theme: 'red' },     // ASUS ROG Strix G16 (2025)
+    { id: 'lap-001', theme: 'blue' },       // Lenovo Legion 5 15IRX10
+    { id: 'B0FWCQ2B6J', theme: 'emerald' }  // Dell Alienware 16X Aurora
+  ],
+  insideOnProductPages: true,
+
+  /* ---- 15. ADS ON THE OTHER PAGES --------------------------------------
+     Designed strips built from your products, like the ones on the homepage
+     (same options as section 13: theme, kicker, title, subtitle, cta, href,
+     points, products, with the same {numbers}). Set one to null to remove it.
+
+     shopGridAd      a strip across the shop grid after the 8th product: the
+                     deals of the category being browsed. Its colour changes
+                     from page to page through "themes".
+     productPageAd   under "Related products": deals in the same category.
+     pageAds         at the bottom of the other pages. A page can have a list
+                     of strips: pageAds.about: [ {...}, {...} ]. */
+  shopGridAd: {
+    themes: ['violet', 'emerald', 'red', 'gold', 'blue'],
+    points: ['Genuine stock, full warranty', 'Cash on delivery']
+  },
+  productPageAd: {
+    theme: 'violet',
+    points: ['Genuine stock, full warranty', 'Urgent same-day delivery']
+  },
+  pageAds: {
+    about: {
+      type: 'deals', theme: 'red', kicker: 'GAMING LAPTOPS', href: 'shop.html?category=laptops&q=gaming',
+      title: 'Gaming laptops from *{from}*', subtitle: '{count} models by {brands}',
+      cta: 'Shop gaming laptops', points: ['RTX graphics', 'Full warranty'],
+      products: { category: 'laptops', match: 'gaming', sort: 'discount' }
+    },
+    contact: {
+      type: 'deals', theme: 'emerald', kicker: 'GRAPHICS CARDS', href: 'shop.html?category=graphics-cards',
+      title: '*{count}* graphics cards in stock', subtitle: 'Every budget, from {from}',
+      cta: 'Shop graphics cards', points: ['Tested before dispatch', 'Cash on delivery'],
+      products: { category: 'graphics-cards', sort: 'discount' }
+    },
+    terms: { type: 'deals', theme: 'gold', href: 'shop.html?deals=1', points: ['Genuine stock, full warranty', 'Cash on delivery'] },
+    privacy: { type: 'new', theme: 'blue', href: 'shop.html?new=1', points: ['Full warranty', 'Delivery to every emirate'] },
+    returns: { type: 'deals', theme: 'violet', href: 'shop.html?deals=1', points: ['7-day replacement on faulty items', 'Cash on delivery'] },
+    notFound: { type: 'deals', theme: 'red', href: 'shop.html?deals=1' }
+  }
 };
 
 /* ==========================================================================
