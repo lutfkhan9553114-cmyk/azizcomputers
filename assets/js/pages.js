@@ -129,13 +129,13 @@ var Pages = (function () {
     var deals = C.all().filter(function (p) { return C.discountPct(p) > 0; })
       .sort(function (a, b) { return C.discountPct(b) - C.discountPct(a); }).slice(0, 4);
     set('#deals-grid', deals.map(A.productCard).join(''));
-    A.UI.adStrip && A.UI.adStrip('#deals-ad', storeConfig.dealsAd);
+    A.UI.adStrip && A.UI.adStrip('#deals-ad', storeConfig.dealsAd, deals.map(function (p) { return p.id; }));
 
     /* new arrivals */
     var fresh = C.all().filter(function (p) { return p.newProduct; }).slice(0, 4);
     if (fresh.length < 4) { fresh = fresh.concat(C.all().slice(0, 4 - fresh.length)); }
     set('#new-grid', fresh.map(A.productCard).join(''));
-    A.UI.adStrip && A.UI.adStrip('#new-ad', storeConfig.newArrivalsAd);
+    A.UI.adStrip && A.UI.adStrip('#new-ad', storeConfig.newArrivalsAd, fresh.map(function (p) { return p.id; }));
 
     /* promo banners */
     set('#banner-grid', storeConfig.banners.map(function (b) {

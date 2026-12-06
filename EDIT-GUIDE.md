@@ -63,12 +63,12 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | The 3 small boxes (Delivery / Payment / Warranty) | `index.html` | **hero-stats** |
 | Section titles ("Shop by category", "On offer now"…) | `index.html` | the `<h2>` tags |
 | Same-day delivery cut-off ("Order before 4 PM") and the 4 selling points | `assets/js/config.js` | **usps** — also change "cut-off" wording in `terms.html` |
-| Top slideshow slides (picture, title, button, link) | `assets/js/config.js` | **heroCarousel** — copy one `{ ... }` line to add a slide, delete one to remove |
+| Top slideshow slides (picture, title, button, link) | `assets/js/config.js` | **heroCarousel** — copy one `{ ... }` block to add a slide, delete one to remove. `type: 'promo'` slides are designed from your products: they pick live photos, prices and discounts, and fill in numbers like `{maxOff}`, `{count}` and `{from}`. A slide with no matching products hides itself. `type: 'image'` / `'video'` show your own picture or clip |
 | Slide speed | `assets/js/config.js` | **heroCarouselInterval** (milliseconds, 10000 = 10 s) |
 | Banners under the slideshow | `assets/js/config.js` | **adBannersHero** (positions: left / mid / right) |
 | Text panels at the sides | `assets/js/config.js` | **adSideText** (set to `null` to remove) |
 | Video card in "Picked by our counter staff" | `assets/js/config.js` | **featuredVideoAd** |
-| Banner above "On offer" / "Just landed" | `assets/js/config.js` | **dealsAd**, **newArrivalsAd** |
+| Banner under "On offer" / "Just landed" | `assets/js/config.js` | **dealsAd**, **newArrivalsAd**. `type: 'deals'` / `'new'` builds the strip from live products: the biggest discount, 3 product tiles and the tick points. `type: 'image'` shows your own picture, never cropped |
 | Colours (blue light theme, gold dark theme) | `assets/js/config.js` | **theme** → accent, accentDeep, gradient |
 | Default light/dark, hide the toggle | `assets/js/config.js` | **defaultTheme**, **showThemeToggle** |
 | Fonts, spacing, detailed styling | `assets/css/styles.css` | search the class name |

@@ -426,6 +426,177 @@ var App = (function () {
     }
   };
 
+  /* ------------------------------------------------ designed live banners */
+  /* Banners built from the real catalogue every time the page loads: product
+     photos, prices and discounts come from products.js, so a banner never
+     shows a price, a discount or a product you don't have. A banner whose
+     products are all gone (or whose "up to X% off" would be 0%) hides itself.
+     Set up in config.js -> heroCarousel, dealsAd, newArrivalsAd. */
+  var Promo = {
+    themes: ['gold', 'blue', 'violet', 'emerald', 'red'],
+
+    /* the products a banner is about:
+       { category, only: 'deals'|'new'|'featured', match: 'word, word', ids: [...],
+         sort: 'discount'|'price'|'price-high'|'featured', show: 3 } */
+    pool: function (spec, exclude) {
+      spec = spec || {};
+      var list = (spec.ids && spec.ids.length)
+        ? spec.ids.map(Catalog.byId).filter(function (p) { return !!p; })
+        : products.slice();
+      list = list.filter(Catalog.inStock);
+      if (spec.category) {
+        var cats = [].concat(spec.category);
+        list = list.filter(function (p) { return cats.indexOf(p.category) !== -1; });
+      }
+      if (spec.only === 'deals') { list = list.filter(function (p) { return Catalog.discountPct(p) > 0; }); }
+      if (spec.only === 'new') { list = list.filter(function (p) { return p.newProduct; }); }
+      if (spec.only === 'featured') { list = list.filter(function (p) { return p.featured; }); }
+      if (spec.match) {
+        var words = String(spec.match).toLowerCase().split(/\s*,\s*/).filter(Boolean);
+        list = list.filter(function (p) {
+          var hay = (p.name + ' ' + (p.tags || []).join(' ') + ' ' + (p.subcategory || '')).toLowerCase();
+          return words.some(function (w) { return hay.indexOf(w) !== -1; });
+        });
+      }
+      var sort = spec.sort || (spec.only === 'deals' ? 'discount' : '');
+      var by = {
+        discount: function (a, b) { return Catalog.discountPct(b) - Catalog.discountPct(a); },
+        price: function (a, b) { return Catalog.price(a) - Catalog.price(b); },
+        'price-high': function (a, b) { return Catalog.price(b) - Catalog.price(a); },
+        featured: function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || Catalog.discountPct(b) - Catalog.discountPct(a); }
+      }[sort];
+      if (by) { list.sort(by); }
+      /* the products to show: skip ones already on screen nearby, if possible */
+      var shown = list.filter(function (p) { return !exclude || exclude.indexOf(p.id) === -1; });
+      return { all: list, show: (shown.length ? shown : list).slice(0, spec.show || 3) };
+    },
+
+    stats: function (list) {
+      var s = { count: list.length, deals: 0, maxOff: 0, from: Infinity, brands: [] };
+      list.forEach(function (p) {
+        var off = Catalog.discountPct(p);
+        if (off > 0) { s.deals++; s.maxOff = Math.max(s.maxOff, off); }
+        s.from = Math.min(s.from, Catalog.price(p));
+        if (s.brands.indexOf(p.brand) === -1) { s.brands.push(p.brand); }
+      });
+      if (s.from === Infinity) { s.from = 0; }
+      return s;
+    },
+
+    /* "Up to *{maxOff}% off*" -> "Up to <em>28% off</em>". Returns null when a
+       number it needs is zero, so the banner is left out rather than wrong. */
+    fill: function (text, s) {
+      if (!text) { return ''; }
+      var bad = false;
+      var need = function (v) { if (!v) { bad = true; } return v; };
+      var out = esc(text).replace(/\{(\w+)\}/g, function (m, k) {
+        if (k === 'maxOff') { return need(s.maxOff); }
+        if (k === 'deals') { return need(s.deals); }
+        if (k === 'count') { return need(s.count); }
+        if (k === 'from') { need(s.count); return esc(money(s.from)); }
+        if (k === 'brands') {
+          var b = s.brands.slice(0, 4);
+          return esc(b.length > 1 ? b.slice(0, -1).join(', ') + ' and ' + b[b.length - 1] : b.join(''));
+        }
+        return m;
+      }).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return bad ? null : out;
+    },
+
+    /* "Lenovo Legion 5 15IRX10 – 15.1in OLED ..." -> "Lenovo Legion 5 15IRX10" */
+    shortName: function (p) {
+      var n = String(p.name).replace(/\([^)]*\)/g, ' ').split(/\s[|–—-]\s|[,:|]/)[0].replace(/\s+/g, ' ').trim();
+      return n.length > 48 ? n.slice(0, 47).replace(/\s+\S*$/, '') + '…' : n;
+    },
+
+    price: function (p) {
+      var off = Catalog.discountPct(p);
+      return '<span class="promo-price"><b>' + esc(money(Catalog.price(p))) + '</b>' +
+        (off ? '<s>' + esc(money(p.price)) + '</s>' : '') + '</span>';
+    },
+
+    /* the round "−28%" badge: only for a saving worth shouting about (the
+       crossed-out old price still shows smaller savings) */
+    badge: function (p) {
+      var off = Catalog.discountPct(p);
+      return off >= 5 ? '<span class="promo-off">−' + off + '%</span>' : '';
+    },
+
+    figure: function (p, i) {
+      return '<figure class="promo-prod promo-prod--' + (i + 1) + '">' +
+        '<span class="promo-prod-img">' + imgTag(p.images && p.images[0], '') + '</span>' +
+        (i === 0 ? '<figcaption><span class="promo-prod-name">' + esc(Promo.shortName(p)) + '</span>' + Promo.price(p) + '</figcaption>' : '') +
+        Promo.badge(p) +
+        '</figure>';
+    },
+
+    kicker: function (text) { return text ? '<span class="promo-kicker"><i></i>' + esc(text) + '</span>' : ''; },
+    theme: function (t) { return Promo.themes.indexOf(t) !== -1 ? t : 'gold'; },
+    plain: function (html) { return String(html || '').replace(/<[^>]+>/g, ''); },
+
+    /* one designed carousel slide -> { cls, label, html } or null */
+    slide: function (s) {
+      var pool = Promo.pool(s.products);
+      if (s.products && !pool.all.length) { return null; }
+      var st = Promo.stats(pool.all);
+      var title = Promo.fill(s.title, st), text = Promo.fill(s.text, st), cta = Promo.fill(s.cta, st);
+      if (title === null || text === null) { return null; }
+      if (cta === null) { cta = esc(String(s.cta).replace(/\s*\{\w+\}\s*/g, ' ').trim()); }
+      var stage = s.products ? pool.show : [];
+      return {
+        cls: 'promo promo--' + Promo.theme(s.theme),
+        label: Promo.plain(title) || esc(s.alt || 'Promotion'),
+        html:
+          '<div class="promo-bg">' +
+            (s.background ? '<img class="promo-bg-img" src="' + esc(s.background) + '" alt="">' : '') +
+          '</div>' +
+          '<div class="promo-inner">' +
+            '<div class="promo-copy">' +
+              Promo.kicker(s.kicker) +
+              (title ? '<h3 class="promo-title">' + title + '</h3>' : '') +
+              (text ? '<p class="promo-text">' + text + '</p>' : '') +
+              (s.points && s.points.length ? '<ul class="promo-points">' + s.points.slice(0, 3).map(function (pt) {
+                return '<li>' + icons.check + esc(pt) + '</li>';
+              }).join('') + '</ul>' : '') +
+              (cta ? '<span class="promo-cta">' + cta + '<span aria-hidden="true">→</span></span>' : '') +
+            '</div>' +
+            (stage.length ? '<div class="promo-stage promo-stage--' + stage.length + '">' + stage.map(Promo.figure).join('') + '</div>' : '') +
+          '</div>'
+      };
+    },
+
+    /* the wide strip under "On offer now" / "Just landed" -> html or null */
+    strip: function (ad, exclude) {
+      var isNew = ad.type === 'new';
+      var spec = ad.products || (isNew ? { only: 'new' } : { only: 'deals' });
+      var pool = Promo.pool(spec, exclude);
+      if (!pool.all.length) { return null; }
+      var st = Promo.stats(pool.all);
+      var title = Promo.fill(ad.title || (isNew ? '*{count} new arrivals* on the shelf' : 'Up to *{maxOff}% off* right now'), st);
+      var sub = Promo.fill(ad.subtitle || (isNew ? '{brands} · starting at {from}' : '{deals} products on offer · from {from}'), st);
+      if (title === null || sub === null) { return null; }
+      var cta = Promo.fill(ad.cta || (isNew ? 'See what\'s new' : 'All {deals} deals'), st) || esc(ad.cta || 'Shop now');
+      var big = isNew ? '<span class="pstrip-big pstrip-big--word">New</span>'
+        : (st.maxOff ? '<span class="pstrip-big">−' + st.maxOff + '<small>%</small></span>' : '');
+      return '<a class="pstrip promo--' + Promo.theme(ad.theme) + '" href="' + esc(ad.href || (isNew ? 'shop.html?new=1' : 'shop.html?deals=1')) +
+          '" aria-label="' + Promo.plain(title) + '">' +
+        '<div class="pstrip-lead">' + big +
+          '<div class="pstrip-copy">' + Promo.kicker(ad.kicker || (isNew ? 'JUST LANDED' : 'PRICE DROPS')) +
+            '<b class="pstrip-title">' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' +
+        '</div>' +
+        (ad.points && ad.points.length ? '<ul class="pstrip-points">' + ad.points.slice(0, 3).map(function (pt) {
+          return '<li>' + icons.check + esc(pt) + '</li>';
+        }).join('') + '</ul>' : '') +
+        '<ul class="pstrip-items">' + pool.show.map(function (p) {
+          return '<li><span class="pstrip-thumb">' + imgTag(p.images && p.images[0], '') + '</span>' +
+            '<span class="pstrip-info"><span class="pstrip-name">' + esc(Promo.shortName(p)) + '</span>' + Promo.price(p) + '</span>' +
+            Promo.badge(p) + '</li>';
+        }).join('') + '</ul>' +
+        '<span class="promo-cta">' + cta + '<span aria-hidden="true">→</span></span>' +
+      '</a>';
+    }
+  };
+
   /* ------------------------------------------------------------- WhatsApp */
 
   var WhatsApp = {
@@ -799,17 +970,25 @@ var App = (function () {
     renderCarousel: function (containerId, slides, opts) {
       var host = document.getElementById(containerId);
       if (!host) { return; }
-      slides = (slides || []).slice(0, 10);
-      if (!slides.length) { host.remove(); return; }
       opts = opts || {};
       var interval = opts.interval || 20000;
 
-      var slidesHtml = slides.map(function (s, i) {
+      /* designed slides first become { cls, label, html }; any whose products
+         are gone drop out here, before the dots are counted */
+      var built = (slides || []).map(function (s) {
+        if (s.type === 'promo') {
+          var p = Promo.slide(s);
+          if (p) { p.href = s.href; }
+          return p;
+        }
+        /* your own picture or video: shown whole at its own shape over a
+           blurred copy of itself, never cropped (fit: 'cover' to fill instead) */
+        var cover = s.fit === 'cover';
         var media = s.type === 'video'
           ? '<video autoplay muted loop playsinline preload="metadata"' +
               (s.poster ? ' poster="' + esc(s.poster) + '"' : '') + '>' +
               '<source src="' + esc(s.src) + '" type="video/mp4"></video>'
-          : imgTag(s.src, s.alt || '');
+          : (cover ? '' : '<img class="ad-slide-fill" src="' + esc(s.src) + '" alt="" aria-hidden="true">') + imgTag(s.src, s.alt || '');
         var caption = (s.kicker || s.title || s.cta)
           ? '<div class="ad-slide-caption">' +
               (s.kicker ? '<span class="k">' + esc(s.kicker) + '</span>' : '') +
@@ -817,9 +996,17 @@ var App = (function () {
               (s.cta ? '<span class="btn btn-gold btn-sm">' + esc(s.cta) + '</span>' : '') +
             '</div>'
           : '';
-        var body = media + caption;
-        return '<div class="ad-slide' + (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
-          (s.href ? '<a href="' + esc(s.href) + '" aria-label="' + esc(s.title || s.alt || 'Promotion') + '">' + body + '</a>' : body) +
+        return {
+          cls: 'ad-slide--media' + (cover || s.type === 'video' ? ' ad-slide--cover' : ''),
+          label: esc(s.title || s.alt || 'Promotion'), html: media + caption, href: s.href
+        };
+      }).filter(Boolean).slice(0, 10);
+      slides = built;
+      if (!slides.length) { host.remove(); return; }
+
+      var slidesHtml = slides.map(function (s, i) {
+        return '<div class="ad-slide ' + s.cls + (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
+          (s.href ? '<a href="' + esc(s.href) + '" aria-label="' + s.label + '">' + s.html + '</a>' : s.html) +
           '</div>';
       }).join('');
 
@@ -860,18 +1047,36 @@ var App = (function () {
       });
       host.addEventListener('mouseenter', function () { if (timer) { clearInterval(timer); } });
       host.addEventListener('mouseleave', restart);
+      /* swipe left / right on phones */
+      var touchX = null, touchY = null;
+      host.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+      host.addEventListener('touchend', function (e) {
+        if (touchX === null) { return; }
+        var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); restart(); }
+      }, { passive: true });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) { if (timer) { clearInterval(timer); } } else { restart(); }
       });
       restart();
     },
 
-    /* Renders the single-banner-plus-text-line strip used under the
-       "On offer" and "Just landed" sections. ad: { type, src, poster, alt, href, text } */
-    adStrip: function (containerId, ad) {
+    /* Renders the banner-plus-text-line strip used under the "On offer" and
+       "Just landed" sections. ad.type 'deals' / 'new' = designed live strip
+       (exclude: ids of products already shown just above it); 'image' /
+       'video' = your own file, shown whole at its own shape. */
+    adStrip: function (containerId, ad, exclude) {
       var host = document.querySelector(containerId);
       if (!host) { return; }
       if (!ad) { host.remove(); return; }
+      var note = ad.text ? '<p class="strip-ad-text">' + esc(ad.text) + '</p>' : '';
+      if (ad.type === 'deals' || ad.type === 'new') {
+        var strip = Promo.strip(ad, exclude);
+        if (!strip) { host.remove(); return; }
+        host.innerHTML = strip + note;
+        return;
+      }
       var media = ad.type === 'video'
         ? '<video autoplay muted loop playsinline' + (ad.poster ? ' poster="' + esc(ad.poster) + '"' : '') + '>' +
             '<source src="' + esc(ad.src) + '" type="video/mp4"></video>'
@@ -1251,6 +1456,7 @@ var App = (function () {
     Wishlist: Wishlist,
     Recent: Recent,
     WhatsApp: WhatsApp,
+    Promo: Promo,
     UI: UI,
     Theme: Theme,
     productCard: productCard,

@@ -154,37 +154,79 @@ const storeConfig = {
   ],
 
   /* ---- 10. TOP AD CAROUSEL (beneath the main nav bar) ------------------
-     8–10 full-width slides that rotate on their own. Each one is either an
-     image or a short looping video — mix and match freely.
-       type    'image' | 'video'
-       src     image path, or a video file (.mp4 recommended)
-       poster  video only — a still frame shown before it starts playing
-       alt     accessible label, and the caption fallback
-       kicker  small label above the title (optional)
-       title   headline shown over the slide (optional)
-       cta     button text shown over the slide (optional)
-       href    where the slide links to
-     Delete any slide you don't want, or add more — no limit beyond 10 shown. */
-  heroCarouselInterval: 10000, // ms between automatic slide changes
+     Up to 10 full-width slides that rotate on their own. Three kinds:
+
+     A) type: 'promo' — a DESIGNED slide built from your real products.
+        Photos, prices and discounts are read from products.js every time the
+        page loads, so the slide is never out of date. If none of its products
+        are in stock, the slide hides itself.
+          theme    'gold' | 'blue' | 'violet' | 'emerald' | 'red'
+          kicker   small label at the top
+          title    the headline. Put *stars* around words to colour them.
+          text     one supporting line
+          points   up to 3 short ticks, e.g. ['Genuine stock', 'Warranty']
+          cta      button text;  href  where the slide links to
+          background  optional picture behind the slide (it is darkened)
+          products which products to show and count:
+            category  'laptops' (or a list: ['laptops', 'towers'])
+            only      'deals' | 'new' | 'featured'
+            match     words in the name or tags, e.g. 'gaming' or 'rtx 5080, rtx 5090' (any of them)
+            ids       exact product ids instead, e.g. ['gpu-004', 'lap-001']
+            sort      'discount' | 'price' | 'price-high' | 'featured'
+            show      how many product photos (1 to 3)
+        Live numbers you can use in title / text / cta:
+          {maxOff} biggest discount %   {deals} how many on offer
+          {count}  how many products    {from}  lowest price, e.g. AED 1,269
+          {brands} e.g. "HP, Lenovo and Dell"
+        A slide that would say "0" (e.g. "up to 0% off") is left out.
+
+     B) type: 'image' — your own picture, shown whole (never cropped) over a
+        blurred copy of itself. Best size: 1600 x 500 px. Add fit: 'cover'
+        to fill the slide edge to edge instead (may trim the edges).
+          src, alt, href, and optional kicker / title / cta written over it
+
+     C) type: 'video' — src: an .mp4, poster: a still picture, plus the same
+        fields as an image. */
+  heroCarouselInterval: 8000, // ms between automatic slide changes
   heroCarousel: [
-    { type: 'image', kicker: 'THIS WEEK', title: 'Gaming Laptops Are Here', cta: 'Shop laptops',
-      href: 'shop.html?category=laptops', alt: 'Gaming laptop deal',
-      src: 'assets/images/gaming-laptop-ad.jpg' },
-    { type: 'image', kicker: 'DEAL OF THE WEEK', title: 'Up to 25% off graphics cards', cta: 'See the deals',
-      href: 'shop.html?deals=1', alt: 'Graphics card discount',
-      src: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=1600&q=70' },
-    { type: 'image', kicker: 'IN-STORE SERVICE', title: 'Custom builds assembled while you wait', cta: 'Talk to a builder',
-      href: 'contact.html', alt: 'Custom PC build service',
-      src: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1600&q=70' },
-    { type: 'image', kicker: 'JUST LANDED', title: 'New monitors now in stock', cta: 'Shop monitors',
-      href: 'shop.html?category=monitors', alt: 'New monitor arrivals',
-      src: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=1600&q=70' },
-    { type: 'image', kicker: 'TRADE & CORPORATE', title: 'Bulk pricing with tax invoice', cta: 'Request a quote',
-      href: 'contact.html', alt: 'Corporate bulk order',
-      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=70' }
-    /* Example video slide — point src at your own .mp4 and uncomment:
-    { type: 'video', title: 'Watch this week\'s build', cta: 'Shop now', href: 'shop.html',
-      poster: 'assets/images/ads/slide-video-poster.jpg', src: 'assets/videos/slide-video.mp4' }, */
+    { type: 'promo', theme: 'violet', kicker: 'GAMING LAPTOPS',
+      title: 'Play at *full speed*, take it anywhere',
+      text: '{count} gaming laptops by {brands}, starting at {from}.',
+      points: ['RTX graphics', 'Same-day Dubai delivery', 'Full warranty'],
+      cta: 'Shop gaming laptops', href: 'shop.html?category=laptops&q=gaming',
+      background: 'assets/images/gaming-laptop-ad.jpg',
+      products: { category: 'laptops', match: 'gaming', sort: 'featured', show: 3 } },
+
+    { type: 'promo', theme: 'gold', kicker: 'DEAL OF THE WEEK',
+      title: 'Up to *{maxOff}% off* graphics cards',
+      text: '{deals} cards on offer right now, from {from}. Genuine stock with warranty.',
+      points: ['Gaming and workstation cards', 'Cash on delivery'],
+      cta: 'See the {deals} deals', href: 'shop.html?category=graphics-cards&deals=1',
+      products: { category: 'graphics-cards', only: 'deals', sort: 'discount', show: 3 } },
+
+    { type: 'promo', theme: 'blue', kicker: 'JUST LANDED',
+      title: '*{count} new* laptops and PCs on the shelf',
+      text: 'Fresh stock from {brands}, starting at {from}.',
+      points: ['OLED and 2-in-1 models', 'Windows 11 ready'],
+      cta: 'See what\'s new', href: 'shop.html?new=1',
+      products: { only: 'new', sort: 'price-high', show: 3 } },
+
+    { type: 'promo', theme: 'emerald', kicker: 'IN-STORE BUILD SERVICE',
+      title: 'Your custom PC, *built while you wait*',
+      text: 'Pick from {count} RTX 50-series cards and we do the rest: assembly, cable management, stress test.',
+      points: ['Tested before it leaves', 'Upgrades and repairs'],
+      cta: 'Talk to a builder', href: 'contact.html',
+      products: { category: 'graphics-cards', match: 'rtx 5050, rtx 5060, rtx 5070, rtx 5080, rtx 5090', sort: 'price-high', show: 3 } },
+
+    { type: 'promo', theme: 'red', kicker: 'BUSINESS & TRADE',
+      title: 'Equip your whole office on *one VAT invoice*',
+      text: 'Business laptops and desktops from {from}, supplied with a VAT invoice and delivery.',
+      points: ['Bulk pricing', 'ThinkPad, EliteBook, Dell'],
+      cta: 'Request a quote', href: 'contact.html',
+      products: { category: ['laptops', 'towers'], match: 'business, thinkpad, elitebook, thinkbook, probook, latitude', sort: 'featured', show: 3 } }
+
+    /* Your own picture instead (shown whole, never cropped):
+    { type: 'image', src: 'assets/images/ADs/my-banner.jpg', alt: 'Describe the picture', href: 'shop.html' }, */
   ],
 
   /* ---- 11. AD BANNERS BENEATH THE HERO ---------------------------------
@@ -240,17 +282,32 @@ const storeConfig = {
 
   /* ---- 13. "On offer" / "Just landed" AD STRIPS ------------------------
      One banner plus a short line of text beneath each section.
-     Set either to null to turn it off. */
+     Set either to null to turn it off.
+       type: 'deals' or 'new' — a DESIGNED strip built from your products:
+         the biggest discount (or "New"), a headline, three product tiles with
+         prices and a button. It skips the products already shown in the grid
+         just above it. Optional: theme, kicker, title, subtitle, cta, href,
+         points (up to 3 short ticks), products (same options as the
+         carousel), with the same {numbers}.
+       type: 'image' — your own picture, shown whole at its own shape (never
+         cropped). Any width works; a wide strip like 1600 x 245 px is ideal.
+       text — the small line shown under the strip. */
   dealsAd: {
-    type: 'image', href: 'shop.html?deals=1', alt: 'Deals banner',
-    src: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=1200&q=70',
+    type: 'deals', theme: 'gold', href: 'shop.html?deals=1',
+    points: ['Genuine stock, full warranty', 'Cash on delivery'],
     text: 'Prices change the moment stock changes — check back often for the best price on the day.'
   },
   newArrivalsAd: {
-    type: 'image', href: 'shop.html?new=1', alt: 'New arrivals banner',
-    src: 'assets/images/Hp-banner.jpg',
+    type: 'new', theme: 'blue', href: 'shop.html?new=1',
+    points: ['Full warranty', 'Same-day Dubai delivery'],
     text: 'New lines land every month — follow us on Instagram to see them the day they arrive.'
   }
+  /* Your own picture instead, e.g. the HP banner (shown whole, not cropped):
+  newArrivalsAd: {
+    type: 'image', href: 'shop.html?new=1', alt: 'HP Spectre x360 banner',
+    src: 'assets/images/Hp-banner.jpg',
+    text: 'New lines land every month.'
+  } */
 };
 
 /* ==========================================================================
