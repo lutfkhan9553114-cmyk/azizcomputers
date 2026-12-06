@@ -46,29 +46,43 @@ var Pages = (function () {
     /* ad carousel — beneath the nav bar */
     UI.renderCarousel('hero-carousel', storeConfig.heroCarousel, { interval: storeConfig.heroCarouselInterval });
 
-    /* ad banners beneath the hero: left / mid / mid / right */
+    /* ad tiles beneath the hero: a tall tile left and right, one or two wide
+       ones in the middle (built by App.Promo.tile). A tile with nothing to
+       show hides itself, and the grid closes up around it. */
     (function () {
+      var host = document.getElementById('ad-banners-hero');
+      if (!host) { return; }
       var slots = (storeConfig.adBannersHero || []).slice(0, 4);
-      if (!slots.length) { return; }
-      function banner(b, cls) {
-        var media = b.type === 'video'
-          ? '<video autoplay muted loop playsinline' + (b.poster ? ' poster="' + esc(b.poster) + '"' : '') + '>' +
-              '<source src="' + esc(b.src) + '" type="video/mp4"></video>'
-          : A.imgTag(b.src, b.alt || '');
-        return '<a class="ad-banner ' + cls + '" href="' + esc(b.href || '#') + '" aria-label="' + esc(b.alt || 'Promotion') + '">' +
-          media + (b.type === 'video' ? '<span class="ad-badge">' + icons.play + ' AD</span>' : '') + '</a>';
-      }
       var left = slots.filter(function (s) { return s.position === 'left'; })[0];
       var right = slots.filter(function (s) { return s.position === 'right'; })[0];
-      var mids = slots.filter(function (s) { return s.position !== 'left' && s.position !== 'right'; });
-      var html = '';
-      if (left) { html += banner(left, 'ad-banner--left'); }
-      mids.forEach(function (m, i) {
-        var cls = mids.length === 1 ? 'ad-banner--mid-solo' : (i === 0 ? 'ad-banner--mid1' : 'ad-banner--mid2');
-        html += banner(m, cls);
+      /* a product with a tile of its own isn't repeated in another tile's list */
+      var own = slots.map(function (s) { return s.product; }).filter(Boolean);
+      var mids = [];
+      slots.forEach(function (s) {
+        if (s === left || s === right || mids.length === 2) { return; }
+        var h = A.Promo.tile(s, 'wide', 'm' + (mids.length + 1), own);
+        if (h) { mids.push(h); }
       });
-      if (right) { html += banner(right, 'ad-banner--right'); }
-      set('#ad-banners-hero', html);
+      var shape = mids.length ? 'tall' : 'wide';
+      var l = left ? A.Promo.tile(left, shape, 'l', own) : null;
+      var r = right ? A.Promo.tile(right, shape, 'r', own) : null;
+      if (!l && !r && !mids.length) {
+        var section = host.closest('section');
+        if (section) { section.remove(); }
+        return;
+      }
+      /* big screens: [left | middle tiles stacked | right]
+         phones: first wide tile, then the tall ones side by side, then the second wide one */
+      var rows = [];
+      for (var i = 0; i < Math.max(mids.length, 1); i++) {
+        rows.push('"' + [l && 'l', mids.length && 'm' + (mids.length === 1 ? 1 : i + 1), r && 'r'].filter(Boolean).join(' ') + '"');
+      }
+      var pair = l && r ? '"l r"' : (l ? '"l l"' : (r ? '"r r"' : ''));
+      host.style.setProperty('--hb-cols', [l && '1fr', mids.length && '2fr', r && '1fr'].filter(Boolean).join(' '));
+      host.style.setProperty('--hb-areas', rows.join(' '));
+      host.style.setProperty('--hb-areas-sm', [mids[0] && '"m1 m1"', pair, mids[1] && '"m2 m2"'].filter(Boolean).join(' '));
+      host.innerHTML = (l || '') + mids.join('') + (r || '');
+      A.Promo.wireTiles(host);
     })();
 
     /* text panels in the margin either side of the banner row */

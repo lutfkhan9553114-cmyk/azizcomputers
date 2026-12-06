@@ -229,21 +229,50 @@ const storeConfig = {
     { type: 'image', src: 'assets/images/ADs/my-banner.jpg', alt: 'Describe the picture', href: 'shop.html' }, */
   ],
 
-  /* ---- 11. AD BANNERS BENEATH THE HERO ---------------------------------
-     2 to 4 banners, laid out as a tall banner on the left, up to two
-     stacked banners in the middle, and a tall banner on the right.
-     "position" controls the slot: 'left', 'mid' or 'right'.
-     type/src/poster/alt/href work exactly like the carousel slides above. */
+  /* ---- 11. AD TILES BENEATH THE HERO -----------------------------------
+     Up to 4 tiles: a tall one on the left, one or two wide ones stacked in
+     the middle, and a tall one on the right. On phones the wide tiles take
+     a full row each and the two tall ones sit side by side.
+       position: 'left', 'mid' or 'right'
+       type: 'image' (src) | 'video' (src, poster) | 'products' (photos of the
+         products themselves, picked by "products" below)
+       Your pictures and clips are always shown whole, at their own shape,
+       so any size works. A video only downloads and plays while it is on
+       screen, and has a pause button.
+       theme: 'gold' | 'blue' | 'violet' | 'emerald' | 'red'
+       kicker, title, text, cta, href, alt: the words and the link. Put
+         *stars* round words to light them up. Separate short facts in
+         "text" with ' · ' to show them as chips. Leave the words out to
+         show only the picture.
+       product: 'id' - a tile about one product: its name, live price and
+         saving are added, and it links to that product. Hidden if it sells out.
+       products: { category, only, match, sort, show } - a tile about a group
+         (same options as the carousel): {count} {from} {maxOff} {deals}
+         {brands} in the words are filled in from products.js. A tile whose
+         number would be 0, or with no products in stock, hides itself.
+       points: up to 3 short ticks (tall tiles, bigger screens only).
+       A tall picture or video tile with "products" also lists its top
+       products (the first "show" of them, as many as fit). */
   adBannersHero: [
-    { position: 'left', type: 'image', href: 'shop.html?category=laptops', alt: 'Laptop banner',
-      src: 'assets/images/ADs/left-add.jpg' },
-    { position: 'mid', type: 'image', href: 'shop.html?category=keyboards', alt: 'Keyboard banner',
-      src: 'assets/images/ADs/upper-add.jpg' },
-    { position: 'mid', type: 'video', href: 'shop.html?deals=1', alt: 'Deals video banner',
-      poster: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70',
-      src: 'assets/videos/laptop-ad.mp4' },									/*Add Video Here*/
-    { position: 'right', type: 'image', href: 'shop.html?category=graphics-cards', alt: 'Graphics card banner',
-      src: 'https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=70' }
+    { position: 'left', type: 'image', theme: 'blue', alt: 'HP Victus gaming laptop',
+      src: 'assets/images/ADs/left-add.jpg',
+      kicker: 'Game ready', title: 'Gaming laptops from *{from}*', text: '{count} models in stock',
+      points: ['Genuine stock, full warranty', 'Same-day delivery in Dubai'],
+      cta: 'Shop gaming', href: 'shop.html?category=laptops&q=gaming',
+      products: { category: 'laptops', match: 'gaming', sort: 'discount', show: 3 } },
+    { position: 'mid', type: 'image', theme: 'violet', alt: 'ASUS ROG Strix G16 with RTX 5060',
+      src: 'assets/images/ADs/upper-add.jpg',
+      product: 'B0DZZWMB2L', text: 'RTX 5060 · Core i7-14650HX · 16 GB DDR5 · 1 TB SSD', cta: 'View deal' },
+    { position: 'mid', type: 'video', theme: 'gold', alt: 'Gaming laptop in use',
+      src: 'assets/videos/laptop-ad.mp4', poster: 'assets/images/ADs/laptop-ad-poster.jpg',
+      kicker: 'Laptop deals', title: 'Up to *{maxOff}% off* laptops', text: '{deals} laptops on offer, from {from}',
+      cta: 'Shop the deals', href: 'shop.html?category=laptops&deals=1',
+      products: { category: 'laptops', only: 'deals' } },
+    { position: 'right', type: 'products', theme: 'emerald',
+      kicker: 'Graphics cards', title: '*{count}* graphics cards in stock', text: 'Every budget, from {from}',
+      points: ['Genuine stock, full warranty', 'Tested before dispatch'],
+      cta: 'Shop GPUs', href: 'shop.html?category=graphics-cards',
+      products: { category: 'graphics-cards', sort: 'discount', show: 3 } }
   ],
 
   /* ---- 11b. TEXT PANELS IN THE MARGIN BESIDE THE BANNER ROW ------------

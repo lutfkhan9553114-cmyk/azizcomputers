@@ -145,6 +145,16 @@ var App = (function () {
 
   /* ------------------------------------------------------------ catalogue */
 
+  /* Some imported products carry all their photo addresses in one string
+     ("a.webp?v=1, b.webp?v=1, ..."), so only the first photo showed. Split
+     them, so the product page shows every photo. */
+  products.forEach(function (p) {
+    var list = Array.isArray(p.images) ? p.images : (p.images ? [p.images] : []);
+    p.images = list.reduce(function (all, u) {
+      return all.concat(String(u).split(/\s*,\s*(?=https?:\/\/)/));
+    }, []).map(function (u) { return u.trim(); }).filter(Boolean);
+  });
+
   var Catalog = {
     all: function () { return products.slice(); },
 
@@ -493,7 +503,7 @@ var App = (function () {
         if (k === 'maxOff') { return need(s.maxOff); }
         if (k === 'deals') { return need(s.deals); }
         if (k === 'count') { return need(s.count); }
-        if (k === 'from') { need(s.count); return esc(money(s.from)); }
+        if (k === 'from') { need(s.count); return esc(money(s.from)).replace(/ /g, '&nbsp;'); }
         if (k === 'brands') {
           var b = s.brands.slice(0, 4);
           return esc(b.length > 1 ? b.slice(0, -1).join(', ') + ' and ' + b[b.length - 1] : b.join(''));
@@ -594,6 +604,121 @@ var App = (function () {
         }).join('') + '</ul>' +
         '<span class="promo-cta">' + cta + '<span aria-hidden="true">→</span></span>' +
       '</a>';
+    },
+
+    /* one tile of the grid under the hero (config.js -> adBannersHero) ->
+       html or null. shape: 'tall' (left and right) or 'wide' (middle).
+       area: its place in the grid ('l', 'r', 'm1', 'm2'). exclude: product
+       ids already shown in other tiles. A picture or clip is always shown
+       whole, at its own shape. */
+    tile: function (b, shape, area, exclude) {
+      var one = b.product ? Catalog.byId(b.product) : null;
+      if (b.product && (!one || !Catalog.inStock(one))) { return null; }
+      var isProducts = b.type === 'products', isVideo = b.type === 'video';
+      var spec = b.products || (isProducts ? { only: 'featured' } : null);
+      var pool = spec ? Promo.pool(spec, exclude) : null;
+      if (pool && !pool.all.length) { return null; }
+      var st = Promo.stats(one ? [one] : (pool ? pool.all : []));
+      var title = (one && !b.title) ? esc(Promo.shortName(one)) : Promo.fill(b.title, st);
+      var text = Promo.fill(b.text, st);
+      if (title === null || text === null) { return null; }
+      var cta = Promo.fill(b.cta || (one ? 'View deal' : ''), st);
+      if (cta === null) { cta = esc(String(b.cta).replace(/\s*\{\w+\}\s*/g, ' ').trim()); }
+      var href = b.href || (one ? 'product.html?p=' + encodeURIComponent(one.slug) : 'shop.html');
+
+      var media;
+      if (isProducts) {
+        media = '<span class="hb-stage hb-stage--' + pool.show.length + '">' + pool.show.map(function (p, i) {
+          return '<span class="hb-prod hb-prod--' + (i + 1) + '">' + imgTag(p.images && p.images[0], '') +
+            (i === 0 ? Promo.badge(p) : '') + '</span>';
+        }).join('') + '</span>';
+      } else if (isVideo) {
+        /* preload="none": the clip is only downloaded once it scrolls into view */
+        media = '<video class="hb-video" muted loop playsinline preload="none"' +
+          (b.poster ? ' poster="' + esc(b.poster) + '"' : '') + '>' +
+          '<source src="' + esc(b.src) + '" type="video/mp4"></video>';
+      } else {
+        media = '<span class="hb-pic">' + imgTag(b.src, b.alt || '').replace(' loading="lazy"', ' decoding="async"') + '</span>';
+      }
+      var points = shape === 'tall' && b.points && b.points.length
+        ? '<ul class="hb-points">' + b.points.slice(0, 3).map(function (pt) { return '<li>' + icons.check + esc(pt) + '</li>'; }).join('') + '</ul>'
+        : '';
+      /* a tall tile about a group also lists its top products, as many as
+         fit in the room left (the rest are hidden by the layout) */
+      var picks = shape === 'tall' && pool && !isProducts
+        ? '<ul class="hb-picks"><li class="hb-picks-pad" aria-hidden="true"></li>' + pool.show.map(function (p) {
+            return '<li><span class="hb-pick-img">' + imgTag(p.images && p.images[0], '') + '</span>' +
+              '<span class="hb-pick-info"><span class="hb-pick-name">' + esc(Promo.shortName(p)) + '</span>' +
+              Promo.price(p) + '</span></li>';
+          }).join('') + '</ul>'
+        : '';
+      var off = one ? Catalog.discountPct(one) : 0;
+      /* "RTX 5060 · 16 GB · 1 TB SSD" -> a row of spec chips */
+      var parts = text ? text.split(' · ') : [];
+      var copy = Promo.kicker(b.kicker) +
+        (title ? '<b class="hb-title">' + title + '</b>' : '') +
+        (parts.length > 1 ? '<span class="hb-specs">' + parts.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</span>'
+          : (text ? '<span class="hb-text">' + text + '</span>' : '')) +
+        (one ? '<span class="hb-price">' + Promo.price(one) + (off >= 5 ? '<span class="hb-off">−' + off + '%</span>' : '') + '</span>' : '') +
+        points;
+      var body = copy || cta
+        ? '<span class="hb-body"><span class="hb-copy">' + copy + '</span>' + picks +
+            (cta ? '<span class="promo-cta">' + cta + '<span aria-hidden="true">→</span></span>' : '') + '</span>'
+        : '';
+      var label = Promo.plain(title) || esc(b.alt || 'Promotion');
+      if (one) { label += ', ' + esc(money(Catalog.price(one))); }
+
+      return '<div class="hb hb--' + shape + ' hb--' + (isProducts ? 'products' : isVideo ? 'video' : 'image') +
+          (body ? '' : ' hb--bare') + ' promo promo--' + Promo.theme(b.theme) + '" style="grid-area:' + area + '">' +
+        '<a class="hb-link" href="' + esc(href) + '" aria-label="' + label + '">' +
+          '<span class="hb-media">' + media + '</span>' + body +
+        '</a>' +
+        (isVideo ? '<button class="hb-play" type="button"></button>' : '') +
+      '</div>';
+    },
+
+    /* once the tiles are on the page: fit each frame to its picture, play a
+       clip only while it is on screen (with a pause button), and let the
+       tiles rise in as they scroll into view */
+    wireTiles: function (host) {
+      var PAUSE = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+      var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var IO = window.IntersectionObserver;
+
+      Array.prototype.forEach.call(host.querySelectorAll('.hb-pic img'), function (img) {
+        function fit() {
+          if (img.naturalWidth && img.naturalHeight) {
+            img.parentNode.style.setProperty('--ar', img.naturalWidth + ' / ' + img.naturalHeight);
+          }
+        }
+        if (img.complete) { fit(); } else { img.addEventListener('load', fit); }
+      });
+
+      Array.prototype.forEach.call(host.querySelectorAll('.hb--video'), function (tile) {
+        var v = tile.querySelector('video'), btn = tile.querySelector('.hb-play');
+        var seen = !IO, stopped = still; /* asked for less motion: they start it themselves */
+        function sync() {
+          var go = seen && !stopped && !document.hidden;
+          if (go && v.paused) { var pr = v.play(); if (pr && pr.catch) { pr.catch(function () {}); } }
+          if (!go && !v.paused) { v.pause(); }
+          btn.innerHTML = stopped ? icons.play : PAUSE;
+          btn.setAttribute('aria-label', stopped ? 'Play the video' : 'Pause the video');
+        }
+        btn.addEventListener('click', function () { stopped = !stopped; sync(); });
+        document.addEventListener('visibilitychange', sync);
+        if (IO) { new IO(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.35 }).observe(v); }
+        sync();
+      });
+
+      if (IO && !still) {
+        host.classList.add('hb-anim');
+        var io = new IO(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        Array.prototype.forEach.call(host.querySelectorAll('.hb'), function (t) { io.observe(t); });
+      }
     }
   };
 
