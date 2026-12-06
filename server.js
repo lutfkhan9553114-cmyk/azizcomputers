@@ -42,6 +42,17 @@ function readConst(src, name) {
   return JSON.parse(JSON.stringify(ctx.__value));
 }
 
+/* The delivery rules (assets/js/delivery.js) are shared with the website, so
+   the card total and the delivery day are worked out exactly as the checkout
+   showed them. Unlike readConst this keeps the functions. */
+function readDelivery(src) {
+  const ctx = vm.createContext({});
+  vm.runInContext(src + '\n;this.__value = Delivery;', ctx, { timeout: 3000 });
+  const D = ctx.__value;
+  if (!D || typeof D.fee !== 'function' || typeof D.plan !== 'function') { throw new Error('delivery.js has no Delivery.fee / Delivery.plan'); }
+  return D;
+}
+
 /* ---------------------------------------------------------------- the app */
 
 function createApp(options) {
@@ -50,12 +61,15 @@ function createApp(options) {
   const env = options.env || process.env;
   const fetchImpl = options.fetch || (typeof fetch === 'function' ? fetch : null);
   const log = options.log || console;
+  const now = options.now || Date.now;
 
-  const cache = { products: null, config: null, mtime: '' };
+  const cache = { products: null, config: null, delivery: null, mtime: '' };
   function siteData() {
     const pFile = path.join(rootDir, 'assets/js/products.js');
     const cFile = path.join(rootDir, 'assets/js/config.js');
-    const stamp = fs.statSync(pFile).mtimeMs + ':' + fs.statSync(cFile).mtimeMs;
+    const dFile = path.join(rootDir, 'assets/js/delivery.js');
+    const dTime = fs.existsSync(dFile) ? fs.statSync(dFile).mtimeMs : 0;
+    const stamp = fs.statSync(pFile).mtimeMs + ':' + fs.statSync(cFile).mtimeMs + ':' + dTime;
     if (stamp !== cache.mtime) {
       const list = readConst(fs.readFileSync(pFile, 'utf8'), 'products');
       const byId = {};
@@ -64,15 +78,17 @@ function createApp(options) {
       cache.products = byId;
       cache.bySku = bySku;
       cache.config = readConst(fs.readFileSync(cFile, 'utf8'), 'storeConfig');
+      cache.delivery = dTime ? readDelivery(fs.readFileSync(dFile, 'utf8')) : null;
       cache.mtime = stamp;
     }
     return cache;
   }
 
   /* Prices in products.js EXCLUDE VAT. VAT (vatRate in config.js) is added on
-     top of goods + delivery, in whole fils — the browser (app.js) does the same. */
-  function quote(items) {
-    const { products, config } = siteData();
+     top of goods + delivery, in whole fils — the browser (app.js) does the same.
+     speed is 'normal' or 'urgent' (Urgent delivery costs more, see config.js). */
+  function quote(items, speed) {
+    const { products, config, delivery } = siteData();
     const merged = {};
     items.forEach((it) => {
       const id = String((it && it.id) || '');
@@ -99,7 +115,9 @@ function createApp(options) {
     if (!lines.length) { throw clientError('Your cart is empty.'); }
 
     const freeOver = Math.round(Number(config.freeDeliveryOver) * 100);
-    const deliveryFils = subtotalFils >= freeOver ? 0 : Math.round((Number(config.deliveryFee) || 0) * 100);
+    const deliveryFils = delivery
+      ? Math.round(delivery.fee(config, speed, subtotalFils / 100) * 100)
+      : (subtotalFils >= freeOver ? 0 : Math.round((Number(config.deliveryFee) || 0) * 100));
     const rate = Number(config.vatRate) || 0;
     const baseFils = subtotalFils + deliveryFils;
     const vatFils = rate > 0 ? Math.round(baseFils * rate) : 0;
@@ -109,6 +127,18 @@ function createApp(options) {
       subtotalFils, deliveryFils, vatFils, totalFils,
       lines
     };
+  }
+
+  /* "Saturday 12 Dec (same day)" / "Monday 14 Dec (next delivery day)" /
+     "by Tuesday 15 Dec" — when an order paid at time "at" arrives */
+  function eta(speed, at) {
+    const { config, delivery } = siteData();
+    if (!delivery) { return ''; }
+    const p = delivery.plan(config, at);
+    if (delivery.speed(speed) === 'urgent') {
+      return delivery.date(p.urgent.day) + (p.urgent.sameDay ? ' (same day)' : ' (next delivery day)');
+    }
+    return 'by ' + delivery.date(p.normal.to);
   }
 
   function clientError(message) { const e = new Error(message); e.client = true; return e; }
@@ -170,6 +200,7 @@ function createApp(options) {
       name: m.name || '', phone: m.phone || '', email: m.email || '',
       address: m.address || '', city: m.city || '',
       subtotal: num(m.subtotal), delivery: num(m.delivery), vat: num(m.vat),
+      eta: m.delivery_eta || '',
       items
     };
   }
@@ -209,6 +240,9 @@ function createApp(options) {
       'Amount: ' + total + ' (paid by card, incl. VAT ' + (m.vat || '0.00') + ')',
       'Items: ' + (items || '—'),
       'Subtotal ' + (m.subtotal || '—') + ' · Delivery ' + (m.delivery || '—'),
+      m.delivery_speed === 'urgent'
+        ? 'DELIVERY: URGENT — must arrive ' + (m.delivery_eta || 'today / next delivery day')
+        : 'Delivery: Normal — arrives ' + (m.delivery_eta || 'within 1–2 working days'),
       '',
       'Customer: ' + (m.name || '—'),
       'Phone / WhatsApp: ' + (m.phone || '—'),
@@ -326,13 +360,15 @@ function createApp(options) {
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { throw clientError('That email address does not look right.'); }
 
-      const q = quote(items);
+      const speed = body.delivery === 'urgent' ? 'urgent' : 'normal';
+      const q = quote(items, speed);
       const ref = makeRef();
       const meta = Object.assign({
         ref, name: clip(name, 480), phone: clip(phone, 480), email: clip(email, 480),
         address: clip(address.replace(/\s*\n\s*/g, ', '), 480), city: clip(city, 480),
         notes: clip(c.notes, 480),
-        subtotal: (q.subtotalFils / 100).toFixed(2), delivery: (q.deliveryFils / 100).toFixed(2), vat: (q.vatFils / 100).toFixed(2)
+        subtotal: (q.subtotalFils / 100).toFixed(2), delivery: (q.deliveryFils / 100).toFixed(2), vat: (q.vatFils / 100).toFixed(2),
+        delivery_speed: speed, delivery_eta: eta(speed, now())
       }, itemsMetadata(q.lines));
       Object.keys(meta).forEach((k) => { if (meta[k] === '') { delete meta[k]; } });
 
@@ -365,7 +401,8 @@ function createApp(options) {
         ref: (pi.metadata && pi.metadata.ref) || '',
         total: (pi.amount || 0) / 100,
         currency: String(pi.currency || '').toUpperCase(),
-        at: (pi.created || 0) * 1000
+        at: (pi.created || 0) * 1000,
+        speed: (pi.metadata && pi.metadata.delivery_speed) || ''   // '' = an order from before Urgent delivery
       };
       /* Name, address and items only for the customer who paid: Stripe hands
          their browser the payment's client secret on the way back to the site.
@@ -401,7 +438,7 @@ function createApp(options) {
   return app;
 }
 
-module.exports = { createApp, readConst };
+module.exports = { createApp, readConst, readDelivery };
 
 if (require.main === module) {
   if (!process.env.STRIPE_SECRET_KEY) {

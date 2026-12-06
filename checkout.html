@@ -49,7 +49,7 @@ loadAssets(['assets/css/styles.css']);
   <div class="page-head">
     <div class="wrap">
       <h1>Checkout</h1>
-      <p>Enter your delivery details and choose how to pay. Card payments are taken securely online; for every other method we confirm your order on WhatsApp before it is dispatched.</p>
+      <p>Enter your delivery details, pick Normal or Urgent (same-day) delivery and choose how to pay. Card payments are taken securely online; for every other method we confirm your order on WhatsApp before it is dispatched.</p>
     </div>
   </div>
 
@@ -108,6 +108,13 @@ loadAssets(['assets/css/styles.css']);
         </div>
 
         <div class="panel">
+          <h2>Delivery speed</h2>
+          <p class="panel-sub" id="speed-sub">Dubai time. We deliver Monday to Saturday.</p>
+          <!-- Normal / Urgent, with live dates and prices: built by pages.js from config.js -->
+          <div class="pay-options" id="speed-options"></div>
+        </div>
+
+        <div class="panel">
           <h2>Payment method</h2>
           <p class="panel-sub">Choose how you would like to pay.</p>
 
@@ -137,7 +144,7 @@ loadAssets(['assets/css/styles.css']);
 
 <div id="site-footer"></div>
 
-<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/app.js', 'assets/js/pages.js', 'assets/js/stripe-integration.js']);</script>
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js', 'assets/js/pages.js', 'assets/js/stripe-integration.js']);</script>
 <script>Pages.checkout();</script>
 </body>
 </html>

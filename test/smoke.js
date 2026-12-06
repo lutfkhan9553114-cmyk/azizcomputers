@@ -4,7 +4,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { createApp, readConst } = require('../server.js');
+const { createApp, readConst, readDelivery } = require('../server.js');
 
 const root = path.join(__dirname, '..');
 let passed = 0;
@@ -105,11 +105,49 @@ const fakeStripe = {
     assert.notStrictEqual(page.assetV, v, 'a new deploy must give a new tag');
   });
 
+  console.log('Delivery');
+  const D = readDelivery(fs.readFileSync(path.join(root, 'assets/js/delivery.js'), 'utf8'));
+  /* UAE time (UTC+4): 12 Dec 2026 is a Saturday */
+  const uae = (day, h, m) => Date.UTC(2026, 11, day, h - 4, m || 0);
+  const when = (at) => { const p = D.plan(config, at); return [D.date(p.urgent.day), p.urgent.sameDay, D.date(p.normal.to)]; };
+  await ok('fees: Normal 25 / free from 500, Urgent 100 / 50 from 500', () => {
+    assert.deepStrictEqual([D.fee(config, 'normal', 499.99), D.fee(config, 'normal', 500), D.fee(config, 'urgent', 499.99), D.fee(config, 'urgent', 500), D.fee(config, 'x', 100)],
+      [config.deliveryFee, 0, config.urgentDeliveryFee, config.urgentDeliveryFeeOver, config.deliveryFee]);
+    assert.deepStrictEqual([config.deliveryFee, config.freeDeliveryOver, config.urgentDeliveryFee, config.urgentDeliveryFeeOver], [25, 500, 100, 50]);
+  });
+  await ok('Saturday: Urgent same day before 1 PM, else Monday; Normal by Tuesday', () => {
+    assert.deepStrictEqual(when(uae(12, 12, 59)), ['Saturday 12 Dec', true, 'Tuesday 15 Dec']);
+    assert.deepStrictEqual(when(uae(12, 13, 0)), ['Monday 14 Dec', false, 'Tuesday 15 Dec']);
+  });
+  await ok('Sunday (no deliveries): Urgent Monday, Normal Tuesday', () => {
+    assert.deepStrictEqual(when(uae(13, 9)), ['Monday 14 Dec', false, 'Tuesday 15 Dec']);
+    assert.deepStrictEqual(when(uae(13, 23, 30)), ['Monday 14 Dec', false, 'Tuesday 15 Dec']);
+  });
+  await ok('Monday: Urgent same day before 2 PM, else Tuesday; Normal by Wednesday', () => {
+    assert.deepStrictEqual(when(uae(14, 0, 5)), ['Monday 14 Dec', true, 'Wednesday 16 Dec']);
+    assert.deepStrictEqual(when(uae(14, 13, 59)), ['Monday 14 Dec', true, 'Wednesday 16 Dec']);
+    assert.deepStrictEqual(when(uae(14, 14, 0)), ['Tuesday 15 Dec', false, 'Wednesday 16 Dec']);
+  });
+  await ok('Friday after the cut-off: Urgent Saturday, Normal skips Sunday to Monday', () => {
+    assert.deepStrictEqual(when(uae(11, 16)), ['Saturday 12 Dec', false, 'Monday 14 Dec']);
+  });
+  await ok('day count is UAE time, not the server clock (late-night UTC)', () => {
+    assert.deepStrictEqual(when(Date.UTC(2026, 11, 13, 21, 0)), ['Monday 14 Dec', true, 'Wednesday 16 Dec']); // 1 AM Monday in Dubai
+  });
+
+  await ok('terms.html states the delivery fees, cut-offs and days from config.js', () => {
+    const terms = fs.readFileSync(path.join(root, 'terms.html'), 'utf8').replace(/&ndash;/g, '–');
+    const need = [config.deliveryFee, config.freeDeliveryOver, config.urgentDeliveryFee, config.urgentDeliveryFeeOver].map((n) => 'AED ' + n)
+      .concat([D.hour(config.urgentCutoffHour)], Object.keys(config.urgentCutoffByDay || {}).map((k) => D.hour(config.urgentCutoffByDay[k])),
+        [D.workDaysText(config), config.normalDeliveryDays.join('–') + ' working days']);
+    need.forEach((t) => assert(terms.indexOf(t) !== -1, 'terms.html does not mention "' + t + '" — update its Delivery section'));
+  });
+
   console.log('Server');
   const notifications = [];
   const fakeFetch = async (url, opts) => { notifications.push({ url, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };
   const app = createApp({
-    stripe: fakeStripe, rootDir: root, log: quiet, fetch: fakeFetch,
+    stripe: fakeStripe, rootDir: root, log: quiet, fetch: fakeFetch, now: () => uae(12, 10),
     env: { STRIPE_WEBHOOK_SECRET: 'whsec_test', NOTIFY_WEBHOOK_URL: 'https://hooks.example/test', NODE_ENV: 'test' }
   });
   const server = await new Promise((r) => { const s = app.listen(0, () => r(s)); });
@@ -147,6 +185,27 @@ const fakeStripe = {
       const base = Math.round((sub + delivery) * 100);
       assert.strictEqual(d.amount, (base + Math.round(base * config.vatRate)) / 100);
     }
+  });
+
+  await ok('Urgent delivery: the card total includes the Urgent fee, under and over AED 500', async () => {
+    const big = products.filter((p) => p.stock > 0 && priceOf(p) >= config.freeDeliveryOver)[0];
+    for (const p of [cheap, big]) {
+      const r = await post('/api/create-payment-intent', { items: [{ id: p.id, qty: 1 }], customer, delivery: 'urgent' });
+      const d = await r.json();
+      assert.strictEqual(r.status, 200, JSON.stringify(d));
+      const goods = priceOf(p);
+      const fee = goods >= config.freeDeliveryOver ? config.urgentDeliveryFeeOver : config.urgentDeliveryFee;
+      const base = Math.round((goods + fee) * 100);
+      assert.strictEqual(d.amount, (base + Math.round(base * config.vatRate)) / 100, p.id);
+      const m = created[created.length - 1].metadata;
+      assert.strictEqual(m.delivery, fee.toFixed(2));
+      assert.strictEqual(m.delivery_speed, 'urgent');
+      assert.strictEqual(m.delivery_eta, 'Saturday 12 Dec (same day)');
+    }
+    const r = await post('/api/create-payment-intent', { items: [{ id: cheap.id, qty: 1 }], customer, delivery: 'rocket' });
+    assert.strictEqual(r.status, 200);
+    const m = created[created.length - 1].metadata;
+    assert.deepStrictEqual([m.delivery_speed, m.delivery_eta], ['normal', 'by Tuesday 15 Dec']);
   });
 
   await ok('a long cart keeps every line item (metadata is split, not cut off)', async () => {
@@ -200,6 +259,8 @@ const fakeStripe = {
       const d = await (await fetch(url + '&client_secret=pi_abc123_secret_ok')).json();
       assert.strictEqual(d.details, true);
       assert.strictEqual(d.name, customer.name);
+      assert.strictEqual(d.speed, 'normal');
+      assert.strictEqual(d.eta, 'by Tuesday 15 Dec');
       assert.strictEqual(d.city, customer.city);
       assert.strictEqual(d.items.length, 1);
       const it = d.items[0];
@@ -243,6 +304,14 @@ const fakeStripe = {
     assert(/AZ-ABC123/.test(notifications[0].body.text) && /0501112222/.test(notifications[0].body.text) && /525\.00 AED/.test(notifications[0].body.text));
     await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' });
     assert.strictEqual(notifications.length, 1, 'a retried event must not notify twice');
+  });
+  await ok('webhook: an Urgent order is flagged in the notification', async () => {
+    const event = { id: 'evt_2', type: 'payment_intent.succeeded', data: { object: {
+      id: 'pi_y', amount: 63000, currency: 'aed',
+      metadata: { ref: 'AZ-URG001', name: 'Sara', phone: '0503334444', address: 'Villa 2', city: 'Sharjah', items: 'SKU1 x1', vat: '30.00', subtotal: '500.00', delivery: '50.00',
+        delivery_speed: 'urgent', delivery_eta: 'Saturday 12 Dec (same day)' } } } };
+    assert.strictEqual((await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' })).status, 200);
+    assert(/DELIVERY: URGENT — must arrive Saturday 12 Dec \(same day\)/.test(notifications[1].body.text), notifications[1].body.text);
   });
 
   await ok('private files are not served', async () => {

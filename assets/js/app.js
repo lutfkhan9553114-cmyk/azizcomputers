@@ -324,6 +324,7 @@ var App = (function () {
 
   /* ----------------------------------------------------------------- cart */
 
+  var speedNow = null; /* the delivery speed picked at checkout (see Cart.speed) */
   var Cart = {
     lines: [],
 
@@ -380,7 +381,11 @@ var App = (function () {
       if (p) { UI.toast(p.name + ' removed'); }
     },
 
-    clear: function () { Cart.lines = []; Cart.save(); UI.renderCart(); },
+    clear: function () {
+      Cart.lines = [];
+      Cart.speed('normal'); /* an order is placed: the next one starts on Normal delivery again */
+      Cart.save(); UI.renderCart();
+    },
 
     count: function () {
       return Cart.lines.reduce(function (n, l) { return n + l.qty; }, 0);
@@ -401,10 +406,37 @@ var App = (function () {
       }, 0);
     },
 
+    /* 'normal' or 'urgent', picked at checkout; kept for this visit (tab) only */
+    speed: function (set) {
+      if (set) {
+        speedNow = set === 'urgent' ? 'urgent' : 'normal';
+        try { sessionStorage.setItem('aziz.delivery', speedNow); } catch (e) { /* private mode */ }
+      }
+      if (!speedNow) { try { speedNow = sessionStorage.getItem('aziz.delivery'); } catch (e) { /* ignore */ } }
+      return speedNow === 'urgent' ? 'urgent' : 'normal';
+    },
+
+    /* the delivery charge for the chosen speed (rules: delivery.js; numbers:
+       config.js). server.js charges a card payment exactly the same. */
     delivery: function () {
       var sub = Cart.subtotal();
       if (sub <= 0) { return 0; }
+      if (typeof Delivery !== 'undefined') { return Delivery.fee(storeConfig, Cart.speed(), sub); }
       return sub >= storeConfig.freeDeliveryOver ? 0 : storeConfig.deliveryFee;
+    },
+
+    /* "Urgent delivery" / "Normal delivery" */
+    speedName: function () { return Cart.speed() === 'urgent' ? 'Urgent delivery' : 'Normal delivery'; },
+
+    /* "today (Saturday 12 Dec)" / "by Tuesday 15 Dec" for the chosen speed, ordered now */
+    arrival: function () {
+      if (typeof Delivery === 'undefined') { return ''; }
+      var now = Date.now(), p = Delivery.plan(storeConfig, now);
+      if (Cart.speed() === 'urgent') {
+        var r = Delivery.relative(p.urgent.day, now);
+        return r === 'today' || r === 'tomorrow' ? r + ', ' + Delivery.date(p.urgent.day) : r;
+      }
+      return 'by ' + Delivery.date(p.normal.to);
     },
 
     /* Prices in products.js are EXCLUDING VAT. VAT is ADDED ON TOP of the
@@ -760,7 +792,9 @@ var App = (function () {
       lines.push('');
       lines.push('Subtotal: ' + money(Cart.subtotal()));
       if (Cart.savings() > 0) { lines.push('You save: ' + money(Cart.savings())); }
-      lines.push('Delivery: ' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())));
+      var speedLine = Cart.speedName() + ': ' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())) +
+        (Cart.arrival() ? ' — arrives ' + Cart.arrival() : '');
+      lines.push(Cart.speed() === 'urgent' ? '*⚡ ' + speedLine + '*' : speedLine); /* bold in WhatsApp, so the shop sees it at once */
       if (Cart.vatPortion() > 0) { lines.push(Cart.vatLabel() + ': ' + money(Cart.vatPortion())); }
       lines.push('*Total (incl. VAT): ' + money(Cart.total()) + '*');
 
@@ -902,6 +936,50 @@ var App = (function () {
 
     /* ---------------------------------------------------- header + footer */
 
+    /* ---- live delivery promise (rules: delivery.js) ---------------------- */
+
+    /* the top bar line: "Order within 2 h 15 min for same-day Urgent delivery" */
+    deliveryLine: function () {
+      if (typeof Delivery === 'undefined') { return storeConfig.deliveryTime; }
+      var now = Date.now(), p = Delivery.plan(storeConfig, now);
+      if (p.minutesLeft > 0) { return 'Order within ' + Delivery.left(p.minutesLeft) + ' for same-day Urgent delivery'; }
+      return 'Order now for Urgent delivery ' +
+        (Delivery.relative(p.urgent.day, now) === 'tomorrow' ? 'tomorrow' : 'on ' + Delivery.dayName(p.urgent.day));
+    },
+
+    /* both choices for an order placed now (checkout and product page) */
+    deliveryChoices: function (subtotal) {
+      var now = Date.now(), p = Delivery.plan(storeConfig, now);
+      var when = Delivery.relative(p.urgent.day, now);
+      return {
+        urgent: {
+          fee: Delivery.fee(storeConfig, 'urgent', subtotal),
+          when: when === 'today' || when === 'tomorrow' ? when + ', ' + Delivery.date(p.urgent.day) : Delivery.date(p.urgent.day),
+          note: p.minutesLeft > 0 ? 'Order within ' + Delivery.left(p.minutesLeft) + ' for same-day delivery'
+            : (p.open ? 'Today’s ' + Delivery.hour(p.cutoff) + ' same-day cut-off has passed'
+              : 'No deliveries on ' + Delivery.dayName(p.day) + 's')
+        },
+        normal: {
+          fee: Delivery.fee(storeConfig, 'normal', subtotal),
+          when: 'by ' + Delivery.date(p.normal.to),
+          note: p.normal.days[0] + '–' + p.normal.days[1] + ' working days'
+        }
+      };
+    },
+
+    /* keep every [data-delivery-live] line current as the clock passes a cut-off */
+    liveDelivery: function () {
+      function tick() {
+        var line = UI.deliveryLine();
+        Array.prototype.forEach.call(document.querySelectorAll('[data-delivery-live]'), function (el) {
+          if (el.textContent !== line) { el.textContent = line; }
+        });
+        if (typeof Pages !== 'undefined' && Pages.onClockTick) { Pages.onClockTick(); }
+      }
+      tick();
+      if (!UI.deliveryTimer) { UI.deliveryTimer = setInterval(tick, 30000); }
+    },
+
     renderHeader: function (active) {
       var host = document.getElementById('site-header');
       if (!host) { return; }
@@ -927,7 +1005,7 @@ var App = (function () {
 
       host.innerHTML = '' +
         '<div class="topbar"><div class="wrap">' +
-          '<div class="topbar-left"><b>' + esc(storeConfig.deliveryTime) + '</b><span class="topbar-extra"> · Free delivery over ' + money(storeConfig.freeDeliveryOver) + '</span></div>' +
+          '<div class="topbar-left"><b data-delivery-live>' + esc(UI.deliveryLine()) + '</b><span class="topbar-extra"> · Normal delivery free over ' + money(storeConfig.freeDeliveryOver) + '</span></div>' +
           '<div class="topbar-right">' +
             '<a class="hide-sm" href="tel:' + esc(storeConfig.phoneDial) + '">' + esc(storeConfig.phone) + '</a>' +
             '<a class="hide-sm" href="shop.html?saved=1">Saved items</a>' +
@@ -1440,7 +1518,7 @@ var App = (function () {
       totals.innerHTML =
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
         (savings > 0 ? '<div class="trow" style="color:var(--success)"><span>Discount saved</span><span>−' + money(savings) + '</span></div>' : '') +
-        '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? (Cart.subtotal() > 0 ? 'Free' : money(0)) : money(Cart.delivery())) + '</span></div>' +
+        '<div class="trow"><span>' + (Cart.speed() === 'urgent' ? 'Urgent delivery' : 'Delivery') + '</span><span>' + (Cart.delivery() === 0 ? (Cart.subtotal() > 0 ? 'Free' : money(0)) : money(Cart.delivery())) + '</span></div>' +
         (Cart.vatPortion() > 0 ? '<div class="trow"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '') +
         '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>';
 
@@ -1541,6 +1619,7 @@ var App = (function () {
     UI.renderDrawer();
     UI.renderCart();
     UI.wireGlobalActions();
+    UI.liveDelivery();
 
     /* keep two open tabs in sync */
     window.addEventListener('storage', function (e) {

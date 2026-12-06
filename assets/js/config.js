@@ -65,18 +65,24 @@ const storeConfig = {
   currencyLocale: 'en-AE',
   vatRate: 0.05,                 // UAE VAT 5% — ADDED on top of prices in the cart / checkout
   vatIncludedInPrices: false,    // product prices in products.js are WITHOUT VAT
-  deliveryFee: 25,               // AED, flat rate
-  freeDeliveryOver: 500,         // AED, subtotal above which delivery is free
   minimumOrder: 0,
-  deliveryTime: 'Same-day in Dubai · 1–2 days across the UAE',
 
-  /* Delivery estimate shown to the customer after a card payment.
-     Paid before the cut-off, on a delivery day, in a same-day city = "Today";
-     otherwise the next delivery day. Other emirates: 1–2 delivery days. */
-  sameDayCutoffHour: 16,                 // 16 = 4 PM Dubai time (keep in step with "Order before 4 PM" below)
-  sameDayCities: ['Dubai'],              // spelled as on the checkout form
-  otherCitiesDeliveryDays: [1, 2],       // fastest and slowest, in delivery days
-  deliveryWeekdays: [1, 2, 3, 4, 5, 6],  // days you deliver: 0 Sun, 1 Mon, 2 Tue ... 6 Sat
+  /* DELIVERY — the rules themselves are in assets/js/delivery.js; the cart,
+     checkout, top bar, product page, order confirmation and the card
+     payment server all read these numbers. Times are Dubai time.
+       Normal: 1–2 working days after the order day.
+       Urgent: the same day if ordered before the cut-off on a working day,
+               otherwise the next working day. Offered in every emirate. */
+  deliveryFee: 25,               // Normal delivery, AED, on orders under freeDeliveryOver
+  freeDeliveryOver: 500,         // AED: Normal delivery is free from this subtotal up
+  urgentDeliveryFee: 100,        // Urgent delivery, AED, on orders under freeDeliveryOver
+  urgentDeliveryFeeOver: 50,     // Urgent delivery, AED, on orders from freeDeliveryOver up
+  urgentCutoffHour: 14,          // order Urgent before 2 PM for same-day delivery...
+  urgentCutoffByDay: { 6: 13 },  // ...but before 1 PM on Saturday (0 Sun, 1 Mon ... 6 Sat)
+  normalDeliveryDays: [1, 2],    // Normal: between the 1st and 2nd working day after the order day
+  deliveryWeekdays: [1, 2, 3, 4, 5, 6],  // days you deliver: Monday to Saturday (Sunday off, orders still taken)
+  deliveryTime: 'Normal delivery in 1–2 working days · Urgent same-day option',
+
   returnWindowDays: 7,
 
   /* Payment methods shown in the footer and on checkout.
@@ -123,7 +129,7 @@ const storeConfig = {
   /* ---- 7. SITE / SEO --------------------------------------------------- */
   siteUrl: 'https://www.azizcomputers.com',   // used for canonical + OG tags
   defaultMetaDescription:
-    'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, same-day delivery and cash on delivery across the UAE.',
+    'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, delivery to every emirate (Urgent same-day option) and cash on delivery.',
 
   /* ---- 8. HOMEPAGE PROMO BANNERS -------------------------------------- */
   banners: [
@@ -147,7 +153,8 @@ const storeConfig = {
 
   /* ---- 9. WHY CHOOSE US (homepage strip) ------------------------------ */
   usps: [
-    { icon: 'truck',  title: 'Same-day Dubai delivery', text: 'Order before 4 PM for delivery today.' },
+    /* {cutoff} = the Urgent cut-off, {free} = freeDeliveryOver (both from section 5) */
+    { icon: 'truck',  title: 'Delivery to every emirate', text: 'Normal in 1–2 working days, free over {free}. Urgent same-day if you order before {cutoff}.' },
     { icon: 'shield', title: 'Genuine stock, warranty', text: 'Manufacturer warranty on every item we sell.' },
     { icon: 'cash',   title: 'Cash on delivery',        text: 'Pay when it reaches your door across the UAE.' },
     { icon: 'tools',  title: 'In-house build service',  text: 'Assembly, upgrades and repairs at the shop.' }
@@ -192,7 +199,7 @@ const storeConfig = {
     { type: 'promo', theme: 'violet', kicker: 'GAMING LAPTOPS',
       title: 'Play at *full speed*, take it anywhere',
       text: '{count} gaming laptops by {brands}, starting at {from}.',
-      points: ['RTX graphics', 'Same-day Dubai delivery', 'Full warranty'],
+      points: ['RTX graphics', 'Urgent same-day delivery', 'Full warranty'],
       cta: 'Shop gaming laptops', href: 'shop.html?category=laptops&q=gaming',
       background: 'assets/images/gaming-laptop-ad.jpg',
       products: { category: 'laptops', match: 'gaming', sort: 'featured', show: 3 } },
@@ -257,7 +264,7 @@ const storeConfig = {
     { position: 'left', type: 'image', theme: 'blue', alt: 'HP Victus gaming laptop',
       src: 'assets/images/ADs/left-add.jpg',
       kicker: 'Game ready', title: 'Gaming laptops from *{from}*', text: '{count} models in stock',
-      points: ['Genuine stock, full warranty', 'Same-day delivery in Dubai'],
+      points: ['Genuine stock, full warranty', 'Urgent same-day delivery option'],
       cta: 'Shop gaming', href: 'shop.html?category=laptops&q=gaming',
       products: { category: 'laptops', match: 'gaming', sort: 'discount', show: 3 } },
     { position: 'mid', type: 'image', theme: 'violet', alt: 'ASUS ROG Strix G16 with RTX 5060',
@@ -328,7 +335,7 @@ const storeConfig = {
   },
   newArrivalsAd: {
     type: 'new', theme: 'blue', href: 'shop.html?new=1',
-    points: ['Full warranty', 'Same-day Dubai delivery'],
+    points: ['Full warranty', 'Delivery to every emirate'],
     text: 'New lines land every month — follow us on Instagram to see them the day they arrive.'
   }
   /* Your own picture instead, e.g. the HP banner (shown whole, not cropped):

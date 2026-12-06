@@ -77,6 +77,9 @@ loadAssets(['assets/css/styles.css']);
 .ok-delivery{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;align-items:start;}
 .ok-eta b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.15;color:var(--ok-acc);}
 .ok-eta small{display:block;margin-top:6px;color:var(--ok-ink2);font-size:13.5px;}
+.ok-delivery.is-urgent .ok-eta .ok-lbl::before{
+  content:"⚡";margin-right:6px;
+}
 .ok-ship b{display:block;font-size:16px;color:var(--ok-ink);}
 .ok-ship p{margin:4px 0 0;color:var(--ok-ink2);font-size:14px;}
 .ok-next{grid-column:1/-1;margin:0;padding-top:14px;border-top:1px solid var(--ok-line);color:var(--ok-ink3);font-size:14px;}
@@ -178,7 +181,7 @@ loadAssets(['assets/css/styles.css']);
 
         <section class="ok-box ok-delivery" id="ok-delivery" hidden>
           <div class="ok-eta">
-            <span class="ok-lbl">Estimated delivery</span>
+            <span class="ok-lbl" id="ok-eta-lbl">Estimated delivery</span>
             <b id="ok-eta-day">—</b>
             <small id="ok-eta-note"></small>
           </div>
@@ -234,7 +237,7 @@ loadAssets(['assets/css/styles.css']);
 <!-- filled in after a confirmed payment; only this part is printed -->
 <section id="receipt" class="rc" aria-hidden="true"></section>
 
-<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/app.js']);</script>
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js']);</script>
 <script>
 /* =====================  EDIT THIS  ====================================== */
 var SUCCESS_SETTINGS = {
@@ -267,18 +270,12 @@ var SUCCESS_SETTINGS = {
   }
 
   /* ---- dates: the UAE is UTC+4 all year (no daylight saving) ----------- */
-  var DAY = 864e5, UAE = 4 * 36e5;
-  var WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var UAE = 4 * 36e5;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function uaeDay(ms) { return Math.floor((ms + UAE) / DAY); }       // day number, counted in UAE time
-  function weekdayOf(n) { return new Date(n * DAY).getUTCDay(); }
-  function hourLabel(h) { return (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); }
+  /* "Today (Saturday 12 Dec)", "Tomorrow (Monday 14 Dec)", "Tuesday 15 Dec" */
   function dayLabel(n) {
-    var today = uaeDay(Date.now());
-    if (n === today) { return 'Today'; }
-    if (n === today + 1) { return 'Tomorrow'; }
-    var d = new Date(n * DAY);
-    return WEEKDAYS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()];
+    var rel = Delivery.relative(n, Date.now()), full = Delivery.date(n);
+    return rel === full ? full : rel.charAt(0).toUpperCase() + rel.slice(1) + ' (' + full + ')';
   }
   function when(ms) {
     var d = new Date(ms + UAE), h = d.getUTCHours(), m = d.getUTCMinutes();
@@ -286,35 +283,26 @@ var SUCCESS_SETTINGS = {
       (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM');
   }
 
-  /* Estimated delivery day, from the payment time and the emirate. Rules are
-     in config.js: sameDayCutoffHour, sameDayCities, otherCitiesDeliveryDays,
-     deliveryWeekdays. Public holidays are not known here, hence the note. */
+  /* When the order arrives, from the delivery speed the customer chose and
+     the payment time. Rules: assets/js/delivery.js, numbers: config.js
+     (section 5). Public holidays are not known here, hence the note.
+       Urgent  same day when paid on a delivery day before the cut-off
+               (2 PM, Saturday 1 PM), else the next delivery day
+       Normal  by the 2nd working day after the order day */
+  function speedOf(order) { return order.speed === 'urgent' ? 'urgent' : 'normal'; }   // older orders: Normal
+  function speedLabel(order) { return order.speed ? (speedOf(order) === 'urgent' ? 'Urgent delivery' : 'Normal delivery') : 'Delivery'; }
   function estimate(order) {
-    var days = (C.deliveryWeekdays && C.deliveryWeekdays.length) ? C.deliveryWeekdays : [1, 2, 3, 4, 5, 6];
-    var cutoff = Number(C.sameDayCutoffHour);
-    if (!isFinite(cutoff)) { cutoff = 16; }
-    var range = C.otherCitiesDeliveryDays || [1, 2];
-    var city = String(order.city || '').trim();
-    var sameDay = (C.sameDayCities || []).some(function (c) { return String(c).trim().toLowerCase() === city.toLowerCase(); });
-    var day0 = uaeDay(order.at), hour = new Date(order.at + UAE).getUTCHours();
-    function open(n) { return days.indexOf(weekdayOf(n)) !== -1; }
-    function after(n, count) {
-      var k = n, c = 0, guard = 0;
-      while (c < count && guard++ < 60) { k++; if (open(k)) { c++; } }
-      return k;
+    var p = Delivery.plan(C, order.at), cut = Delivery.hour(p.cutoff);
+    if (speedOf(order) === 'urgent') {
+      return { label: 'Urgent delivery — arrives', day: dayLabel(p.urgent.day),
+        note: p.urgent.sameDay ? 'Paid before the ' + cut + ' cut-off, so it is delivered the same day.'
+          : p.open ? 'Paid after the ' + cut + ' same-day cut-off, so it is delivered on the next delivery day.'
+          : 'We don’t deliver on ' + Delivery.dayName(p.day) + 's, so it is delivered on the next delivery day.' };
     }
-    if (sameDay && open(day0) && hour < cutoff) {
-      return { from: day0, to: day0, note: 'Paid before ' + hourLabel(cutoff) + ', so it goes out the same day.' };
-    }
-    if (sameDay) {
-      var next = after(day0, 1);
-      return { from: next, to: next, note: open(day0)
-        ? 'Paid after the ' + hourLabel(cutoff) + ' same-day cut-off, so it goes out on the next delivery day.'
-        : 'We don’t deliver on ' + WEEKDAYS[weekdayOf(day0)] + 's, so it goes out on the next delivery day.' };
-    }
-    var lo = Math.max(1, Number(range[0]) || 1), hi = Math.max(lo, Number(range[1]) || lo);
-    return { from: after(day0, lo), to: after(day0, hi),
-      note: 'Delivery to ' + city + ' takes ' + (lo === hi ? lo : lo + '–' + hi) + ' delivery day' + (hi > 1 ? 's' : '') + '.' };
+    var d = p.normal.days, span = d[0] === d[1] ? d[0] : d[0] + '–' + d[1];
+    return { label: 'Normal delivery — arrives by', day: dayLabel(p.normal.to),
+      note: 'Normal delivery takes ' + span + ' working days after the order day' +
+        (p.open ? '' : ' (' + Delivery.dayName(p.day) + ' is not a delivery day)') + '.' };
   }
 
   function vatLabel() { return 'VAT (' + Math.round((Number(C.vatRate) || 0) * 10000) / 100 + '%)'; }
@@ -344,7 +332,7 @@ var SUCCESS_SETTINGS = {
     }).join('');
     var sums = '';
     if (order.subtotal != null) { sums += '<div><span>Subtotal (excl. VAT)</span><span>' + money(order.subtotal) + '</span></div>'; }
-    if (order.delivery != null) { sums += '<div><span>Delivery</span><span>' + (order.delivery === 0 ? 'Free' : money(order.delivery)) + '</span></div>'; }
+    if (order.delivery != null) { sums += '<div><span>' + esc(speedLabel(order)) + '</span><span>' + (order.delivery === 0 ? 'Free' : money(order.delivery)) + '</span></div>'; }
     if (order.vat) { sums += '<div><span>' + vatLabel() + '</span><span>' + money(order.vat) + '</span></div>'; }
     sums += '<div class="is-total"><span>Total paid</span><span>' + money(order.total) + '</span></div>';
 
@@ -415,7 +403,7 @@ var SUCCESS_SETTINGS = {
       }).join('');
       var rows = [];
       if (order.subtotal != null) { rows.push(['Subtotal (excl. VAT)', money(order.subtotal)]); }
-      if (order.delivery != null) { rows.push(['Delivery', order.delivery === 0 ? 'Free' : money(order.delivery)]); }
+      if (order.delivery != null) { rows.push([speedLabel(order), order.delivery === 0 ? 'Free' : money(order.delivery)]); }
       if (order.vat) { rows.push([vatLabel(), money(order.vat)]); }
       $('ok-totals').innerHTML = rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') +
         '<div class="is-total"><dt>Total paid</dt><dd>' + esc(money(order.total)) + '</dd></div>';
@@ -426,8 +414,10 @@ var SUCCESS_SETTINGS = {
     /* when it arrives and where */
     if (paid && full && order.city) {
       var e = estimate(order);
-      $('ok-eta-day').textContent = e.from === e.to ? dayLabel(e.from) : dayLabel(e.from) + ' – ' + dayLabel(e.to);
+      $('ok-eta-lbl').textContent = e.label;
+      $('ok-eta-day').textContent = e.day;
       $('ok-eta-note').textContent = e.note;
+      $('ok-delivery').classList.toggle('is-urgent', speedOf(order) === 'urgent');
       $('ok-ship-name').textContent = order.name || '';
       $('ok-ship-addr').textContent = [order.address, order.city].filter(Boolean).join(', ');
       $('ok-next').textContent = 'We’ll message you on WhatsApp' + (order.phone ? ' at ' + order.phone : '') +
@@ -455,6 +445,7 @@ var SUCCESS_SETTINGS = {
     }
     if (full && order.name) { lines.push('', 'Name: ' + order.name); }
     if (full && (order.address || order.city)) { lines.push('Deliver to: ' + [order.address, order.city].filter(Boolean).join(', ')); }
+    if (order.speed) { lines.push(speedLabel(order) + (order.eta ? ': ' + order.eta : '')); }
     $('ok-wa').href = App.WhatsApp.link(lines.join('\n'));
 
     $('ok-details').hidden = false;

@@ -102,10 +102,18 @@ var Pages = (function () {
       });
     })();
 
-    /* usp strip */
+    /* usp strip. {cutoff}, {free}, {urgentFee} in the text are filled in from
+       the delivery settings (config.js section 5), so they never go stale. */
+    function uspText(t) {
+      var c = storeConfig;
+      return String(t || '')
+        .replace(/\{cutoff\}/g, typeof Delivery !== 'undefined' ? Delivery.cutoffText(c) : Math.round(c.urgentCutoffHour) + ':00')
+        .replace(/\{free\}/g, money(c.freeDeliveryOver))
+        .replace(/\{urgentFee\}/g, money(c.urgentDeliveryFee));
+    }
     set('#usp-strip', storeConfig.usps.map(function (u) {
       return '<div class="usp-item">' + (icons[u.icon] || icons.check) +
-        '<div><h3>' + esc(u.title) + '</h3><p>' + esc(u.text) + '</p></div></div>';
+        '<div><h3>' + esc(uspText(u.title)) + '</h3><p>' + esc(uspText(u.text)) + '</p></div></div>';
     }).join(''));
 
      /* category tiles */
@@ -605,7 +613,8 @@ var Pages = (function () {
           '<div class="pdp-price"><span class="now">' + money(C.price(p)) + '</span>' +
             (onSale ? '<span class="was">' + money(p.price) + '</span><span class="off">Save ' + C.discountPct(p) + '%</span>' : '') +
           '</div>' +
-          '<p class="pdp-vat">Price excludes 5% VAT (added at checkout) · ' + esc(storeConfig.deliveryTime) + '</p>' +
+          '<p class="pdp-vat">Price excludes 5% VAT (added at checkout)</p>' +
+          (out ? '' : '<div class="pdp-eta" id="pdp-eta">' + pdpEta() + '</div>') +
           '<p class="pdp-short">' + esc(p.shortDescription || '') + '</p>' +
 
           '<div class="buybox">' +
@@ -629,7 +638,7 @@ var Pages = (function () {
               '<li>' + icons.check + '<span>Genuine product with manufacturer warranty</span></li>' +
               '<li>' + icons.check + '<span>Cash on delivery available across the UAE</span></li>' +
               '<li>' + icons.check + '<span>' + esc(storeConfig.returnWindowDays) + '-day replacement on dead-on-arrival items</span></li>' +
-              '<li>' + icons.check + '<span>Free delivery on orders over ' + money(storeConfig.freeDeliveryOver) + '</span></li>' +
+              '<li>' + icons.check + '<span>Free Normal delivery on orders over ' + money(storeConfig.freeDeliveryOver) + '</span></li>' +
             '</ul>' +
           '</div>' +
         '</div>' +
@@ -646,9 +655,8 @@ var Pages = (function () {
         }).join('') + '</div>' : '') + '</div>' +
       '<div class="tabpanel" id="tab-specs" hidden><table class="spec-table"><tbody>' + specRows + '</tbody></table></div>' +
       '<div class="tabpanel" id="tab-delivery" hidden>' +
-        '<p>' + esc(storeConfig.deliveryTime) + '. Delivery is ' + money(storeConfig.deliveryFee) +
-        ' and free on orders over ' + money(storeConfig.freeDeliveryOver) + '. ' +
-        'You can also collect from our shop in ' + esc(storeConfig.address.city) + ' during opening hours.</p>' +
+        deliveryTerms() +
+        '<p>You can also collect from our shop in ' + esc(storeConfig.address.city) + ' during opening hours.</p>' +
         '<p>Every item carries the manufacturer warranty stated in the specifications. Faulty-on-arrival items are replaced within ' +
         esc(storeConfig.returnWindowDays) + ' days. Keep the box and accessories for any warranty claim.</p>' +
         '<p>For warranty help, message us on WhatsApp at ' + esc(storeConfig.phone) + ' with your order reference.</p>' +
@@ -716,14 +724,84 @@ var Pages = (function () {
     });
   }
 
+  /* the delivery promise on a product page: both speeds, for an order placed now */
+  function pdpEta() {
+    if (typeof Delivery === 'undefined') { return '<span>' + esc(storeConfig.deliveryTime) + '</span>'; }
+    var ch = UI.deliveryChoices(0);
+    return icons.truck +
+      '<span><span class="pdp-eta-row"><b>Urgent delivery:</b> arrives ' + esc(ch.urgent.when) +
+        ' <small>' + esc(ch.urgent.note) + '</small></span>' +
+      '<span class="pdp-eta-row"><b>Normal delivery:</b> arrives ' + esc(ch.normal.when) +
+        ' <small>free on orders over ' + esc(money(storeConfig.freeDeliveryOver)) + '</small></span></span>';
+  }
+
+  /* the delivery rules in words, from config.js (product page tab) */
+  function deliveryTerms() {
+    var c = storeConfig, free = money(c.freeDeliveryOver);
+    if (typeof Delivery === 'undefined') { return '<p>' + esc(c.deliveryTime) + '.</p>'; }
+    return '<p><b>Normal delivery</b> arrives within ' + c.normalDeliveryDays[0] + '–' + c.normalDeliveryDays[1] +
+      ' working days after the day you order: ' + money(c.deliveryFee) + ', free on orders over ' + free + '.</p>' +
+      '<p><b>Urgent delivery</b> arrives the same day when you order before ' + esc(Delivery.cutoffText(c)) +
+      ' on a delivery day, otherwise on the next delivery day: ' + money(c.urgentDeliveryFee) + ', or ' +
+      money(c.urgentDeliveryFeeOver) + ' on orders over ' + free + '.</p>' +
+      '<p>We deliver ' + esc(Delivery.workDaysText(c)) + ' to every emirate. Orders are taken every day' +
+      Delivery.offWeekdays(c).map(function (wd) {
+        var x = Delivery.example(c, wd, 10);
+        return '; an order placed on a ' + esc(x.day) +
+          ' arrives on ' + esc(x.urgent) + ' with Urgent delivery, or by ' + esc(x.normal) + ' with Normal delivery';
+      }).join('') + '. Times are Dubai time; public holidays may add a day.</p>';
+  }
+
   /* =======================================================================
      CHECKOUT
      ===================================================================== */
   function checkout() {
     A.init({ active: 'checkout', meta: { title: 'Checkout', description: 'Complete your order — cash on delivery or WhatsApp confirmation.' } });
     renderCheckoutSummary();
+    renderDeliveryOptions();
     renderPaymentOptions();
     wireCheckout();
+  }
+
+  /* Normal / Urgent delivery with live dates and prices for an order placed
+     now (rules: delivery.js, numbers: config.js). The choice changes the
+     delivery charge everywhere, and the card payment server charges the same. */
+  function renderDeliveryOptions() {
+    var host = $('#speed-options');
+    if (!host) { return; }
+    if (typeof Delivery === 'undefined') { host.closest('.panel').remove(); return; }
+    var sub = Cart.subtotal(), ch = UI.deliveryChoices(sub), picked = Cart.speed();
+    var free = storeConfig.freeDeliveryOver;
+    function price(fee) { return fee === 0 ? 'Free' : money(fee); }
+    function option(id, title, c, hint) {
+      var on = picked === id;
+      return '<label class="pay-option speed-option' + (on ? ' is-selected' : '') + '" data-speed="' + id + '">' +
+        '<input type="radio" name="speed" value="' + id + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="speed-body">' +
+          '<span class="speed-head"><b>' + title + '</b><b class="speed-price">' + price(c.fee) + '</b></span>' +
+          '<span class="speed-when">Arrives <strong>' + esc(c.when) + '</strong></span>' +
+          '<span class="speed-note">' + esc(c.note) + '</span>' +
+          (hint ? '<span class="speed-note">' + esc(hint) + '</span>' : '') +
+        '</span></label>';
+    }
+    var focused = document.activeElement && document.activeElement.name === 'speed' ? document.activeElement.value : null;
+    var urgentHint = 'Same day when ordered before ' + Delivery.cutoffText(storeConfig) +
+      (sub < free ? ' · ' + money(storeConfig.urgentDeliveryFeeOver) + ' on orders over ' + money(free) : '');
+    host.innerHTML =
+      option('normal', 'Normal delivery', ch.normal, sub < free ? 'Free on orders over ' + money(free) : '') +
+      option('urgent', 'Urgent delivery', ch.urgent, urgentHint);
+    if (focused) { var back = host.querySelector('input[value="' + focused + '"]'); if (back) { back.focus(); } }
+    var note = $('#speed-sub');
+    if (note) { note.textContent = 'Dubai time. We deliver ' + Delivery.workDaysText(storeConfig) + ', to every emirate; orders are taken every day.'; }
+    if (!host.dataset.wired) {
+      host.dataset.wired = '1';
+      host.addEventListener('change', function (e) {
+        if (!e.target || e.target.name !== 'speed') { return; }
+        Cart.speed(e.target.value);
+        renderDeliveryOptions();
+        UI.renderCart(); /* drawer, counts and (through onCartChange) the order summary */
+      });
+    }
   }
 
   function renderCheckoutSummary() {
@@ -751,7 +829,8 @@ var Pages = (function () {
       '<div class="totals">' +
         '<div class="trow"><span>Subtotal</span><span>' + money(Cart.subtotal()) + '</span></div>' +
         (Cart.savings() > 0 ? '<div class="trow" style="color:var(--success)"><span>You save</span><span>' + money(Cart.savings()) + '</span></div>' : '') +
-        '<div class="trow"><span>Delivery</span><span>' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())) + '</span></div>' +
+        '<div class="trow"><span>' + esc(Cart.speedName()) + '</span><span>' + (Cart.delivery() === 0 ? 'Free' : money(Cart.delivery())) + '</span></div>' +
+        (Cart.arrival() ? '<div class="trow trow-note"><span>Arrives</span><span>' + esc(Cart.arrival()) + '</span></div>' : '') +
         (Cart.vatPortion() > 0 ? '<div class="trow"><span>' + Cart.vatLabel() + '</span><span>' + money(Cart.vatPortion()) + '</span></div>' : '') +
         '<div class="trow grand"><span>Total</span><span>' + money(Cart.total()) + '</span></div>' +
       '</div>' +
@@ -966,6 +1045,14 @@ var Pages = (function () {
   /* called by App when the cart changes, so open pages stay in sync */
   function onCartChange() {
     if (document.getElementById('order-summary')) { renderCheckoutSummary(); }
+    if (document.getElementById('speed-options')) { renderDeliveryOptions(); }
+  }
+  /* called by App every 30 s: dates and cut-offs move with the clock */
+  function onClockTick() {
+    if (document.getElementById('speed-options')) { renderDeliveryOptions(); }
+    if (document.getElementById('order-summary') && Cart.detailed().length) { renderCheckoutSummary(); }
+    var eta = document.getElementById('pdp-eta');
+    if (eta) { eta.innerHTML = pdpEta(); }
   }
   function onWishChange() {
     if (shopState.saved && document.getElementById('shop-grid')) { renderShop(); }
@@ -981,6 +1068,7 @@ var Pages = (function () {
     simple: simple,
     notFound: notFound,
     onCartChange: onCartChange,
+    onClockTick: onClockTick,
     onWishChange: onWishChange
   };
 })();

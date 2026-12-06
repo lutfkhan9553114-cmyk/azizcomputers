@@ -25,7 +25,7 @@ test/smoke.js                  automatic checks (npm test)
 npm install
 cp .env.example .env     # then fill in your keys (see section 4)
 npm start                # http://localhost:4242
-npm test                 # 19 checks, no Stripe account needed
+npm test                 # 33 checks, no Stripe account needed
 ```
 
 Static pages also work by just opening `index.html`, but card payments need the server.
@@ -38,7 +38,17 @@ Every price in `products.js` is in AED and **excludes VAT**. The cart and checko
 The browser (`app.js`) and the server (`server.js`) use the same rule, and the server
 always recalculates the total itself — it only trusts product ids and quantities from the browser.
 
-Delivery fee and free-delivery threshold: `deliveryFee`, `freeDeliveryOver` in `config.js`.
+Delivery: customers choose at checkout between
+
+- **Normal** — 1–2 working days after the order day; `deliveryFee` (AED 25), free from `freeDeliveryOver` (AED 500).
+- **Urgent** — the same day when ordered before `urgentCutoffHour` (2 PM; Saturday 1 PM via
+  `urgentCutoffByDay`), otherwise the next working day; `urgentDeliveryFee` (AED 100), or
+  `urgentDeliveryFeeOver` (AED 50) from AED 500.
+
+Delivery days are `deliveryWeekdays` (Monday–Saturday; orders on Sunday arrive Monday / Tuesday).
+The numbers are in `config.js` (section 5); the rules are in `assets/js/delivery.js`, which the
+browser and `server.js` both load, so the card total and the delivery day always match.
+`terms.html` explains the rules in words; update it by hand if the numbers change.
 
 ## 3. Adding or changing products
 

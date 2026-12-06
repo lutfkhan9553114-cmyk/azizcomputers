@@ -43,18 +43,23 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 
 | Change | Search for |
 |---|---|
-| Delivery fee (AED) | **deliveryFee** |
-| Free delivery above (AED) | **freeDeliveryOver** (the top bar updates by itself) |
+| Normal delivery fee (AED) | **deliveryFee** (25) |
+| Free Normal delivery from (AED, before VAT) | **freeDeliveryOver** (500) — the top bar, cart and checkout update by themselves |
+| Urgent (same-day) delivery fee | **urgentDeliveryFee** (100) and **urgentDeliveryFeeOver** (50, for orders from freeDeliveryOver) |
+| Urgent same-day cut-off | **urgentCutoffHour** (`14` = 2 PM) and **urgentCutoffByDay** (`{ 6: 13 }` = Saturday 1 PM; 0 Sun … 6 Sat) |
+| How long Normal delivery takes | **normalDeliveryDays** (`[1, 2]` = 1–2 working days after the order day) |
+| Delivery days | **deliveryWeekdays** (`[1, 2, 3, 4, 5, 6]` = Monday to Saturday; Sunday off, orders still taken) |
 | Minimum order | **minimumOrder** |
-| Delivery time sentence | **deliveryTime** |
-| Delivery estimate after card payment | **sameDayCutoffHour**, **sameDayCities**, **otherCitiesDeliveryDays**, **deliveryWeekdays** | e.g. `16` = 4 PM cut-off; `[1, 2]` = 1–2 days to other emirates; `0` = Sunday |
+| Delivery sentence used when JavaScript dates are unavailable | **deliveryTime** |
 | Return days | **returnWindowDays** (also change "7 days" in `returns.html`) |
 | VAT rate | **vatRate** (0.05 = 5%). Prices in `products.js` are **without** VAT; the cart adds this rate on top. Set to `0` to turn VAT off |
 | Payment methods on/off | **paymentMethods** → set `enabled: true` or `false` for each |
 | Payment method wording | same place: `label` and `note` |
 | Logos in footer | **paymentBadges** |
 
-> If you change delivery fee, free-delivery limit or VAT, the website **and** the card payment server both pick it up automatically (the server reads this same file). Push the change to GitHub and Render redeploys.
+> If you change delivery fees, the free-delivery limit, cut-offs, delivery days or VAT, the website **and** the card payment server both pick it up automatically (the server reads this same file and the rules in `assets/js/delivery.js`). Push the change to GitHub and Render redeploys.
+>
+> The checkout, cart, top bar countdown, product pages, WhatsApp message and order-confirmation page all work out the delivery day from these settings. **Only `terms.html` (Delivery section and its table) and `about.html` are written by hand — change the numbers there too.** `npm test` warns you if `terms.html` no longer matches.
 
 ## 3. Homepage text and look
 
@@ -62,9 +67,9 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 |---|---|---|
 | Big headline "Components you can hold…" and paragraph | `index.html` | **hero-eyebrow** (about line 44–46) |
 | Hero buttons | `index.html` | **hero-actions** |
-| The 3 small boxes (Delivery / Payment / Warranty) | `index.html` | **hero-stats** |
+| The 3 small boxes (Urgent delivery / Payment / Warranty) | `index.html` | **hero-stats** |
 | Section titles ("Shop by category", "On offer now"…) | `index.html` | the `<h2>` tags |
-| Same-day delivery cut-off ("Order before 4 PM") and the 4 selling points | `assets/js/config.js` | **usps** — also change "cut-off" wording in `terms.html` |
+| The 4 selling points (first one: delivery) | `assets/js/config.js` | **usps** — `{free}` and `{cutoff}` in the text are filled in from the delivery settings |
 | Top slideshow slides (picture, title, button, link) | `assets/js/config.js` | **heroCarousel** — copy one `{ ... }` block to add a slide, delete one to remove. `type: 'promo'` slides are designed from your products: they pick live photos, prices and discounts, and fill in numbers like `{maxOff}`, `{count}` and `{from}`. A slide with no matching products hides itself. `type: 'image'` / `'video'` show your own picture or clip |
 | Slide speed | `assets/js/config.js` | **heroCarouselInterval** (milliseconds, 10000 = 10 s) |
 | Ad tiles under the hero | `assets/js/config.js` | **adBannersHero** — up to 4 tiles: `position` left / mid / right. Your picture or video is always shown whole, so any size works. Add words (`kicker`, `title`, `text`, `cta`) and `product: 'id'` for one product's live price and saving, or `products: {...}` to fill in `{count}`, `{from}`, `{maxOff}` from your stock. Put ` · ` between short facts in `text` to show them as chips. `type: 'products'` shows the product photos instead of a picture. A tile with nothing to show hides itself |
@@ -125,9 +130,9 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 | Terms & conditions | `terms.html` | Text (mentions 5% VAT, delivery, warranty) |
 | Returns & refunds | `returns.html` | Text (7-day window) |
 | "Page not found" | `404.html` | Text |
-| Order confirmed page | `success.html` | Text. Delivery estimate, VAT number (TRN), business details and WhatsApp number come from `config.js` |
+| Order confirmed page | `success.html` | Text. The delivery day (Normal or Urgent, as chosen at checkout), VAT number (TRN), business details and WhatsApp number come from `config.js` |
 | Checkout page wording | `checkout.html` | Text above/below the form |
-| Footer links and text, top bar ("Same-day in Dubai…") | `assets/js/app.js` | Search **site-footer** or **Free delivery over** |
+| Footer links and text, top bar ("Order within 2 h 15 min for same-day Urgent delivery…") | `assets/js/app.js` | Search **site-footer** or **deliveryLine** |
 
 Not sure where a sentence lives? Search the whole folder for a few of its words (VS Code: Ctrl+Shift+F).
 
@@ -177,7 +182,7 @@ To copy all product pictures that load from other websites into your own folder,
 | Card payment says "could not start" | Render → Logs. Check `STRIPE_SECRET_KEY` is set; the first request after idle can take ~60 s |
 | Paid order but no alert | Webhook not set up (section 8); check Stripe → Webhooks for failed deliveries |
 | Product missing from shop | Its `category` or `brand` name has a typo; `stock` is 0; or a missing comma |
-| Total looks different from server | Delivery fee / free-delivery limit / VAT are only in `config.js` — don't write them in other files |
+| Total looks different from server | Delivery fees / free-delivery limit / VAT are only in `config.js` (rules in `delivery.js`) — don't write them in other JavaScript files. After changing them, push so Render gets the same files |
 
 ## 11. Never edit / never upload
 
