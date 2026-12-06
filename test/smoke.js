@@ -72,6 +72,39 @@ const fakeStripe = {
       .forEach((i) => assert(fs.existsSync(path.join(root, i)), 'missing ' + i));
   });
 
+  console.log('Pages');
+  const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html') && !f.startsWith('__'));
+  await ok('every page loads its own CSS/JS with a deploy tag (so a push is never stuck behind a cache)', () => {
+    pages.forEach((f) => {
+      const html = fs.readFileSync(path.join(root, f), 'utf8').replace(/<noscript>[\s\S]*?<\/noscript>/g, '');
+      assert(!/<script[^>]+src="assets\//.test(html), f + ': a plain <script src="assets/..."> skips the tag; add it to loadAssets([...])');
+      assert(!/<link[^>]+href="assets\/css\//.test(html), f + ': a plain stylesheet <link> skips the tag; add it to loadAssets([...])');
+      assert(html.includes('window.loadAssets'), f + ': the loader script in <head> is missing');
+      (html.match(/loadAssets\(\[[^\]]*\]\)/g) || []).forEach((call) => {
+        (call.match(/'[^']+'/g) || []).forEach((q) => assert(fs.existsSync(path.join(root, q.slice(1, -1))), f + ': missing ' + q));
+      });
+    });
+  });
+  await ok('the loader writes the files in order, tagged with the deploy time', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const loader = html.match(/<script>\s*\/\* Loads this site's own CSS and JS[\s\S]*?<\/script>/)[0].slice(8, -9);
+    const written = [];
+    const vm = require('vm');
+    const page = { document: { lastModified: '12/06/2026 09:58:25', write: (s) => written.push(s) } };
+    page.window = page;
+    vm.runInNewContext(loader + "\nloadAssets(['assets/js/config.js', 'assets/js/app.js']);", page);
+    const v = page.assetV;
+    assert(/^[a-z0-9]+$/.test(v), 'tag: ' + v);
+    assert.deepStrictEqual(written, [
+      '<link rel="stylesheet" href="assets/css/styles.css?v=' + v + '">',
+      '<script src="assets/js/config.js?v=' + v + '"></script>',
+      '<script src="assets/js/app.js?v=' + v + '"></script>'
+    ]);
+    page.document.lastModified = '12/07/2026 10:00:00';
+    vm.runInNewContext("window.assetV = " + loader.match(/window\.assetV = ([^\n]+);/)[1], page);
+    assert.notStrictEqual(page.assetV, v, 'a new deploy must give a new tag');
+  });
+
   console.log('Server');
   const notifications = [];
   const fakeFetch = async (url, opts) => { notifications.push({ url, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };

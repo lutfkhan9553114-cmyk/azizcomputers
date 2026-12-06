@@ -14,6 +14,8 @@ Line numbers are approximate (they shift when you add lines). Search for the **b
    (or drag the changed files in the GitHub website: Add file → Upload files).
 5. Wait 1–2 minutes, then refresh the site with Ctrl+F5.
 
+Every page loads its CSS and JS with a tag like `app.js?v=tpmbw1`, which is the time of the last push. Each push changes the tag, so Cloudflare and visitors' browsers fetch the new files straight away instead of keeping old copies for up to 4 hours. This works on its own. If you ever add a page or a new script, list the files in that page's `loadAssets([...])` line, and copy the loader `<script>` from the `<head>` of any existing page. `npm test` warns you if a page loads a file without the tag.
+
 Always edit **text between quote marks** only. Don't delete commas, quotes or brackets. Run `npm test` after editing products: it tells you if you broke something.
 
 ---
@@ -169,7 +171,7 @@ To copy all product pictures that load from other websites into your own folder,
 
 | Problem | Check |
 |---|---|
-| My change doesn't show | Did you push to GitHub? Press Ctrl+F5. Wait 2 minutes |
+| My change doesn't show | Did you push to GitHub? Press Ctrl+F5. Wait 2 minutes. If an image you replaced under the same file name still shows the old one, Cloudflare is caching it: give the new image a new file name, or purge it in Cloudflare → Caching → Configuration |
 | Whole site is blank | A comma, quote or bracket was deleted. Undo in the editor (Ctrl+Z), or run `npm test` |
 | Card payment says "could not start" | Render → Logs. Check `STRIPE_SECRET_KEY` is set; the first request after idle can take ~60 s |
 | Paid order but no alert | Webhook not set up (section 8); check Stripe → Webhooks for failed deliveries |

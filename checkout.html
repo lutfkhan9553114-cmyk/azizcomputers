@@ -22,7 +22,22 @@
   } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+/* Loads this site's own CSS and JS as e.g. app.js?v=t8k2m1. The tag is the
+   time of the last deploy (GitHub Pages stamps it on every file), so each
+   push gets new addresses and Cloudflare and browsers fetch the new files
+   at once instead of serving old cached copies for hours. Add a new
+   script to the loadAssets([...]) list near the end of the page. */
+window.assetV = (function () { var t = Date.parse(document.lastModified); return isNaN(t) ? '' : (t / 1000).toString(36); })();
+window.loadAssets = function (files) {
+  files.forEach(function (f) {
+    var url = f + (window.assetV ? '?v=' + window.assetV : '');
+    document.write(/\.css$/.test(f) ? '<link rel="stylesheet" href="' + url + '">' : '<script src="' + url + '"><\/script>');
+  });
+};
+loadAssets(['assets/css/styles.css']);
+</script>
+<noscript><link rel="stylesheet" href="assets/css/styles.css"></noscript>
 <!-- No ads on the payment page: they distract from checkout and hurt customer trust. -->
 <script src="https://js.stripe.com/v3/"></script>
 </head>
@@ -122,11 +137,7 @@
 
 <div id="site-footer"></div>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/products.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/pages.js"></script>
-<script src="assets/js/stripe-integration.js"></script>
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/app.js', 'assets/js/pages.js', 'assets/js/stripe-integration.js']);</script>
 <script>Pages.checkout();</script>
 </body>
 </html>
