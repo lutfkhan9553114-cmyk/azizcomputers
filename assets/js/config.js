@@ -136,23 +136,36 @@ const storeConfig = {
   defaultMetaDescription:
     'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, delivery to every emirate (Urgent 24-hour option) and cash on delivery.',
 
-  /* ---- 8. HOMEPAGE PROMO BANNERS -------------------------------------- */
+  /* ---- 8. HOMEPAGE PROMO BANNERS --------------------------------------
+     Full-width banners, one under the other. As one scrolls into view its
+     photo is unveiled, the title rises word by word and the steps in
+     "card" tick themselves off one after another.
+       title    wrap words in *stars* to light them up in colour
+       theme    'violet' | 'blue' | 'emerald' | 'red' | 'gold' (glow + button)
+       image    the photo; image2 (optional) slowly fades in and out with it
+       card     { title, points: [...] } the steps along the bottom (2 to 6) */
   banners: [
     {
       kicker: 'BUILD SEASON',
-      title: 'Custom gaming rigs, assembled in-store',
+      title: 'Custom gaming rigs, *assembled in-store*',
       text: 'Bring your parts list or let us spec it. Assembly, cable management and stress testing included.',
       cta: 'Talk to a builder',
       href: 'contact.html',
-      image: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=1200&q=70'
+      theme: 'violet',
+      image: 'https://images.unsplash.com/photo-1604754742629-3e5728249d73?auto=format&fit=crop&w=1600&q=70',   // a builder fitting a graphics card
+      image2: 'https://images.unsplash.com/photo-1788525509032-b7aa342288d5?auto=format&fit=crop&w=1600&q=70',  // the finished rig, lit up
+      card: { title: 'Your build, step by step', points: ['Parts list or full spec', 'Assembled in-store', 'Cable management', 'Stress tested'] }
     },
     {
       kicker: 'BUSINESS & TRADE',
-      title: 'Bulk pricing for offices',
+      title: 'Bulk pricing *for offices*',
       text: 'Workstations, monitors and networking supplied with tax invoice and delivery.',
       cta: 'Request a quote',
       href: 'contact.html',
-      image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=70'
+      theme: 'blue',
+      image: 'https://images.unsplash.com/photo-1643199187247-b3b6009bf0bb?auto=format&fit=crop&w=1600&q=70',   // a room of new workstations
+      image2: 'https://images.unsplash.com/photo-1748256467077-c75ef01579aa?auto=format&fit=crop&w=1600&q=70',  // the office up and running
+      card: { title: 'Your office order', points: ['Workstations', 'Monitors', 'Networking', 'Tax invoice', 'Delivery'] }
     }
   ],
 

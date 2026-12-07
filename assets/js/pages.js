@@ -149,12 +149,40 @@ var Pages = (function () {
     set('#new-grid', fresh.map(A.productCard).join(''));
     A.UI.adStrip && A.UI.adStrip('#new-ad', storeConfig.newArrivalsAd, fresh.map(function (p) { return p.id; }));
 
-    /* promo banners */
-    set('#banner-grid', storeConfig.banners.map(function (b) {
-      return '<div class="banner">' + A.imgTag(b.image, '') +
-        '<div class="banner-body"><span class="k">' + esc(b.kicker) + '</span>' +
-        '<h3>' + esc(b.title) + '</h3><p>' + esc(b.text) + '</p>' +
-        '<a class="btn btn-gold btn-sm" href="' + esc(b.href) + '">' + esc(b.cta) + '</a></div></div>';
+    /* promo banners (config.js -> banners); the motion is in fx.js */
+    set('#banner-grid', storeConfig.banners.map(function (b, i) {
+      /* one span per word so the title can rise word by word; *stars* light words up */
+      var lit = false;
+      var title = esc(b.title).split(/\s+/).map(function (w, k) {
+        var open = w.charAt(0) === '*', close = w.length > 1 && w.charAt(w.length - 1) === '*';
+        if (open) { lit = true; }
+        var html = '<span class="bn-w' + (lit ? ' bn-em' : '') + '" style="--w:' + k + '">' + w.replace(/\*/g, '') + '</span>';
+        if (close) { lit = false; }
+        return html;
+      }).join(' ');
+      var pics = [b.image, b.image2].filter(Boolean);
+      var steps = b.card && b.card.points && b.card.points.length > 1 ? b.card.points.slice(0, 6) : [];
+      return '<div class="banner bn promo promo--' + esc(b.theme || 'violet') + '">' +
+        '<div class="bn-media" aria-hidden="true">' +
+          pics.map(function (src, k) { return A.imgTag(src, '', 'bn-img' + (k ? '' : ' is-on')); }).join('') +
+        '</div>' +
+        '<div class="bn-shade" aria-hidden="true"></div><div class="bn-fx" aria-hidden="true"><i></i></div>' +
+        '<div class="banner-body">' +
+          '<span class="promo-kicker"><i></i>' + esc(b.kicker) + '</span>' +
+          '<h3>' + title + '</h3><p>' + esc(b.text) + '</p>' +
+          '<a class="btn bn-cta" href="' + esc(b.href) + '">' + esc(b.cta) + ' ' + A.icons.chevronRight + '</a>' +
+        '</div>' +
+        (steps.length ? '<div class="bn-card">' +
+          (b.card.title ? '<p class="bn-card-t" id="bn-card-' + i + '">' + esc(b.card.title) + '</p>' : '') +
+          '<ol class="bn-steps" style="--n:' + steps.length + '"' +
+            (b.card.title ? ' aria-labelledby="bn-card-' + i + '"' : '') + '>' +
+            steps.map(function (s, k) {
+              return '<li style="--s:' + k + '"><span class="bn-tick" aria-hidden="true">' +
+                '<svg viewBox="0 0 24 24" width="14" height="14"><path d="m6 12.5 4 4 8-9"/></svg></span>' +
+                '<span class="bn-step-t">' + esc(s) + '</span></li>';
+            }).join('') +
+          '</ol></div>' : '') +
+      '</div>';
     }).join(''));
 
     /* the numbers band: counts up as it scrolls into view (fx.js) */

@@ -7,6 +7,8 @@
      - cards, section titles, tiles and panels rise into view one by one as
        the visitor scrolls (grids drawn later, e.g. after a filter, too)
      - numbers marked data-count="512" count up when they come into view
+     - the homepage promo banners unveil their photo, raise their title word
+       by word and tick off their steps; their photos take turns and drift
      - a soft glow follows the pointer over cards; category tiles tilt
      - a thin bar at the top of the window shows how far down the page is
 
@@ -65,6 +67,7 @@ var Fx = (function () {
     if (node.matches('[data-count]')) { countIO.observe(node); }
     each(node.querySelectorAll('[data-count]'), function (n) { countIO.observe(n); });
     each(node.matches('.pcard-media img') ? [node] : node.querySelectorAll('.pcard-media img'), fitPhoto);
+    each(node.matches('.bn') ? [node] : node.querySelectorAll('.bn'), banner);
   }
 
   function show(el, i) {
@@ -112,6 +115,55 @@ var Fx = (function () {
   }
 
   /* =======================================================================
+     PROMO BANNERS (homepage, config.js -> banners)
+     -----------------------------------------------------------------------
+     Once a banner is a third on screen it gets .bn-in: the photo is
+     unveiled, the words rise, the steps tick off (all CSS). While it is on
+     screen its two photos take turns, slowly zooming; and as the page
+     scrolls --py (-1 below the middle of the window ... 1 above it) moves
+     the photo a little slower than the page, for depth.
+     ===================================================================== */
+  var bnList = [], bnRaf = 0;
+  function banner(el) {
+    if (el._bn) { return; }
+    el._bn = true;
+    el.classList.add('bn-armed');
+    var imgs = el.querySelectorAll('.bn-img'), k = 0, timer = 0;
+    function turn() {
+      if (document.hidden || imgs.length < 2) { return; }
+      imgs[k].classList.remove('is-on');
+      k = (k + 1) % imgs.length;
+      imgs[k].classList.add('is-on');
+    }
+    new IO(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          el.classList.add('bn-in');
+          if (!timer && imgs.length > 1) { timer = setInterval(turn, 6500); }
+        } else if (timer) {
+          clearInterval(timer);
+          timer = 0;
+        }
+      });
+    }, { threshold: 0.3 }).observe(el);
+    bnList.push(el);
+    bnQueue();
+  }
+  function bnQueue() { if (!bnRaf) { bnRaf = requestAnimationFrame(bnDepth); } }
+  function bnDepth() {
+    bnRaf = 0;
+    var vh = window.innerHeight;
+    bnList.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) { return; }
+      var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+      el.style.setProperty('--py', Math.max(-1, Math.min(1, p)).toFixed(3));
+    });
+  }
+  window.addEventListener('scroll', bnQueue, { passive: true });
+  window.addEventListener('resize', bnQueue);
+
+  /* =======================================================================
      COUNT UP   <b data-count="512" data-suffix="+">512+</b>
      ===================================================================== */
   function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -143,8 +195,8 @@ var Fx = (function () {
   function pointer() {
     if (!fine || still) { return; }
     var cur = null, ev = null, raf = 0;
-    var GLOW = '.pcard, .cat-tile, .value-card, .contact-card, .usp-item, .stat, .hero-card, .panel, .brand-pill';
-    var TILT = '.cat-tile, .hero-card, .stat';
+    var GLOW = '.pcard, .cat-tile, .value-card, .contact-card, .usp-item, .stat, .hero-card, .panel, .brand-pill, .bn';
+    var TILT = '.cat-tile, .hero-card, .stat, .bn';
     function apply() {
       raf = 0;
       var el = ev.target && ev.target.closest ? ev.target.closest(GLOW) : null;
