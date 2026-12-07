@@ -26,22 +26,8 @@ var Pages = (function () {
       }
     });
 
-    /* hero featured product */
-    var hero = C.all().filter(function (p) { return p.featured && C.discountPct(p) > 0; })[0] || C.all()[0];
-    set('#hero-card',
-      '<a class="hero-card-media" href="product.html?p=' + encodeURIComponent(hero.slug) + '">' +
-        A.imgTag(hero.images[0], hero.name) + '</a>' +
-      '<div class="hero-card-body">' +
-        '<span class="k">FEATURED THIS WEEK</span>' +
-        '<h2><a href="product.html?p=' + encodeURIComponent(hero.slug) + '">' + esc(hero.name) + '</a></h2>' +
-        '<p>' + esc(hero.shortDescription || '') + '</p>' +
-        '<div class="hero-card-price"><span class="now">' + money(C.price(hero)) + '</span>' +
-          (C.discountPct(hero) ? '<span class="was">' + money(hero.price) + '</span>' : '') + '</div>' +
-        '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
-          '<button class="btn btn-gold btn-sm" type="button" data-add="' + esc(hero.id) + '">Add to cart</button>' +
-          '<a class="btn btn-sm" style="border-color:#3A3F47;color:#EDEDE8" href="product.html?p=' + encodeURIComponent(hero.slug) + '">View details</a>' +
-        '</div>' +
-      '</div>');
+    /* hero featured product (they take turns) */
+    heroCard();
 
     /* ad carousel — beneath the nav bar */
     UI.renderCarousel('hero-carousel', storeConfig.heroCarousel, { interval: storeConfig.heroCarouselInterval });
@@ -215,6 +201,118 @@ var Pages = (function () {
 
     set('#store-map', '<iframe title="Store location map" src="' + esc(storeConfig.googleMapsEmbed) +
       '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>');
+  }
+
+  /* The featured product beside the hero headline. Every featured product
+     in stock takes a turn, one every heroCardInterval ms (config.js), fading
+     from one to the next; the first one on offer leads. The dots pick one.
+     It waits while the visitor points at it or is in it with the keyboard,
+     and while it is off screen or the tab is hidden. */
+  function heroCard() {
+    var host = $('#hero-card');
+    if (!host) { return; }
+    var list = C.all().filter(function (p) { return p.featured && C.inStock(p) && p.images && p.images.length; });
+    if (!list.length) { list = C.all().slice(0, 1); }
+    if (!list.length) { return; }
+    var lead = list.filter(function (p) { return C.discountPct(p) > 0; })[0];
+    if (lead) { list.splice(list.indexOf(lead), 1); list.unshift(lead); }
+
+    var wait = Math.max(4000, Number(storeConfig.heroCardInterval) || 30000);
+    var at = 0, timer = 0, left = wait, since = 0, busy = false;
+    var hold = { point: false, focus: false, away: false, hidden: false };
+
+    function slide(p, cls) {
+      var href = 'product.html?p=' + encodeURIComponent(p.slug);
+      return '<div class="hero-card-slide' + (cls ? ' ' + cls : '') + '">' +
+        '<a class="hero-card-media" href="' + href + '">' + A.imgTag(p.images[0], p.name) + '</a>' +
+        '<div class="hero-card-body">' +
+          '<span class="k">FEATURED THIS WEEK</span>' +
+          '<h2><a href="' + href + '">' + esc(p.name) + '</a></h2>' +
+          '<p>' + esc(p.shortDescription || '') + '</p>' +
+          '<div class="hero-card-price"><span class="now">' + money(C.price(p)) + '</span>' +
+            (C.discountPct(p) ? '<span class="was">' + money(p.price) + '</span>' : '') + '</div>' +
+          '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
+            '<button class="btn btn-gold btn-sm" type="button" data-add="' + esc(p.id) + '">Add to cart</button>' +
+            '<a class="btn btn-sm" style="border-color:#3A3F47;color:#EDEDE8" href="' + href + '">View details</a>' +
+          '</div>' +
+        '</div></div>';
+    }
+    function dots() {
+      if (list.length < 2) { return ''; }
+      return list.map(function (p, n) {
+        return '<button type="button" data-hero="' + n + '"' + (n === at ? ' class="is-on" aria-current="true"' : '') +
+          ' aria-label="Featured product ' + (n + 1) + ' of ' + list.length + ': ' + esc(p.name) + '"><i></i></button>';
+      }).join('');
+    }
+
+    host.style.setProperty('--hero-wait', wait + 'ms');
+    host.innerHTML = slide(list[0]) +
+      (list.length > 1 ? '<div class="hero-card-nav" role="group" aria-label="Featured products">' + dots() + '</div>' : '');
+    var nav = host.querySelector('.hero-card-nav');
+    if (!nav) { return; }
+
+    /* the timer: counts down only while nothing holds it */
+    function held() { return hold.point || hold.focus || hold.away || hold.hidden; }
+    function pause() {
+      if (timer) { clearTimeout(timer); timer = 0; left = Math.max(0, left - (Date.now() - since)); }
+      host.classList.add('is-held');
+    }
+    function run() {
+      if (timer || busy || held()) { if (held()) { pause(); } return; }
+      host.classList.remove('is-held');
+      since = Date.now();
+      timer = setTimeout(function () { timer = 0; show(at + 1); }, left);
+    }
+    function update() { if (held()) { pause(); } else { run(); } }
+
+    function show(n) {
+      n = (n + list.length) % list.length;
+      if (n === at || busy) { return; }
+      if (timer) { clearTimeout(timer); timer = 0; }
+      busy = true;
+      host.classList.add('is-held');          /* the new dot fills from when the new product is in */
+      var p = list[n], old = host.querySelector('.hero-card-slide'), done = false;
+      var hadFocus = nav.contains(document.activeElement);
+      at = n; left = wait;
+      nav.innerHTML = dots();                 /* restarts the fill on the new dot */
+      if (hadFocus) { var b = nav.querySelector('[data-hero="' + n + '"]'); if (b) { b.focus(); } }
+      old.classList.add('is-out');
+      /* load the next photo while the old one fades, so it never pops in */
+      var img = new Image();
+      function swap() {
+        if (done) { return; }
+        done = true;
+        setTimeout(function () {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = slide(p, 'is-in');
+          host.replaceChild(tmp.firstChild, old);
+          busy = false;
+          update();
+        }, 420);
+      }
+      img.onload = img.onerror = swap;
+      img.src = p.images[0];
+      setTimeout(swap, 1500);                  /* a slow photo doesn't stop the turn */
+    }
+
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-hero]');
+      if (b) { show(Number(b.getAttribute('data-hero'))); }
+    });
+    /* a mouse pointing at it holds it (a finger tap would never "leave") */
+    host.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hold.point = true; update(); } });
+    host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hold.point = false; update(); } });
+    host.addEventListener('focusin', function (e) { hold.focus = !nav.contains(e.target); update(); });
+    host.addEventListener('focusout', function () {
+      setTimeout(function () { hold.focus = host.contains(document.activeElement) && !nav.contains(document.activeElement); update(); }, 0);
+    });
+    document.addEventListener('visibilitychange', function () { hold.hidden = document.hidden; update(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        hold.away = !entries[entries.length - 1].isIntersecting; update();
+      }, { threshold: 0.35 }).observe(host);
+    }
+    update();
   }
 
   /* =======================================================================
