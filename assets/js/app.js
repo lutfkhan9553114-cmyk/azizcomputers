@@ -281,7 +281,10 @@ var App = (function () {
         out.keyboard = /rgb/i.test(k[0]) ? (k[1] && /zone|key/i.test(k[1]) ? k[1] + ' ' : '') + 'RGB backlit'
           : (/white/i.test(k[0]) ? 'White backlit' : (/esports/i.test(k[0]) ? 'Esports-ready' : 'Backlit'));
       }
-      var col = s.Colour || s.Color || (/\b(Eclipse|Jaeger|Volt|Mecha|Storm|Interstellar|Lunar|Glacier|Platinum|Midnight|Cosmic|Mica)\s+[A-Z][a-z]+\b/.exec(n) || [])[0];
+      var named = (/\b(Eclipse|Jaeger|Volt|Mecha|Storm|Interstellar|Lunar|Glacier|Platinum|Midnight|Cosmic|Mica)\s+[A-Z][a-z]+\b/.exec(n) || [])[0];
+      var col = s.Colour || s.Color || named;
+      /* "Black" in the specifications, "Eclipse Black" in the name: use the full name */
+      if (named && col && named.toLowerCase().indexOf(String(col).toLowerCase()) > -1) { col = named; }
       if (col && col.length < 28) { out.colour = col; }
       p._parts = out;
       return out;
@@ -1151,6 +1154,23 @@ var App = (function () {
           '<span>' + esc(x.b) + '</span></a>';
       }).join('');
 
+      /* three quick links under the tiles: deals, new arrivals, delivery */
+      var onSale = products.filter(function (p) { return Catalog.discountPct(p) > 0; });
+      var maxOff = onSale.reduce(function (m, p) { return Math.max(m, Catalog.discountPct(p)); }, 0);
+      var fresh = products.filter(function (p) { return p.newProduct; }).length;
+      var quick = [
+        onSale.length ? { href: 'shop.html?deals=1', tone: '244,63,94', g: '#FB7185,#F59E0B', t: 'Up to ' + maxOff + '% off', s: count(onSale.length) + ' on offer',
+          ico: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg>' } : null,
+        fresh ? { href: 'shop.html?new=1', tone: '139,92,246', g: '#A78BFA,#3B7BFF', t: 'New arrivals', s: fresh + ' just landed',
+          ico: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 13.9 9 19.5 11 13.9 13 12 18.5 10.1 13 4.5 11 10.1 9z"/><path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3"/></svg>' } : null,
+        { href: 'terms.html#delivery', tone: '16,185,129', g: '#34D399,#0EA5E9', t: 'Delivery to every emirate',
+          s: 'Free over ' + money(storeConfig.freeDeliveryOver) + (storeConfig.urgentDeliveryTime ? ' · Urgent within ' + storeConfig.urgentDeliveryTime : ''), ico: icons.truck }
+      ].filter(Boolean).map(function (q, j) {
+        return '<a class="mega-q" href="' + q.href + '" style="--qc:' + q.tone + ';--qg:linear-gradient(135deg,' + q.g + ');--i:' + (k + j) + '">' +
+          '<span class="mega-q-ico" aria-hidden="true">' + q.ico + '</span>' +
+          '<span class="mega-q-txt"><b>' + esc(q.t) + '</b><small>' + esc(q.s) + '</small></span></a>';
+      }).join('');
+
       return '<div class="mega-fx" aria-hidden="true"><i></i><i></i><i></i></div>' +
         '<div class="mega-main">' +
           '<div class="mega-head">' +
@@ -1159,6 +1179,7 @@ var App = (function () {
             '<a class="mega-all" href="shop.html">Shop all ' + icons.chevronRight + '</a>' +
           '</div>' +
           '<div class="mega-groups">' + cols + '</div>' +
+          '<div class="mega-quick">' + quick + '</div>' +
           (chips ? '<div class="mega-foot"><span class="mega-k">Top brands</span><div class="mega-brands">' + chips + '</div></div>' : '') +
         '</div>' +
         '<div class="mega-side">' +
@@ -1576,7 +1597,15 @@ var App = (function () {
             }
           });
         };
+        /* never taller than the window: the header is sticky, so a part
+           below the bottom edge could not be scrolled into view */
+        var megaFit = function () {
+          var top = megaBtn.getBoundingClientRect().bottom + 10;
+          panel.style.maxHeight = Math.max(300, Math.floor(window.innerHeight - top - 14)) + 'px';
+        };
+        window.addEventListener('resize', function () { if (mega.classList.contains('open')) { megaFit(); } });
         var openMega = function () {
+          megaFit();
           mega.classList.add('open');
           megaBtn.setAttribute('aria-expanded', 'true');
           var foot = mega.querySelector('.mega-foot');
