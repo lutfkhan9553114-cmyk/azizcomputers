@@ -60,7 +60,7 @@ const products = [
     category: 'laptops',
     subcategory: 'Gaming Laptop',
     price: 16599,
-    salePrice: null,
+    salePrice: 15598,
     images: ['https://m.media-amazon.com/images/I/317Nphbm6BL._AC_.jpg', 'https://m.media-amazon.com/images/I/41aBCJF0VgL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/41asdED-ayL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/41FletwSgaL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/41cO4ozXI2L._AC_SL1000_.jpg'],
     shortDescription: 'Intel Core Ultra 9 275HX Series Processor – Extreme performance for elite gaming, AI workloads, and professional multitasking',
     description: 'Intel Core Ultra 9 275HX Series Processor – Extreme performance for elite gaming, AI workloads, and professional multitasking. NVIDIA GeForce RTX 5090 Laptop GPU (24GB GDDR7) – Next-gen graphics power with 1824 AI TOPS for advanced AI, ray tracing, and ultra-high FPS gaming. 32GB DDR5 6400MHz RAM & 1TB SSD – Lightning-fast speed, smooth multitasking, and massive high-speed storage. 16-inch QHD+ IPS-Level Display (2560 × 1600, 240Hz) – Ultra-smooth visuals, sharp detail, and immersive color accuracy. 24-Zone RGB Gaming English Keyboard – Customizable lighting for precision control and immersive gaming experience. Experience next-level gaming with the MSI Vector 16 HX AI. Powered by Intel Core Ultra 9 275HX, RTX 5090 24GB, 32GB DDR5 RAM, and 1TB SSD. The 16” QHD+ 240Hz display delivers ultra-smooth visuals while the RGB keyboard adds full gaming control. Perfect for serious gamers and creators.',
