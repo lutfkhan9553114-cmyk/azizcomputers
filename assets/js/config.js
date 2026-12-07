@@ -156,6 +156,17 @@ const storeConfig = {
     }
   ],
 
+  /* ---- THE NUMBERS BAND (homepage, under "Why choose us") ------------
+     The first four blocks are counted from the catalogue for you (products
+     in stock, brands, emirates, categories). These four are yours: update
+     the numbers as the shop grows. 0 (or false) hides that block. */
+  storeNumbers: {
+    yearsInMarket: 4,        // "4+  Years in the market"
+    piecesSold: 15000,       // "15,000+  Pieces sold"
+    happyCustomers: 5000,    // "5,000+  Satisfied customers"
+    brandPartner: true       // "Trusted  Partner to top brands" (names your 3 biggest brands)
+  },
+
   /* ---- 9. WHY CHOOSE US (homepage strip) ------------------------------ */
   usps: [
     /* {normal} / {urgent} = the delivery times, {free} = freeDeliveryOver (all from section 5) */
@@ -365,7 +376,7 @@ const storeConfig = {
      listing names its parts (false to turn that off). */
   insideLaptops: [
     { id: 'B0DZZWMB2L', theme: 'red' },     // ASUS ROG Strix G16 (2025)
-    { id: 'lap-001', theme: 'blue' },       // Lenovo Legion 5 15IRX10
+    { id: 'B0FP3XNKG7', theme: 'blue' },    // Lenovo Legion 5 15IRX10 (OLED, i7-14700HX, 32 GB)
     { id: 'B0FWCQ2B6J', theme: 'emerald' }  // Dell Alienware 16X Aurora
   ],
   insideOnProductPages: true,

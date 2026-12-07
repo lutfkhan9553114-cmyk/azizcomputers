@@ -115,6 +115,10 @@ var App = (function () {
     whatsapp: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.99 1.37-.53.05-1.02.24-3.44-.72-2.9-1.14-4.73-4.1-4.87-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.09 1-2.38c.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.25.6.83 2.07.9 2.22.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.26 1.63 2.04 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.15.19-.29.39-.24.65-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.7-.18 1.39z"/></svg>',
     truck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h10v9H3zM13 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></svg>',
     shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.2 5 6v5.5c0 4.3 3 7.6 7 9.3 4-1.7 7-5 7-9.3V6z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>',
+    award: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="5.8"/><path d="m8.6 13.7-1.6 7 5-2.6 5 2.6-1.6-7"/><path d="m12 6.2.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.3l2-.3z"/></svg>',
+    box: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.2 20.5 7M12 11.2v10"/><path d="m7.8 4.9 8.5 4.3"/></svg>',
+    users: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.9-3.5 3.3-5.3 6.2-5.3s5.3 1.8 6.2 5.3"/><path d="M15.6 5.4a3.2 3.2 0 0 1 0 6.2M17.4 14.4c1.9.6 3.2 2.3 3.8 5.1"/></svg>',
+    badge: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6Q16.4 1.4 17.9 6.1Q22.6 7.6 20.4 12Q22.6 16.4 17.9 17.9Q16.4 22.6 12 20.4Q7.6 22.6 6.1 17.9Q1.4 16.4 3.6 12Q1.4 7.6 6.1 6.1Q7.6 1.4 12 3.6z"/><path d="m8.7 12.1 2.2 2.2 4.4-4.5" stroke-linecap="round"/></svg>',
     cash: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>',
     tools: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 6.5a3.5 3.5 0 0 0 4.6 4.6l-8 8a2.3 2.3 0 0 1-3.3-3.3z"/><path d="M6 6l3 3"/></svg>',
     check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7"/></svg>',
@@ -1070,24 +1074,107 @@ var App = (function () {
       if (!UI.deliveryTimer) { UI.deliveryTimer = setInterval(tick, 30000); }
     },
 
+    /* The Categories menu. Each category is a coloured icon tile (the same
+       colour as its tile on the homepage), grouped as in config.js. The
+       right-hand side previews the category under the pointer or keyboard
+       focus: its photo, how many products and the lowest price, and its top
+       three picks. Below: the brands with the most products, and the
+       WhatsApp help card. Photos and logos carry data-src and only download
+       when they are first shown (see wireHeader). */
+    megaMenu: function () {
+      if (!categories.length) { return ''; }
+      var tones = ['59,123,255', '139,92,246', '16,185,129', '244,63,94', '245,158,11', '6,182,212'];
+      var miss = ' onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"';
+      function count(n) { return n + (n === 1 ? ' product' : ' products'); }
+      function vtag(u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; }
+
+      var info = categories.map(function (c, i) {
+        var all = products.filter(function (p) { return p.category === c.slug; });
+        var live = all.filter(function (p) { return Catalog.inStock(p) && p.images && p.images.length; });
+        return {
+          c: c, i: i, n: all.length, tone: tones[i % tones.length],
+          from: live.length ? Math.min.apply(null, live.map(function (p) { return Catalog.price(p); })) : 0,
+          /* featured first, then the biggest saving */
+          picks: live.slice().sort(function (x, y) {
+            return ((y.featured ? 1 : 0) - (x.featured ? 1 : 0)) || (Catalog.discountPct(y) - Catalog.discountPct(x));
+          }).slice(0, 3)
+        };
+      });
+
+      var groups = {}, k = 0;
+      info.forEach(function (m) { (groups[m.c.group] = groups[m.c.group] || []).push(m); });
+      var cols = Object.keys(groups).map(function (g) {
+        return '<div class="mega-group"><h3>' + esc(g) + '</h3><ul>' +
+          groups[g].map(function (m) {
+            return '<li><a class="mega-item' + (m.i ? '' : ' is-on') + '" href="shop.html?category=' + encodeURIComponent(m.c.slug) +
+              '" data-mega="' + m.i + '" style="--tc:' + m.tone + ';--i:' + (k++) + '">' +
+              '<span class="mega-ico" aria-hidden="true">' + (icons[m.c.icon] || icons.laptop) + '</span>' +
+              '<span class="mega-txt"><b>' + esc(m.c.name) + '</b><small>' + count(m.n) + '</small></span>' +
+              '<span class="mega-go" aria-hidden="true">' + icons.chevronRight + '</span></a></li>';
+          }).join('') + '</ul></div>';
+      }).join('');
+
+      var slides = info.map(function (m) {
+        var sub = count(m.n) + (m.from ? ' · from ' + money(m.from) : '');
+        return '<div class="mega-slide' + (m.i ? '' : ' is-on') + '" data-slide="' + m.i + '" data-tone="' + m.tone + '" style="--tc:' + m.tone + '">' +
+          '<a class="mega-hero" href="shop.html?category=' + encodeURIComponent(m.c.slug) + '">' +
+            '<img data-src="' + esc(m.c.image || FALLBACK_IMG) + '" alt=""' + miss + '>' +
+            '<span class="mega-hero-cap"><small>' + esc(m.c.group) + '</small><b>' + esc(m.c.name) + '</b>' +
+              '<span>' + esc(sub) + '</span></span>' +
+            '<span class="mega-hero-go" aria-hidden="true">' + icons.chevronRight + '</span>' +
+          '</a>' +
+          (m.picks.length
+            ? '<p class="mega-picks-t">Top picks</p><ul class="mega-picks">' + m.picks.map(function (p, j) {
+                var off = Catalog.discountPct(p);
+                return '<li style="--k:' + j + '"><a href="product.html?p=' + encodeURIComponent(p.slug) + '">' +
+                  '<span class="mega-pick-img"><img data-src="' + esc(p.images[0]) + '" alt=""' + miss + '>' +
+                    (off >= 5 ? '<i>−' + off + '%</i>' : '') + '</span>' +
+                  '<span class="mega-pick-n">' + esc(Promo.shortName(p)) + '</span>' +
+                  '<span class="mega-pick-p">' + esc(money(Catalog.price(p))) + '</span></a></li>';
+              }).join('') + '</ul>'
+            : '<p class="mega-picks-none">More stock is on the way. <a href="' + WhatsApp.enquiry(m.c.name) +
+                '" target="_blank" rel="noopener">Ask us on WhatsApp</a> what we can get for you.</p>') +
+        '</div>';
+      }).join('');
+
+      var top = (typeof brands === 'undefined' ? [] : brands).map(function (b) {
+        return { b: b, n: products.filter(function (p) { return p.brand === b; }).length };
+      }).sort(function (x, y) { return y.n - x.n; }).slice(0, 8);
+      var chips = top.map(function (x, j) {
+        var logo = vtag(typeof brandLogos !== 'undefined' && brandLogos[x.b] || '');
+        var dark = vtag(typeof brandLogosDark !== 'undefined' && brandLogosDark[x.b] || '');
+        var gone = ' onerror="this.onerror=null;this.parentNode.classList.remove(\'has-logo\')"';
+        return '<a class="mega-brand' + (logo ? ' has-logo' : '') + '" href="shop.html?brand=' + encodeURIComponent(x.b) +
+          '" aria-label="' + esc(x.b) + ', ' + count(x.n) + '" style="--i:' + (k + j) + '">' +
+          (logo ? '<img' + (dark ? ' class="logo-l"' : '') + ' data-src="' + esc(logo) + '" alt=""' + gone + '>' : '') +
+          (logo && dark ? '<img class="logo-d" data-src="' + esc(dark) + '" alt=""' + gone + '>' : '') +
+          '<span>' + esc(x.b) + '</span></a>';
+      }).join('');
+
+      return '<div class="mega-fx" aria-hidden="true"><i></i><i></i><i></i></div>' +
+        '<div class="mega-main">' +
+          '<div class="mega-head">' +
+            '<div><span class="mega-k">Shop by category</span>' +
+              '<p class="mega-title">Explore <em>' + products.length + ' products</em> in ' + info.length + (info.length === 1 ? ' category' : ' categories') + '</p></div>' +
+            '<a class="mega-all" href="shop.html">Shop all ' + icons.chevronRight + '</a>' +
+          '</div>' +
+          '<div class="mega-groups">' + cols + '</div>' +
+          (chips ? '<div class="mega-foot"><span class="mega-k">Top brands</span><div class="mega-brands">' + chips + '</div></div>' : '') +
+        '</div>' +
+        '<div class="mega-side">' +
+          '<div class="mega-show">' + slides + '</div>' +
+          '<div class="mega-help">' +
+            '<span class="mega-help-ico" aria-hidden="true">' + icons.whatsapp + '</span>' +
+            '<div><b>Need help choosing?</b><p>Send us your budget and use case. We will put a parts list together for you.</p></div>' +
+            '<a class="mega-help-btn" href="' + WhatsApp.enquiry('a build recommendation') + '" target="_blank" rel="noopener">Ask on WhatsApp ' + icons.chevronRight + '</a>' +
+          '</div>' +
+        '</div>';
+    },
+
     renderHeader: function (active) {
       var host = document.getElementById('site-header');
       if (!host) { return; }
       var a = storeConfig.address;
-
-      var groups = {};
-      categories.forEach(function (c) {
-        (groups[c.group] = groups[c.group] || []).push(c);
-      });
-
-      var megaCols = Object.keys(groups).map(function (g) {
-        return '<div><h3>' + esc(g) + '</h3><ul>' +
-          groups[g].map(function (c) {
-            return '<li><a href="shop.html?category=' + encodeURIComponent(c.slug) + '">' + esc(c.name) +
-              ' <span style="color:var(--ink-3);font-size:11.5px">(' + Catalog.countIn(c.slug) + ')</span></a></li>';
-          }).join('') +
-          '</ul></div>';
-      }).join('');
 
       var mobileCats = categories.map(function (c) {
         return '<a class="mn-sub" href="shop.html?category=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + '</a>';
@@ -1133,14 +1220,8 @@ var App = (function () {
 
           '<nav class="navbar" aria-label="Main"><div class="wrap">' +
             '<div class="has-mega" id="mega-wrap">' +
-              '<button class="nav-link" type="button" id="mega-btn" aria-expanded="false">Categories ' + icons.chevron + '</button>' +
-              '<div class="mega" id="mega-panel">' + megaCols +
-                '<div class="mega-promo">' +
-                  '<h4>Need help choosing?</h4>' +
-                  '<p>Send us your budget and use case. We will put a parts list together for you.</p>' +
-                  '<a class="btn btn-gold btn-sm" href="' + WhatsApp.enquiry('a build recommendation') + '" target="_blank" rel="noopener">Ask on WhatsApp</a>' +
-                '</div>' +
-              '</div>' +
+              '<button class="nav-link" type="button" id="mega-btn" aria-expanded="false" aria-controls="mega-panel">Categories ' + icons.chevron + '</button>' +
+              '<div class="mega" id="mega-panel">' + UI.megaMenu() + '</div>' +
             '</div>' +
             '<a class="nav-link" href="shop.html"' + (active === 'shop' ? ' aria-current="page"' : '') + '>Shop all</a>' +
             '<a class="nav-link" href="shop.html?deals=1"' + (active === 'deals' ? ' aria-current="page"' : '') + '>Deals</a>' +
@@ -1471,15 +1552,83 @@ var App = (function () {
       var mega = document.getElementById('mega-wrap');
       var megaBtn = document.getElementById('mega-btn');
       if (mega && megaBtn) {
-        var closeMega = function () { mega.classList.remove('open'); megaBtn.setAttribute('aria-expanded', 'false'); };
+        var panel = document.getElementById('mega-panel');
+        var megaItems = Array.prototype.slice.call(mega.querySelectorAll('.mega-item'));
+        var megaSlides = Array.prototype.slice.call(mega.querySelectorAll('.mega-slide'));
+        var megaWait = 0;
+        /* photos and logos download the first time they are shown */
+        var megaLoad = function (root) {
+          Array.prototype.forEach.call(root.querySelectorAll('img[data-src]'), function (img) {
+            img.src = img.getAttribute('data-src');
+            img.removeAttribute('data-src');
+          });
+        };
+        /* preview category n: highlight its tile, show its slide and tint
+           the panel's glow with its colour */
+        var megaShow = function (n) {
+          megaItems.forEach(function (it) { it.classList.toggle('is-on', it.getAttribute('data-mega') === n); });
+          megaSlides.forEach(function (s) {
+            var on = s.getAttribute('data-slide') === n;
+            s.classList.toggle('is-on', on);
+            if (on) {
+              megaLoad(s);
+              panel.style.setProperty('--mega-tone', 'rgb(' + s.getAttribute('data-tone') + ')');
+            }
+          });
+        };
+        var openMega = function () {
+          mega.classList.add('open');
+          megaBtn.setAttribute('aria-expanded', 'true');
+          var foot = mega.querySelector('.mega-foot');
+          if (foot) { megaLoad(foot); }
+          var on = mega.querySelector('.mega-slide.is-on');
+          if (on) { megaLoad(on); }
+        };
+        var closeMega = function () {
+          clearTimeout(megaWait);
+          mega.classList.remove('open');
+          megaBtn.setAttribute('aria-expanded', 'false');
+        };
         megaBtn.addEventListener('click', function (e) {
           e.stopPropagation();
-          var open = mega.classList.toggle('open');
-          megaBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          if (mega.classList.contains('open')) { closeMega(); } else { openMega(); }
+        });
+        megaItems.forEach(function (it) {
+          var n = it.getAttribute('data-mega');
+          /* a short pause before switching, so crossing other tiles on the
+             way to the preview does not change it */
+          it.addEventListener('pointerenter', function () {
+            clearTimeout(megaWait);
+            megaWait = setTimeout(function () { megaShow(n); }, 110);
+          });
+          it.addEventListener('pointerleave', function () { clearTimeout(megaWait); });
+          it.addEventListener('focus', function () { clearTimeout(megaWait); megaShow(n); });
         });
         mega.addEventListener('mouseleave', closeMega);
+        mega.addEventListener('focusout', function (e) {
+          if (e.relatedTarget && !mega.contains(e.relatedTarget)) { closeMega(); }
+        });
         document.addEventListener('click', function (e) { if (!mega.contains(e.target)) { closeMega(); } });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMega(); } });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape' || !mega.classList.contains('open')) { return; }
+          var inside = mega.contains(document.activeElement);
+          closeMega();
+          if (inside) { megaBtn.focus(); }
+        });
+        /* arrow keys: Down on the button opens the menu at the first
+           category; Up and Down then step through the categories */
+        mega.addEventListener('keydown', function (e) {
+          if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !megaItems.length) { return; }
+          var at = megaItems.indexOf(document.activeElement);
+          if (document.activeElement === megaBtn && e.key === 'ArrowDown') {
+            e.preventDefault();
+            openMega();
+            megaItems[0].focus();
+          } else if (at > -1) {
+            e.preventDefault();
+            megaItems[(at + (e.key === 'ArrowDown' ? 1 : megaItems.length - 1)) % megaItems.length].focus();
+          }
+        });
       }
 
       var burger = document.getElementById('burger');

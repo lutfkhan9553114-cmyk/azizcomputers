@@ -169,9 +169,30 @@ var Pages = (function () {
         { n: 7, label: 'Emirates we deliver to', sub: 'Normal or 24-hour Urgent', icon: 'truck' },
         { n: categories.length, label: 'Categories', sub: 'Full systems down to cables', icon: 'board' }
       ];
+      /* the shop's own milestones (config.js -> storeNumbers) */
+      var mine = storeConfig.storeNumbers || {};
+      var big = brands.map(function (b) {
+        return { b: b, n: C.all().filter(function (p) { return p.brand === b; }).length };
+      }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.b; });
+      if (mine.yearsInMarket > 0) {
+        stats.push({ n: mine.yearsInMarket, suffix: '+', label: 'Years in the market', sub: 'Trusted by buyers across the UAE', icon: 'award' });
+      }
+      if (mine.piecesSold > 0) {
+        stats.push({ n: mine.piecesSold, suffix: '+', label: 'Pieces sold', sub: 'Laptops, parts and accessories', icon: 'box' });
+      }
+      if (mine.happyCustomers > 0) {
+        stats.push({ n: mine.happyCustomers, suffix: '+', label: 'Satisfied customers', sub: 'Gamers, homes and businesses', icon: 'users' });
+      }
+      if (mine.brandPartner && big.length) {
+        stats.push({ word: 'Trusted', label: 'Partner to top brands',
+          sub: big.slice(0, 3).join(', ') + (big.length > 3 ? ' and more' : ''), icon: 'badge' });
+      }
       host.innerHTML = stats.map(function (s) {
         return '<div class="stat"><span class="stat-ico">' + (icons[s.icon] || icons.check) + '</span>' +
-          '<b data-count="' + s.n + '"' + (s.suffix ? ' data-suffix="' + s.suffix + '"' : '') + '>' + s.n + (s.suffix || '') + '</b>' +
+          (s.word
+            ? '<b class="stat-word">' + esc(s.word) + '</b>'
+            : '<b data-count="' + s.n + '"' + (s.suffix ? ' data-suffix="' + s.suffix + '"' : '') + '>' +
+                Number(s.n).toLocaleString('en-US') + (s.suffix || '') + '</b>') +
           '<span class="stat-l">' + esc(s.label) + '</span><small>' + esc(s.sub) + '</small></div>';
       }).join('');
     })();

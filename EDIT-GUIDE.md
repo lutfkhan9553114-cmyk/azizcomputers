@@ -69,6 +69,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Hero buttons | `index.html` | **hero-actions** |
 | The 3 small boxes (Urgent delivery / Payment / Warranty) | `index.html` | **hero-stats** |
 | Section titles ("Shop by category", "On offer now"…) | `index.html` | the `<h2>` tags |
+| The numbers band (280+ products, 4+ years, 15,000+ sold…) | `assets/js/config.js` | **storeNumbers** — `yearsInMarket`, `piecesSold`, `happyCustomers` are yours to update; `brandPartner: true` shows the "Trusted partner" block with your 3 biggest brands. 0 (or `false`) hides a block. The first four numbers are counted from the catalogue |
 | The 4 selling points (first one: delivery) | `assets/js/config.js` | **usps** — `{free}` and `{cutoff}` in the text are filled in from the delivery settings |
 | Top slideshow slides (picture, title, button, link) | `assets/js/config.js` | **heroCarousel** — copy one `{ ... }` block to add a slide, delete one to remove. `type: 'promo'` slides are designed from your products: they pick live photos, prices and discounts, and fill in numbers like `{maxOff}`, `{count}` and `{from}`. A slide with no matching products hides itself. `type: 'image'` / `'video'` show your own picture or clip |
 | Slide speed | `assets/js/config.js` | **heroCarouselInterval** (milliseconds, 10000 = 10 s) |
@@ -123,6 +124,7 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 ## 5. Categories and brands → `assets/js/config.js` (bottom)
 
 - **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically.
+  In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products.
 - **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products.
 - **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.
 - **brandLogosDark**: a copy of the logo for the dark theme, with white lettering (for example `msi-dark.svg`). Add one when a logo's lettering is black or dark. Brands left out use the same logo in both themes.
