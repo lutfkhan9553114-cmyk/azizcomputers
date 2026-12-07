@@ -587,12 +587,23 @@ p{margin:0;}
   border-top:1px solid #23272E;padding-block:20px 92px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
 }
-.pay-list{display:flex;flex-wrap:wrap;gap:8px;}
+.pay-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
 .pay-badge{
-  display:inline-flex;align-items:center;height:32px;padding:0 11px;
-  border:1px solid #2B2F36;border-radius:var(--radius);
+  display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px 0 6px;
+  border:1px solid #2B2F36;border-radius:12px;
   font-size:11.5px;font-weight:700;color:#C9CED6;background:var(--night-2);
+  transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease;
 }
+.pay-badge:hover{transform:translateY(-2px);border-color:rgba(var(--glow),.5);box-shadow:0 12px 22px -14px rgba(var(--glow),.9);}
+/* a coloured tile for cash and bank transfer */
+.pay-ico{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:#fff;}
+.pay-ico svg{width:16px;height:16px;}
+.pay-ico--cash{background:linear-gradient(135deg,#34D399,#059669);box-shadow:0 6px 12px -6px rgba(5,150,105,.9);}
+.pay-ico--bank{background:linear-gradient(135deg,#60A5FA,#2563EB);box-shadow:0 6px 12px -6px rgba(37,99,235,.9);}
+/* card brands: their mark on a white card, as at a shop till */
+.pay-list .pay-badge--card{padding:0 12px;background:#fff;border-color:#fff;gap:5px;}
+.pay-mark{display:block;flex:none;}
+.pay-mc-t{font:600 11.5px/1 var(--sans);letter-spacing:-.01em;color:#231F20;}
 .copyright{font-size:12.5px;color:#7B828C;}
 
 .whatsapp-fab{
@@ -1633,7 +1644,7 @@ p{margin:0;}
 [data-theme="dark"] .banner img{opacity:.3;}
 [data-theme="dark"] .payments{border-top-color:var(--line);}
 [data-theme="dark"] .socials a{border-color:var(--line);}
-[data-theme="dark"] .pay-badge{border-color:var(--line);background:var(--surface);}
+[data-theme="dark"] .pay-badge:not(.pay-badge--card){border-color:var(--line);background:var(--surface);}
 
 /* stock chips: tinted panels in light, outlined in dark */
 [data-theme="dark"] .chip-stock{background:rgba(63,211,127,.10);border-color:rgba(63,211,127,.35);color:#5FD99A;}

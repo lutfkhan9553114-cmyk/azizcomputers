@@ -102,7 +102,9 @@ const storeConfig = {
     { id: 'tabby',    label: 'Tabby — 4 payments', note: 'Coming soon — gateway not connected yet.', online: true, enabled: false }
   ],
 
-  /* Badges shown in the footer only (visual trust signals) */
+  /* Badges shown in the footer only (visual trust signals). Visa and
+     Mastercard show as their card marks; names with "cash" or "bank" /
+     "transfer" get a matching icon; anything else shows as plain text. */
   paymentBadges: ['Cash on Delivery', 'Visa', 'Mastercard', 'Bank Transfer'],
 
   /* ---- 6. THEMES AND COLOURS ------------------------------------------ */

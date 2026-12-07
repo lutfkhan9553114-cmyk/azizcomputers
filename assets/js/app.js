@@ -1295,8 +1295,22 @@ var App = (function () {
         return '<a href="' + esc(storeConfig.social[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + icons[k] + '</a>';
       }).join('');
 
+      /* footer payment badges (config.js -> paymentBadges): known names get
+         their logo; card brands show as their mark on a white card, the
+         name kept for screen readers */
+      var PAY = {
+        cash: '<span class="pay-ico pay-ico--cash" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span>',
+        bank: '<span class="pay-ico pay-ico--bank" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 12 4.5 20.5 9z"/><path d="M6.5 11.5v5M10 11.5v5M14 11.5v5M17.5 11.5v5M4 19.5h16"/></svg></span>',
+        visa: '<svg class="pay-mark" viewBox="0 0 48 16" width="44" height="15" aria-hidden="true"><text x="1" y="14" textLength="45" lengthAdjust="spacingAndGlyphs" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="16" font-weight="900" font-style="italic" fill="#1A1F71">VISA</text></svg>',
+        mastercard: '<svg class="pay-mark" viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#EB001B"/><circle cx="21" cy="9" r="9" fill="#F79E1B"/><path d="M15 2.29A9 9 0 0 1 15 15.71A9 9 0 0 1 15 2.29z" fill="#FF5F00"/></svg>' +
+          '<span class="pay-mc-t" aria-hidden="true">mastercard</span>'
+      };
       var badges = (storeConfig.paymentBadges || []).map(function (b) {
-        return '<span class="pay-badge">' + esc(b) + '</span>';
+        var n = String(b).toLowerCase();
+        if (/visa/.test(n)) { return '<span class="pay-badge pay-badge--card" title="' + esc(b) + '">' + PAY.visa + '<span class="sr-only">' + esc(b) + '</span></span>'; }
+        if (/master/.test(n)) { return '<span class="pay-badge pay-badge--card" title="' + esc(b) + '">' + PAY.mastercard + '<span class="sr-only">' + esc(b) + '</span></span>'; }
+        var ico = /cash|cod\b/.test(n) ? PAY.cash : /bank|transfer/.test(n) ? PAY.bank : '';
+        return '<span class="pay-badge">' + ico + esc(b) + '</span>';
       }).join('');
 
       host.innerHTML = UI.brandBand() +
