@@ -202,7 +202,7 @@ const storeConfig = {
   heroCarouselInterval: 8000, // ms between automatic slide changes
   /* the "FEATURED THIS WEEK" card beside the big headline: every product
      with featured: true (products.js) takes a turn, this many ms each */
-  heroCardInterval: 30000,    // 30000 = 30 seconds
+  heroCardInterval: 15000,    // 15000 = 15 seconds
   heroCarousel: [
     { type: 'promo', theme: 'violet', kicker: 'GAMING LAPTOPS',
       title: 'Play at *full speed*, take it anywhere',
