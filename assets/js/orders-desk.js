@@ -5,6 +5,10 @@
    transfer ...) hangs on the rail as a docket: New -> Confirmed -> Out for
    delivery -> Delivered. A new order rings a counter bell, shows a desktop
    alert and swings onto the rail. One tap calls or WhatsApps the customer.
+   Sending an order out asks for the courier and tracking number, which the
+   customer then sees on their tracking page (track.html) and in an email.
+   Reviews customers leave after delivery wait under "Reviews" until you
+   approve them for the product page.
 
    It signs in with ADMIN_KEY, the password you set on Render, and reads the
    orders from server.js (apiBase in config.js). README section 5.
@@ -29,9 +33,10 @@
   };
 
   var state = {
-    key: '', orders: [], version: '', channels: null, storage: null,
+    key: '', orders: [], reviews: [], version: '', channels: null, storage: null,
     tab: 'new', find: '', openRef: '', lastOk: 0, failing: 0, slow: false,
-    unseen: {}, rings: 0, first: true
+    unseen: {}, rings: 0, first: true,
+    editCourier: '', drafts: {}, revFilter: 'pending'
   };
   var prefs = read(PREFS) || { sound: true, desktop: false, screen: false };
   var timer = null;
@@ -88,7 +93,27 @@
     var p = o.payment || {};
     return p.paid ? 'Paid by card' : (p.label || '');
   }
-  function isPickup(o) { return o.payment && o.payment.id === 'store'; }
+  function isPickup(o) { return !!(o.payment && o.payment.id === 'store'); }
+  function couriers() { return (storeConfig.couriers || []).filter(function (c) { return c && c.id && c.name; }); }
+  function courierDef(id) { return couriers().filter(function (c) { return c.id === id; })[0] || null; }
+  /* the courier of an order, as the customer sees it: { name, number, url, own } */
+  function courierOf(o) {
+    var c = o.courier;
+    if (!c || !c.id) { return null; }
+    var k = courierDef(c.id);
+    var number = String(c.number || '');
+    var url = /^https:\/\//i.test(c.link || '') ? c.link : '';
+    if (!url && k && k.track) {
+      url = k.track.indexOf('{number}') !== -1 ? (number ? k.track.replace('{number}', encodeURIComponent(number)) : '') : k.track;
+    }
+    return { name: c.name || (k && k.name) || 'Courier', number: number, url: url, own: !!(k && k.own) };
+  }
+  /* the customer's own page for this order: opens without typing anything */
+  function trackLink(o) {
+    return String(storeConfig.siteUrl || '').replace(/\/+$/, '') + '/track.html?o=' + encodeURIComponent(o.ref) +
+      (o.trackKey ? '&k=' + encodeURIComponent(o.trackKey) : '');
+  }
+  function stars(n) { n = Math.max(0, Math.min(5, Math.round(n || 0))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); }
   function stepName(o, s) { return s === 'out' && isPickup(o) ? 'Ready to collect' : NAMES[s]; }
   function nextAction(o) {
     if (o.status === 'new') { return { to: 'confirmed', text: 'Confirm order' }; }
@@ -109,9 +134,16 @@
       return hi + 'Your order ' + o.ref + ' is confirmed' + (isPickup(o) ? '. We will message you when it is ready to collect.' : ' and arrives ' + (o.eta || 'soon') + '.');
     }
     if (o.status === 'out') {
-      return hi + (isPickup(o) ? 'Your order ' + o.ref + ' is ready to collect from our shop in Bur Dubai.' : 'Your order ' + o.ref + ' is on its way to you now.');
+      if (isPickup(o)) { return hi + 'Your order ' + o.ref + ' is ready to collect from our shop in Bur Dubai.'; }
+      var k = courierOf(o);
+      return hi + 'Your order ' + o.ref + ' is on its way to you now' +
+        (k && !k.own ? ' with ' + k.name + (k.number ? '. Tracking number: ' + k.number : '') + '.' : '. Our driver will call you before arriving.') +
+        ' Follow it here: ' + trackLink(o);
     }
-    return hi + 'Thank you for shopping with us! If anything about order ' + o.ref + ' needs help, just reply here.';
+    if (o.status === 'delivered') {
+      return hi + 'Thank you for shopping with us! If you have a minute, tell other shoppers what you think of your order ' + o.ref + ' here: ' + trackLink(o) + '#review';
+    }
+    return hi + 'About your order ' + o.ref + ': ';
   }
 
   var ICON = {
@@ -123,6 +155,9 @@
     monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
     lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4.5l3.5 3.5V16h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
   };
   var LOGO = esc(storeConfig.logo || 'assets/images/logo.png');
@@ -246,6 +281,7 @@
             '<button class="tool" id="t-sound" type="button" aria-pressed="false">' + ICON.bell + 'Sound</button>' +
             '<button class="tool" id="t-desktop" type="button" aria-pressed="false">' + ICON.monitor + 'Desktop alerts</button>' +
             '<button class="tool" id="t-screen" type="button" aria-pressed="false">' + ICON.screen + 'Keep screen on</button>' +
+            '<button class="tool" id="t-revs" type="button" aria-expanded="false" aria-controls="revs">' + ICON.star + 'Reviews<b class="badge" id="rev-badge" hidden></b></button>' +
             '<button class="tool" id="t-setup" type="button" aria-expanded="false" aria-controls="setup"><i class="dot"></i>Alerts</button>' +
             '<button class="tool" id="t-out" type="button">' + ICON.lock + 'Sign out</button>' +
           '</div>' +
@@ -253,6 +289,7 @@
         '<p class="today" id="today"></p>' +
         '<button class="unlock" id="unlock" type="button" hidden>' + ICON.bell + 'Click here once so new orders can ring</button>' +
         '<section class="setup" id="setup" hidden></section>' +
+        '<section class="revs" id="revs" hidden></section>' +
         '<div class="bar">' +
           '<label class="find">' + ICON.search + '<span class="sr-only">Find an order</span>' +
             '<input type="search" id="find" placeholder="Find by name, phone or order number" autocomplete="off"></label>' +
@@ -302,6 +339,12 @@
     state.version = d.version;
     state.channels = d.channels;
     state.storage = d.storage;
+    var pendingBefore = pending().length;
+    state.reviews = d.reviews || [];
+    if (!state.first && pending().length > pendingBefore) {
+      var r = pending()[0];
+      toast('New ' + r.stars + '-star review for ' + r.productName + '. Open Reviews to approve it.');
+    }
     var seen = read(SEEN);
     var known = {};
     (seen || []).forEach(function (r) { known[r] = 1; });
@@ -380,6 +423,7 @@
     renderPast(L.past);
     renderToday();
     renderSetup();
+    renderReviews();
     updateTitle();
     wireDockets();
     if (state.openRef) { fillDrawer(); }
@@ -402,6 +446,7 @@
       '<h3 class="d-who">' + esc(o.name) + '</h3>' +
       '<p class="d-where">' + esc([o.city, o.phone].filter(Boolean).join(', ')) + '</p>' +
       '<ul class="d-lines">' + lines + '</ul>' +
+      courierLine(o) +
       (o.warnings && o.warnings.length ? '<p class="d-warn">' + esc(o.warnings[0]) + '</p>' : '') +
       '<div class="d-sum"><span>' + esc(payName(o)) + '</span><strong>' + esc(money(o, o.total)) + '</strong></div>' +
       '<div class="d-acts">' +
@@ -411,6 +456,14 @@
       '</div>' +
       (next ? '<button class="d-next" type="button" data-to="' + next.to + '">' + esc(next.text) + '</button>' : '') +
       '</article>';
+  }
+
+  /* "Aramex 1234567" under an order that is on its way */
+  function courierLine(o) {
+    if ((o.status !== 'out' && o.status !== 'delivered') || isPickup(o)) { return ''; }
+    var k = courierOf(o);
+    if (!k) { return o.status === 'out' ? '<p class="d-courier is-missing">' + ICON.truck + '<span>No courier recorded</span></p>' : ''; }
+    return '<p class="d-courier">' + ICON.truck + '<b>' + esc(k.name) + '</b>' + (k.number ? '<code>' + esc(k.number) + '</code>' : '') + '</p>';
   }
 
   function renderPast(list) {
@@ -474,6 +527,73 @@
       '<button class="btn btn-brass" type="button" id="test-alert">Send a test alert</button>' +
       '<p class="test-out" id="test-out" role="status"></p>';
     $('#test-alert').addEventListener('click', testAlert);
+  }
+
+  /* ------------------------------------------------------------ reviews */
+
+  function pending() { return state.reviews.filter(function (r) { return r.status === 'pending'; }); }
+
+  function renderReviews() {
+    var box = $('#revs');
+    if (!box) { return; }
+    var waiting = pending().length;
+    var badge = $('#rev-badge');
+    badge.hidden = !waiting;
+    badge.textContent = waiting;
+    var groups = { pending: 'Waiting', approved: 'On the site', hidden: 'Hidden' };
+    var list = state.reviews.filter(function (r) { return r.status === state.revFilter; })
+      .sort(function (a, b) { return (b.edited || b.at) - (a.edited || a.at); }).slice(0, 90);
+    box.innerHTML =
+      '<div class="revs-head"><div><h2>Reviews</h2>' +
+        '<p>Customers rate what they bought once it is delivered. A review shows on the product page after you approve it.</p></div>' +
+        '<div class="rev-tabs" role="tablist">' + Object.keys(groups).map(function (g) {
+          var n = state.reviews.filter(function (r) { return r.status === g; }).length;
+          return '<button type="button" role="tab" data-rf="' + g + '" aria-selected="' + (state.revFilter === g) + '">' + groups[g] + '<em>' + n + '</em></button>';
+        }).join('') + '</div></div>' +
+      (list.length
+        ? '<ul class="rev-list">' + list.map(function (r) {
+            return '<li class="rev" data-rev="' + esc(r.id) + '">' +
+              '<div class="rev-top"><span class="rev-stars" aria-label="' + r.stars + ' out of 5 stars">' + stars(r.stars) + '</span><span class="d-time">' + esc(when(r.edited || r.at)) + '</span></div>' +
+              '<b class="rev-prod">' + esc(r.productName) + '</b>' +
+              (r.text ? '<p class="rev-text">' + esc(r.text) + '</p>' : '<p class="rev-text is-empty">Stars only, no words.</p>') +
+              '<p class="rev-by">' + esc(r.name) + (r.city ? ', ' + esc(r.city) : '') + ' · <button type="button" class="linkish" data-open="' + esc(r.ref) + '">' + esc(r.ref) + '</button></p>' +
+              '<div class="rev-acts">' +
+                (r.status !== 'approved' ? '<button class="btn-line is-go" type="button" data-rs="approved">Approve</button>' : '') +
+                (r.status !== 'hidden' ? '<button class="btn-line" type="button" data-rs="hidden">Hide</button>' : '') +
+                (r.status === 'hidden' ? '<button class="btn-line" type="button" data-rs="pending">Move back to waiting</button>' : '') +
+                (r.status === 'approved' && r.slug ? '<a class="btn-line" href="product.html?p=' + encodeURIComponent(r.slug) + '#reviews" target="_blank" rel="noopener">See it</a>' : '') +
+              '</div></li>';
+          }).join('') + '</ul>'
+        : '<p class="rev-empty">' + (state.revFilter === 'pending' ? 'No reviews waiting. When a customer rates their order it appears here.' :
+            state.revFilter === 'approved' ? 'No reviews on the site yet.' : 'No hidden reviews.') + '</p>');
+
+    $$('[data-rf]', box).forEach(function (b) {
+      b.addEventListener('click', function () { state.revFilter = b.getAttribute('data-rf'); renderReviews(); });
+    });
+    $$('.rev', box).forEach(function (li) {
+      $$('[data-rs]', li).forEach(function (b) {
+        b.addEventListener('click', function () { setReview(li.getAttribute('data-rev'), b.getAttribute('data-rs'), b); });
+      });
+      var open = $('[data-open]', li);
+      if (open) { open.addEventListener('click', function () { openDrawer(open.getAttribute('data-open')); }); }
+    });
+  }
+
+  function setReview(id, status, btn) {
+    var r = state.reviews.filter(function (x) { return x.id === id; })[0];
+    if (!r) { return; }
+    var before = r.status;
+    if (btn) { btn.disabled = true; }
+    r.status = status;
+    renderReviews();
+    call('/api/admin/reviews/' + encodeURIComponent(id), { method: 'POST', body: { status: status } }).then(function () {
+      state.version = '';
+      toast(status === 'approved' ? 'Approved: it now shows on the product page.' : status === 'hidden' ? 'Hidden from the product page.' : 'Moved back to waiting.');
+    }).catch(function (e) {
+      r.status = before;
+      renderReviews();
+      toast('Could not change the review: ' + e.message);
+    });
   }
 
   function testAlert() {
@@ -568,6 +688,12 @@
       box.hidden = !box.hidden;
       this.setAttribute('aria-expanded', String(!box.hidden));
     });
+    $('#t-revs').addEventListener('click', function () {
+      var box = $('#revs');
+      box.hidden = !box.hidden;
+      this.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    });
     $('#t-out').addEventListener('click', signOut);
     $('#tabs').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tab]');
@@ -599,24 +725,36 @@
 
   /* ------------------------------------------------- status changes */
 
-  function setStatus(ref, status, btn) {
+  /* courier: { id, number, name, link } to record who delivers it (sent
+     together with 'out' when an order is handed over) */
+  function setStatus(ref, status, btn, courier) {
     var o = find(ref);
     if (!o) { return; }
     var before = o.status;
+    var beforeCourier = o.courier;
     if (btn) { btn.disabled = true; }
     if (state.unseen[ref]) { delete state.unseen[ref]; updateTitle(); }
-    o.status = status;                       // show it at once; put it back if the server says no
-    o.history = (o.history || []).concat([{ status: status, at: Date.now() }]);
+    var body = {};
+    if (status) {
+      body.status = status;
+      o.status = status;                     // show it at once; put it back if the server says no
+      o.history = (o.history || []).concat([{ status: status, at: Date.now() }]);
+    }
+    if (courier !== undefined) { body.courier = courier; o.courier = courier; }
+    state.editCourier = '';
     render();
-    call('/api/admin/orders/' + encodeURIComponent(ref), { method: 'POST', body: { status: status } }).then(function (d) {
+    call('/api/admin/orders/' + encodeURIComponent(ref), { method: 'POST', body: body }).then(function (d) {
       var i = state.orders.indexOf(o);
       if (i !== -1 && d.order) { state.orders[i] = d.order; }
+      delete state.drafts[ref];
       state.version = '';                     // fetch the full list next time
       render();
-      toast(ref + ': ' + stepName(o, status) + '.');
+      var k = courierOf(d.order || o);
+      toast(ref + ': ' + (status ? stepName(o, status) + (status === 'out' && k && !k.own ? ' with ' + k.name : '') : 'courier saved') + '.' +
+        ((status === 'out' || status === 'delivered') && o.email && state.channels && state.channels.customer ? ' The customer gets an email.' : ''));
     }).catch(function (e) {
-      o.status = before;
-      o.history.pop();
+      if (status) { o.status = before; o.history.pop(); }
+      if (courier !== undefined) { o.courier = beforeCourier; state.editCourier = status ? '' : ref; }
       render();
       toast('Could not change ' + ref + ': ' + e.message);
     });
@@ -631,7 +769,14 @@
     $$('.docket, .past-table tbody tr').forEach(function (el) {
       el.addEventListener('click', function (e) {
         var next = e.target.closest('.d-next');
-        if (next) { e.stopPropagation(); setStatus(el.getAttribute('data-ref'), next.getAttribute('data-to'), next); return; }
+        if (next) {
+          e.stopPropagation();
+          var o = find(el.getAttribute('data-ref'));
+          /* sending out asks who delivers it first */
+          if (o && next.getAttribute('data-to') === 'out' && !isPickup(o)) { openDrawer(o.ref, '#hand-courier'); return; }
+          setStatus(el.getAttribute('data-ref'), next.getAttribute('data-to'), next);
+          return;
+        }
         if (e.target.closest('a')) { return; }
         openDrawer(el.getAttribute('data-ref'));
       });
@@ -644,18 +789,23 @@
   /* --------------------------------------------------------- the drawer */
 
   var lastFocus = null;
-  function openDrawer(ref) {
+  function openDrawer(ref, focusSel) {
     if (!find(ref)) { return; }
     lastFocus = document.activeElement;
     state.openRef = ref;
+    state.editCourier = '';
     fillDrawer();
     $('#scrim').classList.add('is-on');
     var d = $('#drawer');
     d.classList.add('is-on');
-    setTimeout(function () { d.focus(); }, 30);
+    setTimeout(function () {
+      var f = focusSel && $(focusSel);
+      if (f) { f.scrollIntoView({ block: 'center' }); f.focus(); } else { d.focus(); }
+    }, 60);
   }
   function closeDrawer() {
     state.openRef = '';
+    state.editCourier = '';
     $('#scrim').classList.remove('is-on');
     $('#drawer').classList.remove('is-on');
     var back = lastFocus && document.body.contains(lastFocus) ? lastFocus : null;
@@ -663,6 +813,90 @@
       back = $('[data-ref="' + lastFocus.getAttribute('data-ref') + '"]');
     }
     if (back) { back.focus(); }
+  }
+
+  /* --------------------------------------------- courier (in the drawer) */
+
+  /* the order is redrawn when the list changes: keep what was typed */
+  function draft(o) {
+    if (!state.drafts[o.ref]) {
+      var c = o.courier || {};
+      state.drafts[o.ref] = {
+        id: c.id || prefs.lastCourier || (couriers()[0] && couriers()[0].id) || 'other',
+        number: c.number || '', name: c.id === 'other' ? c.name || '' : '', link: c.link || ''
+      };
+    }
+    return state.drafts[o.ref];
+  }
+
+  function courierSection(o) {
+    if (isPickup(o) || (o.status !== 'confirmed' && o.status !== 'out' && o.status !== 'delivered')) { return ''; }
+    var k = courierOf(o);
+    var editing = o.status === 'confirmed' || state.editCourier === o.ref || (o.status === 'out' && !k);
+    if (!editing) {
+      return '<div class="dr-sec"><h3>Courier</h3><div class="k-card">' +
+        '<b>' + esc(k ? k.name : 'No courier recorded') + '</b>' +
+        (k && k.number ? '<code>' + esc(k.number) + '</code>' : '') +
+        (k && k.url ? '<a href="' + esc(k.url) + '" target="_blank" rel="noopener noreferrer">Open ' + esc(k.name) + ' tracking</a>' : '') +
+        '</div><div class="dr-acts"><button class="d-act" type="button" id="k-edit">Change courier</button></div></div>';
+    }
+    var dr = draft(o);
+    var def = courierDef(dr.id);
+    var own = !!(def && def.own);
+    var opts = couriers().map(function (c) {
+      return '<option value="' + esc(c.id) + '"' + (c.id === dr.id ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('') + '<option value="other"' + (dr.id === 'other' ? ' selected' : '') + '>Other courier</option>';
+    var sending = o.status === 'confirmed';
+    return '<div class="dr-sec"><h3>' + (sending ? 'Hand it to a courier' : 'Courier') + '</h3>' +
+      '<form class="hand" id="hand" novalidate>' +
+        '<div><label for="hand-courier">Courier</label><select id="hand-courier">' + opts + '</select></div>' +
+        (dr.id === 'other'
+          ? '<div><label for="hand-name">Courier name</label><input id="hand-name" autocomplete="off" maxlength="60" value="' + esc(dr.name) + '" placeholder="e.g. Quiqup"></div>' : '') +
+        (own ? '' : '<div><label for="hand-number">Tracking number</label><input class="mono" id="hand-number" autocomplete="off" spellcheck="false" maxlength="60" value="' + esc(dr.number) + '" placeholder="From the courier\'s label or app"></div>') +
+        (dr.id === 'other'
+          ? '<div><label for="hand-link">Tracking link <span class="opt">(optional)</span></label><input id="hand-link" type="url" autocomplete="off" maxlength="400" value="' + esc(dr.link) + '" placeholder="https://"></div>' : '') +
+        '<p class="hint">' + (own ? 'Your driver needs no tracking number. ' : '') +
+          'The customer sees ' + (own ? 'this' : 'the courier and tracking number') + ' on their order page' +
+          (o.email && state.channels && state.channels.customer ? (sending ? ', and gets an email as soon as you send it out' : '') : '') + '.</p>' +
+        '<p class="err" id="hand-err" role="alert"></p>' +
+        '<div class="hand-row">' +
+          '<button class="d-next" type="submit" id="hand-go">' + (sending ? 'Send out for delivery' : 'Save courier') + '</button>' +
+          (!sending && k ? '<button class="btn-line" type="button" id="hand-cancel">Cancel</button>' : '') +
+        '</div>' +
+      '</form></div>';
+  }
+
+  function wireCourier(o) {
+    var form = $('#hand');
+    var edit = $('#k-edit');
+    if (edit) { edit.addEventListener('click', function () { state.editCourier = o.ref; fillDrawer(); var s = $('#hand-courier'); if (s) { s.focus(); } }); }
+    if (!form) { return; }
+    var dr = draft(o);
+    ['hand-number', 'hand-name', 'hand-link'].forEach(function (id) {
+      var f = $('#' + id);
+      if (f) { f.addEventListener('input', function () { dr[{ 'hand-number': 'number', 'hand-name': 'name', 'hand-link': 'link' }[id]] = f.value; }); }
+    });
+    $('#hand-courier').addEventListener('change', function () {
+      dr.id = this.value;
+      fillDrawer();
+      var next = $('#hand-name') || $('#hand-number') || $('#hand-go');
+      if (next) { next.focus(); }
+    });
+    var cancel = $('#hand-cancel');
+    if (cancel) { cancel.addEventListener('click', function () { state.editCourier = ''; delete state.drafts[o.ref]; fillDrawer(); }); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var def = courierDef(dr.id);
+      var err = $('#hand-err');
+      var number = String(dr.number || '').trim();
+      if (dr.id === 'other' && !String(dr.name || '').trim()) { err.textContent = 'Type the courier name.'; $('#hand-name').focus(); return; }
+      if (!(def && def.own) && !number) { err.textContent = 'Add the tracking number. It is on the courier\'s label or in their app.'; $('#hand-number').focus(); return; }
+      if (dr.id === 'other' && dr.link && !/^https:\/\//i.test(String(dr.link).trim())) { err.textContent = 'The tracking link must start with https://'; $('#hand-link').focus(); return; }
+      prefs.lastCourier = dr.id;
+      write(PREFS, prefs);
+      var courier = { id: dr.id, number: def && def.own ? '' : number, name: dr.id === 'other' ? String(dr.name).trim() : '', link: dr.id === 'other' ? String(dr.link || '').trim() : '' };
+      setStatus(o.ref, o.status === 'confirmed' ? 'out' : '', $('#hand-go'), courier);
+    });
   }
 
   function fillDrawer() {
@@ -682,6 +916,12 @@
       return ({ email: 'Email to you', whatsapp: 'WhatsApp to you', webhook: 'Slack / Discord' }[k] || k) + ': ' + o.alerts[k];
     }) : [];
     if (o.customerEmail) { alerts.push('Email to the customer: ' + o.customerEmail); }
+    Object.keys(o.mailed || {}).forEach(function (k) {
+      alerts.push('Email to the customer (' + ({ out: 'on its way', ready: 'ready to collect', delivered: 'delivered' }[k] || k) + '): ' + o.mailed[k]);
+    });
+    var handing = o.status === 'confirmed' && !isPickup(o);
+    /* focus stays where it was when the drawer is redrawn */
+    var active = document.activeElement && d.contains(document.activeElement) ? document.activeElement.id : '';
 
     d.innerHTML =
       '<div class="dr-head"><h2 id="dr-title">' + esc(o.ref) + '</h2><span class="d-time">' + esc(fullDate(o.at)) + '</span>' +
@@ -700,7 +940,9 @@
             (wa ? '<a class="d-act d-act--wa" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(waText(o)) + '" target="_blank" rel="noopener">' + ICON.wa + 'WhatsApp</a>' : '') +
             '<a class="d-act" href="' + esc(mapLink(o)) + '" target="_blank" rel="noopener">' + ICON.pin + 'Map</a>' +
             '<button class="d-act" type="button" id="copy-addr">Copy address</button>' +
+            '<button class="d-act" type="button" id="copy-track">' + ICON.link + 'Copy tracking link</button>' +
           '</div></div>' +
+        courierSection(o) +
         '<div class="dr-sec"><h3>Items</h3><ul class="dr-items">' +
           (o.items || []).map(function (it) {
             return '<li>' + (it.image ? '<img src="' + esc(imgSrc(it.image)) + '" alt="" loading="lazy">' : '<span></span>') +
@@ -722,7 +964,7 @@
           (alerts.length ? '<dt>Alerts</dt><dd>' + esc(alerts.join('. ')) + '</dd>' : '') +
         '</dl></div>' +
         '<div class="dr-sec dr-foot">' +
-          (next ? '<button class="d-next" type="button" id="dr-next" data-to="' + next.to + '">' + esc(next.text) + '</button>' : '') +
+          (next && !handing ? '<button class="d-next" type="button" id="dr-next" data-to="' + next.to + '">' + esc(next.text) + '</button>' : '') +
           (o.status === 'cancelled'
             ? '<button class="btn-line" type="button" id="dr-reopen">Reopen order</button>'
             : o.status !== 'delivered' ? '<button class="btn-line is-danger" type="button" id="dr-cancel">Cancel order</button>' : '') +
@@ -734,6 +976,17 @@
       var text = o.name + '\n' + o.phone + '\n' + o.address + ', ' + o.city;
       (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Address copied.'); }, function () { toast('Could not copy. Select the address and copy it.'); });
     });
+    $('#copy-track').addEventListener('click', function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(trackLink(o)) : Promise.reject()).then(function () {
+        toast('Tracking link copied. Paste it to the customer: it opens their order without a login.');
+      }, function () { toast('Could not copy the link.'); });
+    });
+    wireCourier(o);
+    if (active && $('#' + active)) {
+      var a = $('#' + active);
+      a.focus();
+      if (a.setSelectionRange && typeof a.value === 'string' && a.type !== 'url') { try { a.setSelectionRange(a.value.length, a.value.length); } catch (x) { /* ignore */ } }
+    }
     var n = $('#dr-next');
     if (n) { n.addEventListener('click', function () { setStatus(o.ref, n.getAttribute('data-to'), n); }); }
     var c = $('#dr-cancel');

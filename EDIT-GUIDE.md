@@ -56,6 +56,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Payment methods on/off | **paymentMethods** → set `enabled: true` or `false` for each |
 | Payment method wording | same place: `label` and `note` |
 | Logos in footer | **paymentBadges** |
+| Couriers offered on the orders desk when an order goes out | **couriers**. Each has a `name` and a `track` link where `{number}` is replaced by the tracking number (e.g. `'https://www.fedex.com/fedextrack/?trknbr={number}'`). A link without `{number}` just opens the courier's tracking page; the customer's page copies the number for them to paste. `own: true` marks your own driver (no number needed). Keep each `id` once orders use it |
 
 > If you change delivery fees, the free-delivery limit, cut-offs, delivery days or VAT, the website **and** the card payment server both pick it up automatically (the server reads this same file and the rules in `assets/js/delivery.js`). Push the change to GitHub and Render redeploys.
 >

@@ -1206,6 +1206,7 @@ var App = (function () {
           '<div class="topbar-left"><b data-delivery-live>' + esc(UI.deliveryLine()) + '</b><span class="topbar-extra"> · Normal delivery free over ' + money(storeConfig.freeDeliveryOver) + '</span></div>' +
           '<div class="topbar-right">' +
             '<a class="hide-sm" href="tel:' + esc(storeConfig.phoneDial) + '">' + esc(storeConfig.phone) + '</a>' +
+            '<a class="hide-xs" href="track.html">Track your order</a>' +
             '<a class="hide-sm" href="shop.html?saved=1">Saved items</a>' +
             '<a class="hide-xs" href="contact.html">Store &amp; support</a>' +
             (storeConfig.showThemeToggle === false ? '' :
@@ -1267,6 +1268,7 @@ var App = (function () {
             '<a href="shop.html?deals=1">Deals</a>' +
             '<a href="shop.html?new=1">New arrivals</a>' +
             '<a href="shop.html?saved=1">Saved items</a>' +
+            '<a href="track.html">Track your order</a>' +
             '<div class="mn-group">CATEGORIES</div>' + mobileCats +
             '<div class="mn-group">COMPANY</div>' +
             '<a href="about.html">About us</a>' +
@@ -1325,6 +1327,7 @@ var App = (function () {
             '<div><h3>COMPANY</h3><ul>' +
               '<li><a href="about.html">About us</a></li>' +
               '<li><a href="contact.html">Contact</a></li>' +
+              '<li><a href="track.html">Track your order</a></li>' +
               '<li><a href="shop.html?deals=1">Deals</a></li>' +
               '<li><a href="contact.html#form">Business enquiries</a></li>' +
               '<li><a href="contact.html#hours">Opening hours</a></li>' +

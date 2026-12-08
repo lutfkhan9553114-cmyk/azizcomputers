@@ -138,6 +138,31 @@ every deploy, and the free plan after it sleeps). The alerts are not affected. S
 upstash.com → Create database (Redis, free, region near you) → in its REST API section copy
 `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` into Render.
 
+**6. The customer's tracking page** — `https://www.azizcomputers.com/track.html`
+Every order gets a private link to it, in the confirmation email, on the checkout and receipt
+pages, and in the WhatsApp messages the desk writes. Customers without the link type their order
+number and the last 4 digits of their phone (eight wrong tries lock that order's phone check for an
+hour; the link keeps working). The page follows the order live from the desk: received →
+confirmed → on its way → delivered, or ready to collect for shop pickups. It never shows the
+phone, email or street address.
+
+- **Sending out:** on the desk, "Send out for delivery" first asks who delivers it: a courier
+  from the list in `config.js` (`couriers`) with its tracking number, "Our own driver" (no number
+  needed), or "Other courier" with its name and https tracking link. You can change it later in
+  the order's drawer. The tracking page then shows the courier, the number with a Copy button, and
+  "Track with …", which copies the number and opens the courier's own tracking page. The customer
+  also gets an "On its way" email with the same details (pickup orders get "Ready to collect").
+- **Delivered:** the customer gets a "How did we do?" email with five star links. Each opens the
+  tracking page with those stars already picked.
+- **Reviews:** a customer can rate each thing they bought once it is delivered, with optional
+  words and the name to show. You get an email, and the desk's **Reviews** button shows a count.
+  Approve a review and it appears on that product's page (stars under the name and a Reviews tab,
+  also in the product's Google data); Hide keeps it off the site. Until you approve it the customer
+  can still change it; once approved it is locked. A product with no approved reviews shows nothing
+  about reviews.
+
+Reviews are kept the same way as orders: with Upstash (point 5) they survive restarts.
+
 **Check it all:** on the orders desk press **Alerts → Send a test alert**. You get a sample order
 through every channel that is on (the customer email of the test comes to you), and the desk says
 which ones worked. Nothing is saved.

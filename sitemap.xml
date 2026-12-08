@@ -73,6 +73,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.azizcomputers.com/track.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://www.azizcomputers.com/returns.html</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>

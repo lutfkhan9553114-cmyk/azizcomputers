@@ -17,6 +17,12 @@
      UPSTASH_REDIS_REST_TOKEN  restarts (else they live in memory)    optional
      ALLOWED_ORIGINS         extra site origins, comma separated       optional
    README section 5 walks through the order alerts step by step.
+
+   Customers follow their order on track.html (order number + the last 4
+   digits of their phone, or the link in their emails): the stage it is at,
+   the courier and tracking number once it is out, and after delivery they
+   rate what they bought. Reviews show on the product page once the shop
+   approves them on the orders desk.
    ========================================================================== */
 
 require('dotenv').config();
@@ -26,7 +32,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
-const { createOrderStore } = require('./lib/order-store');
+const { createOrderStore, createReviewStore } = require('./lib/order-store');
 const { createNotifier } = require('./lib/notify');
 
 /* ---------------------------------------------- reading products / config */
@@ -204,6 +210,7 @@ function createApp(options) {
       const qty = Number(x[2]);
       const unit = x[3] === undefined ? null : Number(x[3]);
       return {
+        id: p ? String(p.id) : '',
         sku: x[1],
         name: p ? String(p.name) : x[1],
         slug: p ? String(p.slug || '') : '',
@@ -250,8 +257,98 @@ function createApp(options) {
   /* ------------------------------------------------ orders and alerts */
 
   const store = options.store || createOrderStore({ env, fetch: fetchImpl, log });
+  const reviews = options.reviews || createReviewStore({ env, fetch: fetchImpl, log });
   const notifier = createNotifier({ env, fetch: fetchImpl, log, site: () => siteData().config });
   const digits = (s) => String(s || '').replace(/\D/g, '');
+
+  /* the secret in the customer's tracking link (track.html?o=AZ-...&k=...) */
+  const newKey = () => crypto.randomBytes(10).toString('hex');
+  async function keyFor(o) {
+    if (!o.trackKey) {
+      const u = await store.update(o.ref, { trackKey: newKey() });
+      if (u) { o.trackKey = u.trackKey; }
+    }
+    return o.trackKey;
+  }
+
+  /* the catalogue id of an order line (older card orders only kept the SKU) */
+  function itemProductId(it) {
+    if (it && it.id) { return String(it.id); }
+    const { products, bySku } = siteData();
+    const p = (bySku || {})[it && it.sku] || products[it && it.sku];
+    return p ? String(p.id) : '';
+  }
+
+  /* what the customer sees on track.html: no phone, email or street address,
+     so an order number that ends up in a screenshot gives little away */
+  const FLOW = ['new', 'confirmed', 'out', 'delivered'];
+  function publicOrder(o, mine) {
+    const pickup = !!(o.payment && o.payment.id === 'store');
+    const steps = {};
+    (o.history || []).forEach((h) => { if (h && h.status) { steps[h.status] = h.at; } });
+    const reached = FLOW.indexOf(o.status);
+    if (reached !== -1) { FLOW.slice(reached + 1).forEach((s) => { delete steps[s]; }); }   // a reopened order
+    if (!steps.new) { steps.new = o.at; }
+    const p = o.payment || {};
+    return {
+      ref: o.ref, at: o.at, status: o.status, steps,
+      first: String(o.name || '').trim().split(/\s+/)[0] || '', city: o.city || '', pickup,
+      payment: { id: p.id || '', label: p.paid ? 'Card online' : String(p.label || ''), paid: !!p.paid },
+      items: (o.items || []).map((it) => ({
+        id: itemProductId(it), name: String(it.name || it.sku || ''), slug: it.slug || '', image: it.image || '',
+        qty: it.qty, unit: it.unit, total: it.total
+      })),
+      subtotal: o.subtotal, delivery: o.delivery, vat: o.vat, total: o.total, currency: o.currency, speed: o.speed, eta: o.eta || '',
+      courier: (o.status === 'out' || o.status === 'delivered') && !pickup ? notifier.courierOf(o) : null,
+      reviews: mine || {},
+      key: o.trackKey
+    };
+  }
+
+  /* this order's own reviews, by product id */
+  async function reviewsOf(ref) {
+    const out = {};
+    (await reviews.list()).forEach((r) => {
+      if (r.ref === ref) { out[r.product] = { stars: r.stars, text: r.text, name: r.name, status: r.status }; }
+    });
+    return out;
+  }
+
+  /* the courier picked on the orders desk, checked against config.js */
+  function readCourier(c) {
+    if (c === null) { return null; }
+    if (!c || typeof c !== 'object') { throw clientError('Choose a courier.'); }
+    const id = String(c.id || '').trim();
+    const known = (siteData().config.couriers || []).find((x) => x && x.id === id);
+    if (!known && id !== 'other') { throw clientError('Choose a courier.'); }
+    const number = String(c.number || '').trim().replace(/\s+/g, ' ');
+    if (number.length > 60 || (number && !/^[A-Za-z0-9][A-Za-z0-9 ./_-]*$/.test(number))) {
+      throw clientError('The tracking number can only have letters, numbers, spaces and - / . _');
+    }
+    if (!number && !(known && known.own)) { throw clientError('Add the tracking number.'); }
+    const name = id === 'other' ? String(c.name || '').trim().replace(/\s+/g, ' ').slice(0, 60) : String(known.name);
+    if (!name) { throw clientError('Type the courier name.'); }
+    const link = id === 'other' ? String(c.link || '').trim() : '';
+    if (link && (!/^https:\/\/\S+$/i.test(link) || link.length > 400)) { throw clientError('The tracking link must start with https://'); }
+    return { id, name, number, link };
+  }
+
+  /* the email that tells the customer their order moved on: once per step */
+  async function customerUpdate(order, status) {
+    const kind = status === 'delivered' ? 'delivered' : (order.payment && order.payment.id === 'store') ? 'ready' : 'out';
+    if (order.mailed && order.mailed[kind] === 'sent') { return; }
+    const result = await notifier.emailCustomer(order, now(), false, kind);
+    await store.update(order.ref, { mailed: Object.assign({}, order.mailed, { [kind]: result }) });
+  }
+
+  /* a JSON body sent as text/plain (no CORS pre-check) or as JSON */
+  function bodyOf(req) {
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch (e) { throw clientError('Bad request.'); }
+    }
+    return body && typeof body === 'object' ? body : {};
+  }
 
   /* the delivery details as typed at checkout, checked the same way the
      checkout page checks them */
@@ -302,15 +399,15 @@ function createApp(options) {
       items: d.items, subtotal: d.subtotal, delivery: d.delivery, vat: d.vat,
       total: (pi.amount || 0) / 100, currency: String(pi.currency || 'aed').toUpperCase(),
       speed: m.delivery_speed === 'urgent' ? 'urgent' : 'normal', eta: m.delivery_eta || '',
-      stripe: pi.id, warnings: [], history: [{ status: 'new', at: now() }], notified: false
+      stripe: pi.id, warnings: [], history: [{ status: 'new', at: now() }], notified: false, trackKey: newKey()
     };
   }
 
   /* Called by the Stripe webhook AND when the customer lands on the receipt
      page, so a card order is never missed even before the webhook is set up.
      Whichever comes first records it; the other finds it already there. */
-  async function recordCardOrder(pi) {
-    const { added, order } = await store.add(cardOrder(pi));
+  async function recordCardOrder(pi, saved) {
+    const { added, order } = saved || await store.add(cardOrder(pi));
     if (!added && order.notified) { return { configured: 0, ok: 0, duplicate: true }; }
     return announce(order);
   }
@@ -442,11 +539,17 @@ function createApp(options) {
       /* Name, address and items only for the customer who paid: Stripe hands
          their browser the payment's client secret on the way back to the site.
          The payment id alone (which can end up in a shared link) is not enough. */
+      let saved = null;
+      if (pi.status === 'succeeded') {
+        try { saved = await store.add(cardOrder(pi)); } catch (e) { /* the webhook records it instead */ }
+      }
       if (sameSecret(req.query.client_secret, pi.client_secret)) {
         Object.assign(out, orderDetails(pi));
+        /* the key of the customer's tracking page (track.html) */
+        if (saved) { out.track = await keyFor(saved.order); }
       }
       res.json(out);
-      if (pi.status === 'succeeded') { recordCardOrder(pi).catch(() => {}); }
+      if (pi.status === 'succeeded') { recordCardOrder(pi, saved || undefined).catch(() => {}); }
     } catch (err) {
       console.error('verify-payment failed:', err && err.message);
       res.status(502).json({ error: 'Could not confirm the payment.' });
@@ -462,11 +565,7 @@ function createApp(options) {
      still arrives if the customer closes the tab while Render wakes up. */
   app.post('/api/order', limit(8, 10 * 60 * 1000), express.text({ type: 'text/plain', limit: '20kb' }), async (req, res) => {
     try {
-      let body = req.body;
-      if (typeof body === 'string') {
-        try { body = JSON.parse(body); } catch (e) { throw clientError('Bad request.'); }
-      }
-      body = body || {};
+      const body = bodyOf(req);
       const items = Array.isArray(body.items) ? body.items : [];
       if (!items.length || items.length > 50) { throw clientError('Your cart is empty.'); }
       const customer = readCustomer(body.customer);
@@ -486,7 +585,7 @@ function createApp(options) {
       const existing = await store.get(ref);
       if (existing) {
         if (digits(existing.phone) === digits(customer.phone)) {
-          return res.json({ ok: true, ref, total: existing.total, duplicate: true });
+          return res.json({ ok: true, ref, total: existing.total, duplicate: true, track: await keyFor(existing) });
         }
         ref = makeRef();
       }
@@ -501,18 +600,124 @@ function createApp(options) {
         items: q.detail,
         subtotal: q.subtotalFils / 100, delivery: q.deliveryFils / 100, vat: q.vatFils / 100, total: q.totalFils / 100,
         currency: q.currency.toUpperCase(), speed, eta: eta(speed, at),
-        warnings: q.warnings, history: [{ status: 'new', at }], notified: false
+        warnings: q.warnings, history: [{ status: 'new', at }], notified: false, trackKey: newKey()
       });
       const saved = await store.add(order);
       res.json({
         ok: true, ref: saved.order.ref, total: saved.order.total, duplicate: !saved.added,
-        email: !!(saved.order.email && notifier.channels().customer)   // "a confirmation is on its way"
+        email: !!(saved.order.email && notifier.channels().customer),   // "a confirmation is on its way"
+        track: await keyFor(saved.order)                                // opens track.html without typing
       });
       if (saved.added) { announce(saved.order); }
     } catch (err) {
       if (err.client) { return res.status(400).json({ error: err.message }); }
       log.error('order failed:', err && err.message);
       res.status(500).json({ error: 'We could not send your order to the shop.' });
+    }
+  });
+
+  /* ------------------------------------------- the customer's side */
+
+  /* track.html: { ref, key } from the link in the customer's emails, or
+     { ref, phone } typed in (the last 4 digits are enough). Eight wrong
+     phone numbers for one order lock that order's phone check for an hour,
+     so the digits cannot simply be guessed; the link keeps working. */
+  const trackFails = new Map();
+  app.post('/api/track', limit(60, 10 * 60 * 1000), express.text({ type: 'text/plain', limit: '2kb' }), async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const body = bodyOf(req);
+      let ref = String(body.ref || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (/^[A-Z0-9]{4,10}$/.test(ref) && ref.indexOf('AZ') !== 0) { ref = 'AZ-' + ref; }
+      ref = ref.replace(/^AZ(?=[A-Z0-9]{4,10}$)/, 'AZ-');
+      if (!/^AZ-[A-Z0-9]{4,10}$/.test(ref)) { throw clientError('Check the order number. It looks like AZ-1A2B3C.'); }
+      const key = String(body.key || '');
+      const o = await store.get(ref);
+      if (key) {
+        if (!o || !o.trackKey || !sameSecret(key, o.trackKey)) {
+          return res.status(404).json({ error: 'This tracking link no longer works. Enter your order number and phone number instead.', link: true });
+        }
+      } else {
+        const phone = digits(body.phone);
+        if (phone.length < 4) { throw clientError('Enter the last 4 digits of the phone number you ordered with.'); }
+        const t = now();
+        const fails = (trackFails.get(ref) || []).filter((x) => t - x < 3600 * 1000);
+        if (fails.length >= 8) {
+          return res.status(429).json({ error: 'Too many tries for this order. Open the link in your order email, or message us on WhatsApp.' });
+        }
+        if (!o || digits(o.phone).slice(-4) !== phone.slice(-4)) {
+          fails.push(t);
+          if (trackFails.size > 5000) { trackFails.clear(); }
+          trackFails.set(ref, fails);
+          return res.status(404).json({ error: 'We could not find an order with that number and phone number. Check both and try again.' });
+        }
+      }
+      await keyFor(o);
+      res.json({ order: publicOrder(o, await reviewsOf(o.ref)), now: now() });
+    } catch (err) {
+      if (err.client) { return res.status(400).json({ error: err.message }); }
+      log.error('track failed:', err && err.message);
+      res.status(500).json({ error: 'We could not look up your order right now. Please try again.' });
+    }
+  });
+
+  /* a review from track.html once the order is delivered: one per product
+     per order. It waits for the shop to approve it on the orders desk;
+     until then the customer can still change it. */
+  app.post('/api/review', limit(20, 10 * 60 * 1000), express.text({ type: 'text/plain', limit: '8kb' }), async (req, res) => {
+    try {
+      const body = bodyOf(req);
+      const o = await store.get(String(body.ref || ''));
+      if (!o || !o.trackKey || !sameSecret(String(body.key || ''), o.trackKey)) {
+        return res.status(403).json({ error: 'This review link no longer works. Open your order again from your email.' });
+      }
+      if (o.status !== 'delivered') { return res.status(409).json({ error: 'You can review your order once it has been delivered.' }); }
+      const product = String(body.product || '');
+      const item = (o.items || []).find((it) => product && itemProductId(it) === product);
+      if (!item) { throw clientError('That product is not part of this order.'); }
+      const stars = Number(body.stars);
+      if (!(stars >= 1 && stars <= 5 && Math.round(stars) === stars)) { throw clientError('Choose from 1 to 5 stars.'); }
+      const tidy = (s, n) => String(s || '').replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+      const parts = String(o.name || '').trim().split(/\s+/);
+      const name = tidy(body.name, 40).replace(/\n/g, ' ') || (parts[0] + (parts[1] ? ' ' + parts[1][0].toUpperCase() + '.' : ''));
+      const id = o.ref + '~' + product;
+      const before = await reviews.get(id);
+      if (before && before.status === 'approved') {
+        return res.status(409).json({ error: 'Your review is already on the product page. Thank you!' });
+      }
+      const record = {
+        id, ref: o.ref, product, sku: String(item.sku || ''), productName: String(item.name || ''), slug: String(item.slug || ''),
+        stars, text: tidy(body.text, 1000), name, city: String(o.city || '').slice(0, 40),
+        at: before ? before.at : now(), edited: before ? now() : 0, status: 'pending'
+      };
+      if (before) { await reviews.update(id, record); } else { await reviews.add(record); }
+      res.json({ ok: true, review: { stars, text: record.text, name, status: 'pending' } });
+      if (!before) { notifier.notifyReview(record).catch(() => {}); }
+    } catch (err) {
+      if (err.client) { return res.status(400).json({ error: err.message }); }
+      log.error('review failed:', err && err.message);
+      res.status(500).json({ error: 'We could not save your review. Please try again.' });
+    }
+  });
+
+  /* approved reviews of one product, for its product page */
+  app.get('/api/reviews', limit(120, 10 * 60 * 1000), async (req, res) => {
+    try {
+      const product = String(req.query.product || '');
+      const list = (await reviews.list()).filter((r) => r.product === product && r.status === 'approved')
+        .sort((a, b) => b.at - a.at);
+      const count = list.length;
+      const sum = list.reduce((s, r) => s + r.stars, 0);
+      const bars = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      list.forEach((r) => { bars[r.stars]++; });
+      res.setHeader('Cache-Control', 'public, max-age=60');
+      res.json({
+        product, count, average: count ? Math.round(sum / count * 10) / 10 : 0, bars,
+        reviews: list.slice(0, 60).map((r) => ({ stars: r.stars, text: r.text, name: r.name, city: r.city, at: r.at }))
+      });
+    } catch (err) {
+      log.error('reviews failed:', err && err.message);
+      res.status(500).json({ error: 'Could not read the reviews.' });
     }
   });
 
@@ -541,27 +746,64 @@ function createApp(options) {
   }
 
   /* ?v=<version>: "anything new since?" — answered without the list when not */
+  const deskVersion = () => store.version() + '|' + reviews.version();
   app.get('/api/admin/orders', admin, async (req, res) => {
     try {
       await store.list(1);
-      const version = store.version();
+      await reviews.list(1);
+      const version = deskVersion();
       if (req.query.v && String(req.query.v) === version) { return res.json({ same: true, version }); }
-      res.json({ version, orders: await store.list(300), channels: notifier.channels(), storage: store.status(), now: now() });
+      res.json({
+        version, orders: await store.list(300), reviews: await reviews.list(500),
+        channels: notifier.channels(), storage: store.status(), now: now()
+      });
     } catch (err) {
       log.error('orders list failed:', err && err.message);
       res.status(500).json({ error: 'Could not read the orders.' });
     }
   });
 
+  /* { status } moves an order on; { courier: { id, number, name, link } }
+     records who delivers it (both at once when it is sent out). Going out
+     and being delivered each email the customer once. */
   const STATUSES = ['new', 'confirmed', 'out', 'delivered', 'cancelled'];
   app.post('/api/admin/orders/:ref', admin, async (req, res) => {
+    try {
+      const body = req.body || {};
+      const status = body.status === undefined ? '' : String(body.status);
+      if (status && STATUSES.indexOf(status) === -1) { return res.status(400).json({ error: 'Unknown status.' }); }
+      const courier = body.courier === undefined ? undefined : readCourier(body.courier);
+      if (!status && courier === undefined) { return res.status(400).json({ error: 'Nothing to change.' }); }
+      const o = await store.get(String(req.params.ref));
+      if (!o) { return res.status(404).json({ error: 'No such order.' }); }
+      const patch = {};
+      if (courier !== undefined) { patch.courier = courier; }
+      if (status) {
+        patch.status = status;
+        patch.history = (o.history || []).concat([{ status, at: now() }]).slice(-30);
+      }
+      if (!o.trackKey) { patch.trackKey = newKey(); }
+      const moved = status && status !== o.status;
+      const order = await store.update(o.ref, patch);
+      res.json({ order, version: deskVersion() });
+      if (moved && (status === 'out' || status === 'delivered')) {
+        customerUpdate(order, status).catch((e) => log.error('Update email for ' + order.ref + ' failed:', e && e.message));
+      }
+    } catch (err) {
+      if (err.client) { return res.status(400).json({ error: err.message }); }
+      log.error('order change failed:', err && err.message);
+      res.status(500).json({ error: 'Could not change the order.' });
+    }
+  });
+
+  /* approve a review (it shows on the product page), hide it, or put it back */
+  app.post('/api/admin/reviews/:id', admin, async (req, res) => {
     const status = String((req.body && req.body.status) || '');
-    if (STATUSES.indexOf(status) === -1) { return res.status(400).json({ error: 'Unknown status.' }); }
-    const o = await store.get(String(req.params.ref));
-    if (!o) { return res.status(404).json({ error: 'No such order.' }); }
-    const history = (o.history || []).concat([{ status, at: now() }]).slice(-30);
-    const order = await store.update(o.ref, { status, history });
-    res.json({ order, version: store.version() });
+    if (['approved', 'hidden', 'pending'].indexOf(status) === -1) { return res.status(400).json({ error: 'Unknown status.' }); }
+    const r = await reviews.get(String(req.params.id));
+    if (!r) { return res.status(404).json({ error: 'No such review.' }); }
+    const review = await reviews.update(r.id, { status, decided: now() });
+    res.json({ review, version: deskVersion() });
   });
 
   /* "Send a test alert" on the orders desk: a sample order through every

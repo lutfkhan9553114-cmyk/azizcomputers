@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order | Aziz Computers</title>
+<meta name="description" content="See where your Aziz Computers order is right now: confirmed, on its way with the courier and tracking number, or delivered.">
+<meta name="referrer" content="strict-origin">
+<link rel="canonical" href="https://www.azizcomputers.com/track.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Sets the theme before the page paints, so there is no flash of the wrong
+   colours. The full logic lives in assets/js/app.js. */
+(function () {
+  try {
+    var t = localStorage.getItem('aziz.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<script>
+/* Loads this site's own CSS and JS as e.g. app.js?v=t8k2m1. The tag is the
+   time of the last deploy (GitHub Pages stamps it on every file), so each
+   push gets new addresses and Cloudflare and browsers fetch the new files
+   at once instead of serving old cached copies for hours. Add a new
+   script to the loadAssets([...]) list near the end of the page. */
+window.assetV = (function () { var t = Date.parse(document.lastModified); return isNaN(t) ? '' : (t / 1000).toString(36); })();
+window.loadAssets = function (files) {
+  files.forEach(function (f) {
+    var url = f + (window.assetV ? '?v=' + window.assetV : '');
+    document.write(/\.css$/.test(f) ? '<link rel="stylesheet" href="' + url + '">' : '<script src="' + url + '"><\/script>');
+  });
+};
+loadAssets(['assets/css/styles.css', 'assets/css/track.css']);
+</script>
+<noscript><link rel="stylesheet" href="assets/css/styles.css"></noscript>
+<!-- No ads on this page: the address can hold the customer's private order link. -->
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main class="trk" id="trk">
+  <section class="page-head trk-head">
+    <div class="wrap">
+      <div id="trk-top">
+        <h1>Track your order</h1>
+        <p class="lead">Loading…</p>
+      </div>
+      <div class="journey" id="journey" aria-hidden="true"></div>
+    </div>
+  </section>
+  <div class="wrap trk-body" id="trk-body"></div>
+  <noscript><div class="wrap"><p style="padding:24px 0">Tracking needs JavaScript. You can also message us on WhatsApp with your order number.</p></div></noscript>
+</main>
+
+<div id="site-footer"></div>
+
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js', 'assets/js/fx.js', 'assets/js/track.js']);</script>
+</body>
+</html>

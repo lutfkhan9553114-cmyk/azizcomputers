@@ -476,6 +476,108 @@ const fakeStripe = {
     assert.deepStrictEqual(['0501234567', '+971 50 123 4567', '00971501234567', '501234567'].map(waNumber), Array(4).fill('971501234567'));
   });
 
+  console.log('Tracking page, couriers and reviews');
+  const track = (body, from) => fetch(base + '/api/track', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'X-Forwarded-For': from || '10.0.3.1' }, body: JSON.stringify(body) });
+  const review = (body) => fetch(base + '/api/review', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'X-Forwarded-For': '10.0.4.1' }, body: JSON.stringify(body) });
+  const trk = { ref: 'AZ-TRK001', items: [{ id: cheap.id, qty: 1 }], customer: Object.assign({}, customer, { name: 'Sara Khan', phone: '050 765 4321', email: 'trk@example.com' }), payment: 'cod', delivery: 'normal' };
+  let trkKey = '';
+  const toCustomer = (ref) => emails(ref).filter((m) => m.body.to[0] === 'trk@example.com');
+
+  await ok('a new order gets a private tracking link; it shows the order without phone, email or street', async () => {
+    const d = await (await order(trk)).json();
+    assert.strictEqual(d.ref, 'AZ-TRK001');
+    assert(/^[0-9a-f]{20}$/.test(d.track), 'key: ' + d.track);
+    trkKey = d.track;
+    const r = await track({ ref: 'AZ-TRK001', key: trkKey });
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers.get('cache-control'), 'no-store');
+    const raw = await r.text();
+    const o = JSON.parse(raw).order;
+    assert.deepStrictEqual([o.ref, o.status, o.first, o.city, o.courier, o.items[0].id], ['AZ-TRK001', 'new', 'Sara', 'Dubai', null, cheap.id]);
+    ['765 4321', '7654321', 'trk@example.com', 'Building 1', 'Khan'].forEach((s) => assert(raw.indexOf(s) === -1, 'leaks ' + s));
+    await settle();
+    const placed = toCustomer('AZ-TRK001')[0];
+    assert(placed && placed.body.html.indexOf('track.html?o=AZ-TRK001') !== -1, 'the confirmation email links to the tracking page');
+    const bad = await track({ ref: 'AZ-TRK001', key: 'f'.repeat(20) });
+    assert.strictEqual(bad.status, 404);
+    assert.strictEqual((await bad.json()).link, true);
+  });
+  await ok('lookup by order number + last 4 phone digits; 8 wrong tries lock it for an hour, the link still works', async () => {
+    assert.strictEqual((await track({ ref: 'trk001', phone: '4321' }, '10.0.3.2')).status, 200, 'typed without AZ- and in lower case');
+    assert.strictEqual((await track({ ref: 'AZ-TRK001', phone: '12' }, '10.0.3.2')).status, 400);
+    assert.strictEqual((await track({ ref: 'x1', phone: '4321' }, '10.0.3.2')).status, 400);
+    assert.strictEqual((await track({ ref: 'AZ-NONE99', phone: '4321' }, '10.0.3.2')).status, 404);
+    const codes = [];
+    for (let i = 0; i < 8; i++) { codes.push((await track({ ref: 'AZ-TRK001', phone: '000' + i }, '10.0.3.3')).status); }
+    assert.deepStrictEqual(codes, Array(8).fill(404));
+    assert.strictEqual((await track({ ref: 'AZ-TRK001', phone: '4321' }, '10.0.3.4')).status, 429, 'locked, even with the right digits');
+    assert.strictEqual((await track({ ref: 'AZ-TRK001', key: trkKey }, '10.0.3.4')).status, 200);
+    const was = clock;
+    clock += 3600 * 1000 + 1;
+    try { assert.strictEqual((await track({ ref: 'AZ-TRK001', phone: '4321' }, '10.0.3.4')).status, 200, 'open again after an hour'); }
+    finally { clock = was; }
+  });
+  await ok('sending out: the courier is checked, shown on the tracking page and emailed to the customer once', async () => {
+    const send = (body) => desk('/api/admin/orders/AZ-TRK001', { method: 'POST', body: JSON.stringify(body) });
+    assert.strictEqual((await send({ status: 'confirmed' })).status, 200);
+    assert.strictEqual((await send({ status: 'out', courier: { id: 'aramex' } })).status, 400, 'a tracking number is needed');
+    assert.strictEqual((await send({ status: 'out', courier: { id: 'pigeon', number: '1' } })).status, 400, 'unknown courier');
+    assert.strictEqual((await send({ status: 'out', courier: { id: 'aramex', number: '<b>1</b>' } })).status, 400, 'odd characters');
+    assert.strictEqual((await send({ status: 'out', courier: { id: 'other', name: 'Quick Run', number: 'QR1', link: 'http://quick.example' } })).status, 400, 'links must be https');
+    assert.strictEqual((await track({ ref: 'AZ-TRK001', key: trkKey })).status, 200);
+    const r = await send({ status: 'out', courier: { id: 'aramex', number: '44712290315' } });
+    assert.strictEqual(r.status, 200);
+    const saved = (await r.json()).order.courier;
+    assert.deepStrictEqual([saved.id, saved.number], ['aramex', '44712290315']);
+    const o = (await (await track({ ref: 'AZ-TRK001', key: trkKey })).json()).order;
+    assert.strictEqual(o.status, 'out');
+    assert.deepStrictEqual([o.courier.name, o.courier.number, o.courier.own], ['Aramex', '44712290315', false]);
+    assert(o.courier.url.indexOf('44712290315') !== -1, o.courier.url);
+    await settle();
+    await send({ status: 'out' });
+    await settle();
+    const out = toCustomer('AZ-TRK001').filter((m) => /^On its way/.test(m.body.subject));
+    assert.strictEqual(out.length, 1, 'one "on its way" email');
+    assert(out[0].body.html.indexOf('44712290315') !== -1 && out[0].body.html.indexOf('Aramex') !== -1);
+    assert(out[0].body.text.indexOf('44712290315') !== -1);
+    const own = await send({ courier: { id: 'own' } });
+    assert.strictEqual(own.status, 200, 'our own driver needs no number');
+    assert.strictEqual((await (await track({ ref: 'AZ-TRK001', key: trkKey })).json()).order.courier.own, true);
+  });
+  await ok('reviews: only once delivered, checked, editable until approved, then shown on the product page', async () => {
+    const good = { ref: 'AZ-TRK001', key: trkKey, product: cheap.id, stars: 5, text: 'Works great.\n\n\n\nFast delivery.', name: '' };
+    assert.strictEqual((await review(good)).status, 409, 'not delivered yet');
+    assert.strictEqual((await desk('/api/admin/orders/AZ-TRK001', { method: 'POST', body: JSON.stringify({ status: 'delivered' }) })).status, 200);
+    await settle();
+    const done = toCustomer('AZ-TRK001').filter((m) => /^Delivered/.test(m.body.subject));
+    assert.strictEqual(done.length, 1, 'one "delivered" email');
+    assert(/rate=5/.test(done[0].body.html) && /rate=1/.test(done[0].body.html), 'star links in the email');
+    assert.strictEqual((await review(Object.assign({}, good, { key: 'f'.repeat(20) }))).status, 403);
+    assert.strictEqual((await review(Object.assign({}, good, { product: 'not-in-order' }))).status, 400);
+    for (const stars of [0, 6, 2.5, 'x']) { assert.strictEqual((await review(Object.assign({}, good, { stars }))).status, 400, 'stars ' + stars); }
+    const r = await review(good);
+    assert.strictEqual(r.status, 200);
+    assert.deepStrictEqual((await r.json()).review, { stars: 5, text: 'Works great.\n\nFast delivery.', name: 'Sara K.', status: 'pending' });
+    await settle();
+    assert.strictEqual(notifications.filter((n) => n.url === 'https://api.resend.com/emails' && /^⭐ New 5-star review waiting/.test(n.body.subject)).length, 1, 'the shop hears about it');
+    const pub = () => fetch(base + '/api/reviews?product=' + encodeURIComponent(cheap.id)).then((x) => x.json());
+    assert.strictEqual((await pub()).count, 0, 'not shown before it is approved');
+    assert.strictEqual((await review(Object.assign({}, good, { stars: 4, name: 'Sara' }))).status, 200, 'changed while waiting');
+    const list = (await (await desk('/api/admin/orders')).json()).reviews;
+    const mine = list.filter((x) => x.ref === 'AZ-TRK001');
+    assert.deepStrictEqual(mine.map((x) => [x.id, x.stars, x.name, x.status]), [['AZ-TRK001~' + cheap.id, 4, 'Sara', 'pending']]);
+    assert.strictEqual((await desk('/api/admin/reviews/' + encodeURIComponent(mine[0].id), { method: 'POST', body: JSON.stringify({ status: 'shown' }) })).status, 400);
+    assert.strictEqual((await desk('/api/admin/reviews/AZ-NONE~1', { method: 'POST', body: JSON.stringify({ status: 'approved' }) })).status, 404);
+    assert.strictEqual((await fetch(base + '/api/admin/reviews/' + encodeURIComponent(mine[0].id), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"status":"approved"}' })).status, 401);
+    assert.strictEqual((await desk('/api/admin/reviews/' + encodeURIComponent(mine[0].id), { method: 'POST', body: JSON.stringify({ status: 'approved' }) })).status, 200);
+    const shown = await pub();
+    assert.deepStrictEqual([shown.count, shown.average, shown.bars[4]], [1, 4, 1]);
+    assert.deepStrictEqual(Object.keys(shown.reviews[0]).sort(), ['at', 'city', 'name', 'stars', 'text'], 'no order number or contact details');
+    assert.strictEqual((await review(good)).status, 409, 'locked once it is on the site');
+    const o = (await (await track({ ref: 'AZ-TRK001', key: trkKey })).json()).order;
+    assert.deepStrictEqual([o.reviews[cheap.id].stars, o.reviews[cheap.id].status], [4, 'approved']);
+  });
+
   await ok('saved orders survive a restart (Upstash database)', async () => {
     const db = new Map();
     const zset = [];
@@ -507,7 +609,7 @@ const fakeStripe = {
     }
   });
   await ok('site pages are served', async () => {
-    for (const p of ['/index.html', '/checkout.html', '/privacy.html', '/terms.html', '/returns.html', '/assets/js/products.js']) {
+    for (const p of ['/index.html', '/checkout.html', '/privacy.html', '/terms.html', '/returns.html', '/track.html', '/assets/js/track.js', '/assets/css/track.css', '/assets/js/products.js']) {
       assert.strictEqual((await fetch(base + p)).status, 200, p);
     }
   });

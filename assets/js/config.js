@@ -90,6 +90,25 @@ const storeConfig = {
 
   returnWindowDays: 7,
 
+  /* COURIERS — picked on the orders desk when an order is sent out. The
+     customer sees the courier and tracking number on their tracking page
+     (track.html) and in the "on its way" email, with a button to the
+     courier's own tracking page: {number} in "track" is replaced by the
+     tracking number. Where a courier's site cannot take the number in the
+     address, give its tracking page: the button copies the number first,
+     so the customer only has to paste it. "own: true" = your own driver,
+     no tracking number needed. Add, remove or reorder freely; the orders
+     desk also has "Other courier" for anyone not on the list. */
+  couriers: [
+    { id: 'own',          name: 'Our own driver', own: true },
+    { id: 'aramex',       name: 'Aramex',         track: 'https://www.aramex.com/ae/en/track/results?ShipmentNumber={number}' },
+    { id: 'dhl',          name: 'DHL Express',    track: 'https://www.dhl.com/ae-en/home/tracking/tracking-express.html?submit=1&tracking-id={number}' },
+    { id: 'fedex',        name: 'FedEx',          track: 'https://www.fedex.com/fedextrack/?trknbr={number}' },
+    { id: 'ups',          name: 'UPS',            track: 'https://www.ups.com/track?loc=en_AE&tracknum={number}' },
+    { id: 'emiratespost', name: 'Emirates Post',  track: 'https://www.emiratespost.ae/' },
+    { id: 'smsa',         name: 'SMSA Express',   track: 'https://www.smsaexpress.com/' }
+  ],
+
   /* Payment methods shown in the footer and on checkout.
      "online: false" means it is handled manually (COD, bank transfer, etc.)
      "online: true" = paid on the site by card through Stripe (see README). */

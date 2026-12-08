@@ -808,6 +808,7 @@ var Pages = (function () {
         '<div>' +
           '<p class="pdp-brand">' + esc(p.brand) + '</p>' +
           '<h1' + (p.name.length > 90 ? ' class="is-long"' : '') + '>' + esc(p.name) + '</h1>' +
+          '<a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>' +
           '<div class="pdp-meta">' + stockChip +
             '<span class="sku">SKU: ' + esc(p.sku) + '</span>' +
             '<span class="chip">' + esc(C.categoryName(p.category)) + '</span>' +
@@ -847,10 +848,11 @@ var Pages = (function () {
         '</div>' +
       '</div>' +
 
-      '<div class="tabs" role="tablist">' +
+      '<div class="tabs" role="tablist" id="reviews">' +
         '<button role="tab" type="button" data-tab="desc" aria-selected="true">Description</button>' +
         '<button role="tab" type="button" data-tab="specs" aria-selected="false">Specifications</button>' +
         '<button role="tab" type="button" data-tab="delivery" aria-selected="false">Delivery &amp; warranty</button>' +
+        '<button role="tab" type="button" data-tab="reviews" aria-selected="false" hidden>Reviews <em class="tab-n" id="tab-n-reviews"></em></button>' +
       '</div>' +
       '<div class="tabpanel" id="tab-desc"><p>' + esc(p.description || p.shortDescription || '') + '</p>' +
         ((p.tags || []).length ? '<div class="pcard-meta">' + p.tags.map(function (t) {
@@ -864,6 +866,7 @@ var Pages = (function () {
         esc(storeConfig.returnWindowDays) + ' days. Keep the box and accessories for any warranty claim.</p>' +
         '<p>For warranty help, message us on WhatsApp at ' + esc(storeConfig.phone) + ' with your order reference.</p>' +
       '</div>' +
+      '<div class="tabpanel" id="tab-reviews" hidden></div>' +
 
       (inside
         ? '<section class="section section--tight pdp-inside" id="look-inside">' +
@@ -883,6 +886,7 @@ var Pages = (function () {
       recentlyViewedBlock(p.id));
 
     wirePdp();
+    loadReviews(p, showReviews);
 
     if (inside) {
       var mine = (storeConfig.insideLaptops || []).filter(function (it) { return it.id === p.id; })[0];
@@ -1002,6 +1006,141 @@ var Pages = (function () {
         });
       });
     });
+  }
+
+  /* ---- customer reviews ------------------------------------------------
+     Customers rate what they bought from the tracking page once it is
+     delivered; a review shows here after the shop approves it in the Orders
+     desk. Fetched from the order server, kept for 5 minutes per tab. Until a
+     product has a review, nothing about reviews shows. */
+  var revCache = {};
+
+  function loadReviews(p, done) {
+    if (revCache[p.id]) { done(revCache[p.id]); return; }
+    var key = 'aziz.reviews.' + p.id;
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && c.d && Date.now() - c.t < 5 * 60 * 1000) { revCache[p.id] = c.d; done(c.d); return; }
+    } catch (e) { /* private mode */ }
+    if (!window.fetch) { return; }
+    var base = String(storeConfig.apiBase || '').replace(/\/+$/, '');
+    fetch(base + '/api/reviews?product=' + encodeURIComponent(p.id))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || typeof d.count !== 'number') { return; }
+        revCache[p.id] = d;
+        try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { /* full or private */ }
+        done(d);
+      })
+      .catch(function () { /* no reviews shown when the server cannot be reached */ });
+  }
+
+  /* five stars, filled to the nearest tenth: 4.3 fills four and a third */
+  function starRow(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      var fill = Math.max(0, Math.min(1, n - i + 1));
+      out += '<span class="st"><i style="width:' + Math.round(fill * 100) + '%"></i></span>';
+    }
+    return '<span class="stars" aria-hidden="true">' + out + '</span>';
+  }
+
+  function reviewDate(at) {
+    try { return new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' }); }
+    catch (e) { return new Date(at).toDateString(); }
+  }
+
+  function showReviews(d) {
+    var p = pdpState.product;
+    if (!p || !d || !d.count || d.product !== p.id) { return; }
+    var avg = Math.round(d.average * 10) / 10;
+    var words = d.count + ' review' + (d.count === 1 ? '' : 's');
+    var label = avg.toFixed(1) + ' out of 5 stars from ' + words;
+
+    var top = document.getElementById('pdp-rating');
+    if (top) {
+      top.innerHTML = starRow(avg) + '<b>' + avg.toFixed(1) + '</b><span class="rc">' + words + '</span>';
+      top.setAttribute('aria-label', label + '. Read the reviews');
+      top.hidden = false;
+      top.addEventListener('click', function (e) { e.preventDefault(); openReviews(true); });
+    }
+    var n = document.getElementById('tab-n-reviews');
+    if (n) { n.textContent = d.count; }
+    var tab = document.querySelector('[data-tab="reviews"]');
+    if (tab) { tab.hidden = false; }
+
+    var panel = document.getElementById('tab-reviews');
+    if (panel) {
+      var bars = [5, 4, 3, 2, 1].map(function (s) {
+        var k = (d.bars && d.bars[s]) || 0;
+        return '<li><span>' + s + '<span class="sr-only"> stars</span></span><i><b style="width:' + Math.round(k / d.count * 100) + '%"></b></i><span>' + k + '</span></li>';
+      }).join('');
+      var items = (d.reviews || []).map(function (r, i) {
+        return '<li class="rev-item"' + (i >= 6 ? ' hidden' : '') + '>' +
+          '<div class="rev-top"><span role="img" aria-label="' + r.stars + ' out of 5 stars">' + starRow(r.stars) + '</span>' +
+            '<time datetime="' + esc(new Date(r.at).toISOString()) + '">' + esc(reviewDate(r.at)) + '</time></div>' +
+          (r.text ? '<p class="rev-text">' + esc(r.text) + '</p>' : '') +
+          '<p class="rev-by"><span><b>' + esc(r.name || 'A customer') + '</b>' + (r.city ? ', ' + esc(r.city) : '') + '</span>' +
+            '<span class="rev-ok">' + icons.check + 'Bought from us</span></p>' +
+        '</li>';
+      }).join('');
+      panel.innerHTML =
+        '<div class="rev-wrap">' +
+          '<div class="rev-sum">' +
+            '<p class="rev-avg"><b>' + avg.toFixed(1) + '</b><span>out of 5</span></p>' +
+            '<span role="img" aria-label="' + esc(label) + '">' + starRow(avg) + '</span>' +
+            '<p class="rev-count">From ' + words + ' by people who bought it</p>' +
+            '<ul class="rev-bars">' + bars + '</ul>' +
+            '<p class="rev-how">Only customers who bought this from us can review it, once it has been delivered.</p>' +
+          '</div>' +
+          '<div><ol class="rev-items">' + items + '</ol>' +
+            ((d.reviews || []).length > 6 ? '<button class="btn btn-outline btn-sm" type="button" id="rev-more">Show all ' + d.reviews.length + ' reviews</button>' : '') +
+          '</div>' +
+        '</div>';
+      var more = document.getElementById('rev-more');
+      if (more) {
+        more.addEventListener('click', function () {
+          Array.prototype.forEach.call(panel.querySelectorAll('.rev-item[hidden]'), function (li) { li.hidden = false; });
+          more.remove();
+        });
+      }
+    }
+
+    reviewsLd(p, d, avg);
+    if (location.hash === '#reviews') { openReviews(true); }
+  }
+
+  function openReviews(scroll) {
+    var tab = document.querySelector('[data-tab="reviews"]');
+    if (!tab || tab.hidden) { return; }
+    tab.click();
+    if (scroll) {
+      var to = document.getElementById('reviews');
+      var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (to) { to.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); }
+    }
+  }
+
+  /* adds the rating to the product's structured data, for search results */
+  function reviewsLd(p, d, avg) {
+    var tags = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < tags.length; i++) {
+      var obj;
+      try { obj = JSON.parse(tags[i].textContent); } catch (e) { continue; }
+      if (!obj || obj['@type'] !== 'Product') { continue; }
+      obj.aggregateRating = { '@type': 'AggregateRating', ratingValue: avg, reviewCount: d.count, bestRating: 5, worstRating: 1 };
+      obj.review = (d.reviews || []).slice(0, 5).map(function (r) {
+        return {
+          '@type': 'Review',
+          author: { '@type': 'Person', name: r.name || 'Customer' },
+          datePublished: new Date(r.at).toISOString().slice(0, 10),
+          reviewRating: { '@type': 'Rating', ratingValue: r.stars, bestRating: 5, worstRating: 1 },
+          reviewBody: r.text || undefined
+        };
+      });
+      tags[i].textContent = JSON.stringify(obj);
+      return;
+    }
   }
 
   /* the delivery promise on a product page, for an order placed now: both
@@ -1204,7 +1343,7 @@ var Pages = (function () {
           '<div class="order-sync" id="order-sync" role="status" aria-live="polite"></div>' +
           '<div class="note" style="text-align:left;margin:18px 0">If WhatsApp did not open, your browser may have blocked the pop-up. ' +
           '<a href="' + order.url + '" target="_blank" rel="noopener" style="font-weight:700;color:var(--gold-deep)">Open the message manually</a>.</div>' +
-          '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
+          '<div id="order-acts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
             '<a class="btn btn-primary btn-sm" href="shop.html">Continue shopping</a>' +
             '<a class="btn btn-outline btn-sm" href="tel:' + esc(storeConfig.phoneDial) + '">Call the shop</a>' +
           '</div>' +
@@ -1226,6 +1365,17 @@ var Pages = (function () {
      keepalive: no CORS pre-check, and the browser still delivers it if the
      tab is closed while the server (Render's free plan) wakes up. A retry is
      safe: the server recognises the same reference. */
+  /* once the server has the order: a button to its live tracking page
+     (track.html), which also remembers it so the page opens it next time */
+  function offerTracking(ref, key) {
+    var url = 'track.html?o=' + encodeURIComponent(ref) + '&k=' + encodeURIComponent(key);
+    try { localStorage.setItem('aziz.track.last', JSON.stringify({ ref: ref, key: key })); } catch (e) { /* private mode */ }
+    var row = document.getElementById('order-acts');
+    if (row && !document.getElementById('order-track')) {
+      row.insertAdjacentHTML('afterbegin', '<a class="btn btn-gold btn-sm" id="order-track" href="' + url + '">' + icons.truck + ' Track your order</a>');
+    }
+  }
+
   function sendOrderToShop(payload, box) {
     var base = String(storeConfig.apiBase || '').replace(/\/+$/, '');
     var tries = 0;
@@ -1252,6 +1402,7 @@ var Pages = (function () {
         clearTimeout(slow);
         if (x.ok) {
           if (x.d.ref && x.d.ref !== payload.ref) { var el = document.getElementById('order-ref'); if (el) { el.textContent = x.d.ref; } }
+          if (x.d.track) { offerTracking(x.d.ref || payload.ref, x.d.track); }
           show('done', icons.check + '<span><b>The shop has your order.</b> We will call or WhatsApp you to confirm' +
             (x.d.email ? ', and a confirmation is on its way to ' + esc(payload.customer.email) : '') + '.</span>');
           return;

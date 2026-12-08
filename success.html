@@ -213,6 +213,10 @@ loadAssets(['assets/css/styles.css']);
         </a>
 
         <div class="ok-foot">
+          <a class="ok-btn gold" id="ok-track" href="track.html" hidden>
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+            Track your order
+          </a>
           <button class="ok-btn gold" type="button" id="ok-print" hidden>
             <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg>
             Print / save receipt
@@ -366,6 +370,13 @@ var SUCCESS_SETTINGS = {
 
     /* order number, date, payment, total */
     $('ok-ref').textContent = order.ref || '—';
+    /* the live tracking page: courier, tracking number, and a review once delivered */
+    if (order.ref && order.track) {
+      $('ok-track').href = 'track.html?o=' + encodeURIComponent(order.ref) + '&k=' + encodeURIComponent(order.track);
+      $('ok-track').hidden = false;
+      try { localStorage.setItem('aziz.track.last', JSON.stringify({ ref: order.ref, key: order.track })); } catch (e) {}
+      $('ok-print').classList.remove('gold');
+    }
     $('ok-date').textContent = when(order.at);
     $('ok-status').textContent = paid ? 'Card · Paid' : 'Card · Processing';
     $('ok-status').className = paid ? 'ok-paid' : '';

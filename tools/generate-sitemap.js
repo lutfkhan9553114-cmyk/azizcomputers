@@ -33,6 +33,7 @@ add('shop.html?deals=1', '0.7');
 add('shop.html?new=1', '0.7');
 add('about.html', '0.5', 'monthly');
 add('contact.html', '0.7', 'monthly');
+add('track.html', '0.4', 'monthly');
 add('returns.html', '0.3', 'yearly');
 add('privacy.html', '0.3', 'yearly');
 add('terms.html', '0.3', 'yearly');
