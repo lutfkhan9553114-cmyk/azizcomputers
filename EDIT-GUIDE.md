@@ -163,9 +163,13 @@ Not sure where a sentence lives? Search the whole folder for a few of its words 
 |---|---|---|
 | Secret key `sk_live_...` | **Render → your service → Environment** → `STRIPE_SECRET_KEY` | Never put it in a file or GitHub |
 | Public key `pk_live_...` | `assets/js/stripe-integration.js` → **STRIPE_PUBLISHABLE_KEY** | Safe to be public |
-| Backend address | same file → **API_BASE** (currently `https://azizcomputers.onrender.com`) | Change only if you move the server |
+| Backend address | `assets/js/config.js` → **apiBase** (currently `https://azizcomputers.onrender.com`) | Card payments and every other order go here. Change only if you move the server |
 | Order alert secret | Render → Environment → `STRIPE_WEBHOOK_SECRET` (`whsec_...`) | Create it in Stripe → Developers → Webhooks → endpoint `https://azizcomputers.onrender.com/api/stripe-webhook`, event `payment_intent.succeeded` |
-| Email alerts for each order | Render → Environment → `RESEND_API_KEY`, `NOTIFY_EMAIL`, `NOTIFY_FROM` | Free account at resend.com |
+| Email to you for each order | Render → Environment → `RESEND_API_KEY`, `NOTIFY_EMAIL` | Free account at resend.com. README section 5 |
+| Confirmation email to customers | Render → Environment → `NOTIFY_FROM` (`Aziz Computers <orders@azizcomputers.com>`) | Verify your domain in Resend first. `CUSTOMER_EMAILS` = `off` stops them |
+| WhatsApp to your phone for each order | Render → Environment → `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` | Free key from callmebot.com |
+| **Orders desk** password | Render → Environment → `ADMIN_KEY` | Then open `/orders.html` on the site |
+| Keep orders after a restart | Render → Environment → `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free database at upstash.com |
 | Slack/Discord alert | Render → Environment → `NOTIFY_WEBHOOK_URL` | |
 | Extra website addresses allowed | Render → Environment → `ALLOWED_ORIGINS` | Comma separated |
 
@@ -190,7 +194,9 @@ To copy all product pictures that load from other websites into your own folder,
 | My change doesn't show | Did you push to GitHub? Press Ctrl+F5. Wait 2 minutes. If an image you replaced under the same file name still shows the old one, Cloudflare is caching it: give the new image a new file name, or purge it in Cloudflare → Caching → Configuration |
 | Whole site is blank | A comma, quote or bracket was deleted. Undo in the editor (Ctrl+Z), or run `npm test` |
 | Card payment says "could not start" | Render → Logs. Check `STRIPE_SECRET_KEY` is set; the first request after idle can take ~60 s |
-| Paid order but no alert | Webhook not set up (section 8); check Stripe → Webhooks for failed deliveries |
+| An order came but no alert | Orders desk → **Alerts**: is that channel on? Press **Send a test alert** and read what it says. Then Render → Logs |
+| Orders desk says "not switched on" | `ADMIN_KEY` is missing in Render → Environment (10 characters or more) |
+| Orders desk lost older orders | Add the free Upstash database (section 8) so orders survive restarts |
 | Product missing from shop | Its `category` or `brand` name has a typo; `stock` is 0; or a missing comma |
 | Total looks different from server | Delivery fees / free-delivery limit / VAT are only in `config.js` (rules in `delivery.js`) — don't write them in other JavaScript files. After changing them, push so Render gets the same files |
 

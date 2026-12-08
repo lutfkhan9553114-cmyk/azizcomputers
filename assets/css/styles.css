@@ -2621,6 +2621,19 @@ main > .section:nth-of-type(even){
   .banner.bn .bn-img{transform:none;transition:none;}
 }
 
+/* ---- checkout: "the shop has your order" ---------------------------------- */
+.order-sync{display:flex;align-items:flex-start;gap:10px;text-align:left;margin:16px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2);color:var(--ink-2);font-size:14px;line-height:1.5;transition:background-color .35s ease,border-color .35s ease;}
+.order-sync:empty{display:none;}
+.order-sync svg{flex:none;width:20px;height:20px;margin-top:1px;}
+.order-sync b{color:var(--ink);}
+.order-sync.is-done{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.09);}
+.order-sync.is-done svg{color:var(--success);animation:osPop .5s var(--ease) both;}
+.order-sync.is-warn{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1);}
+.order-sync.is-warn svg{color:#16A34A;}
+.order-sync-spin{flex:none;width:18px;height:18px;margin-top:2px;border:2px solid rgba(var(--glow),.25);border-top-color:rgb(var(--glow));border-radius:50%;animation:osSpin .8s linear infinite;}
+@keyframes osSpin{to{transform:rotate(360deg);}}
+@keyframes osPop{from{transform:scale(.4);opacity:0;}}
+
 /* ---- small screens ------------------------------------------------------- */
 @media (max-width:1024px){
   .stats-band .wrap{grid-template-columns:1fr 1fr;}

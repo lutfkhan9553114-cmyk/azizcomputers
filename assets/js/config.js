@@ -135,6 +135,11 @@ const storeConfig = {
 
   /* ---- 7. SITE / SEO --------------------------------------------------- */
   siteUrl: 'https://www.azizcomputers.com',   // used for canonical + OG tags
+
+  /* Where server.js runs (Render). Card payments and every other order are
+     sent here; it alerts you by email / WhatsApp and lists the order on the
+     orders desk (orders.html). Use '' if the site itself is served by server.js. */
+  apiBase: 'https://azizcomputers.onrender.com',
   defaultMetaDescription:
     'Buy laptops, graphics cards, processors, monitors and PC accessories in Dubai. Genuine stock, warranty, delivery to every emirate (Urgent 24-hour option) and cash on delivery.',
 

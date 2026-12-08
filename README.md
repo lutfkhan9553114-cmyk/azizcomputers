@@ -72,23 +72,78 @@ Set these in Render → Environment (or in a local `.env`):
 |---|---|
 | `STRIPE_SECRET_KEY` | `sk_live_...` (required) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` from the webhook you create below (strongly recommended) |
-| `RESEND_API_KEY`, `NOTIFY_EMAIL`, `NOTIFY_FROM` | optional: email yourself every paid order via resend.com |
-| `NOTIFY_WEBHOOK_URL` | optional: Slack / Discord / Zapier incoming-webhook URL for order alerts |
 
-**Set up order alerts (one-time):** Stripe Dashboard → Developers → Webhooks → Add endpoint →
+The alert settings (email, WhatsApp, orders desk) are in section 5.
+
+**Stripe webhook (one-time):** Stripe Dashboard → Developers → Webhooks → Add endpoint →
 URL `https://azizcomputers.onrender.com/api/stripe-webhook`, event `payment_intent.succeeded`.
-Copy the signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`. From then on every paid card
-order — even if the customer closes the tab — is logged and sent to your email / Slack with the
-customer's name, phone, address and items. Without this you only see orders in the Stripe dashboard.
+Copy the signing secret (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`. Then every paid card order
+reaches you even if the customer closes the tab before the receipt page. (Without it, a card order
+is still recorded, but only when the customer lands on the receipt page.)
 
 The publishable key (`pk_live_...`) in `stripe-integration.js` is meant to be public.
 Render's free plan sleeps when idle; the checkout page wakes it automatically, but a paid Render
 plan removes the delay.
 
-## 5. Other orders
+## 5. Order alerts and the orders desk
 
-Cash on delivery, bank transfer, pay at shop and card-on-delivery orders open WhatsApp with the full
-order pre-written (number set by `whatsapp` in `config.js`, the only place it is defined).
+Every order now reaches the server (`apiBase` in `config.js`), whatever the payment method:
+
+- **Card online:** from Stripe (webhook above) and when the customer lands on the receipt page.
+- **Cash on delivery, bank transfer, pay at the shop, card on delivery:** the checkout still opens
+  WhatsApp with the order written out, and also sends the order to the server. So you hear about
+  it even if the customer never presses Send in WhatsApp. The customer sees "The shop has your
+  order" once it arrives.
+
+The server then tells you through every channel you switch on below, emails the customer, and
+puts the order on the **orders desk**. Add each setting in Render → your service → Environment.
+Render restarts by itself after a change.
+
+**1. Email to you (Resend, free up to 100 a day)**
+Sign up at resend.com → API Keys → Create. Set `RESEND_API_KEY` to the key and `NOTIFY_EMAIL` to
+the inbox that should get orders (several: separate with commas). Each order email has the
+customer, the items with photos, the total, and buttons to WhatsApp, call or map the customer.
+Reply to the email to write to the customer directly.
+
+**2. Confirmation email to the customer**
+Resend only sends to other people from your own domain. In Resend → Domains → Add
+`azizcomputers.com`, then add the DNS records it shows in Cloudflare → DNS, and wait until Resend
+says Verified. Then set `NOTIFY_FROM` to `Aziz Computers <orders@azizcomputers.com>`. Customers who
+type an email at checkout get a confirmation with their order number, items, total, how to pay and
+when it arrives; their replies go to the `email` in `config.js`. To switch these off set
+`CUSTOMER_EMAILS` to `off`. (At most 40 an hour, one per address every 5 minutes, so nobody can use
+the order form to send mail to strangers.)
+
+**3. WhatsApp to your phone (CallMeBot, free)**
+Go to callmebot.com → "Free WhatsApp API" and follow their steps: you save their number in your
+phone and send them the activation message from WhatsApp, and they reply with your API key. Set
+`CALLMEBOT_PHONE` to your number with country code (e.g. `+971529135474`) and `CALLMEBOT_APIKEY`
+to the key. Each order then arrives as a WhatsApp message: total, payment, urgent or not, customer,
+area, items and a link to the orders desk. CallMeBot is a free outside service, not WhatsApp
+itself, so a message can sometimes be late; the order's details pass through their server.
+
+**4. The orders desk** — `https://www.azizcomputers.com/orders.html`
+Set `ADMIN_KEY` to a long password only you know (16 or more characters, e.g. four random words).
+Open the page, type it, and keep the page open on the shop computer or tablet (it works on phones
+too; add it to the home screen). It shows every order as a docket on a rail: New → Confirmed →
+Out for delivery → Delivered, with Call, WhatsApp (message already written for that step) and Map
+buttons. A new order rings a counter bell (until someone touches the page), shows a desktop alert
+if you switch **Desktop alerts** on, and **Keep screen on** stops the screen from sleeping. The page
+is not linked anywhere and is hidden from Google; without the key it shows nothing. Ten wrong
+keys from one place lock it for 15 minutes.
+
+**5. Keep orders when the server restarts (Upstash, free)**
+Without this, the desk only lists orders since the server last started (Render restarts it on
+every deploy, and the free plan after it sleeps). The alerts are not affected. Sign up at
+upstash.com → Create database (Redis, free, region near you) → in its REST API section copy
+`UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` into Render.
+
+**Check it all:** on the orders desk press **Alerts → Send a test alert**. You get a sample order
+through every channel that is on (the customer email of the test comes to you), and the desk says
+which ones worked. Nothing is saved.
+
+Slack, Discord or Zapier also work: set `NOTIFY_WEBHOOK_URL` to their incoming-webhook address.
+The WhatsApp number customers write to is `whatsapp` in `config.js`, the only place it is defined.
 
 ## 6. Things you must fill in yourself
 

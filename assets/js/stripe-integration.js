@@ -29,9 +29,10 @@
      as STRIPE_SECRET_KEY on Render — a live pk with a test sk fails. */
   var STRIPE_PUBLISHABLE_KEY = 'pk_test_51Tx5E8GwHv0iFMmrXCTH11X2eoI7tsPneqOeSRKL4OA4J1FQkRdp3g1m2eA1zDTQ8S3kvx6BC0DGbTELNioRmSdh00sMkcma3T';
 
-  /* Where server.js is running. Use '' if the website itself is served by that
-     same server. */
-  var API_BASE = 'https://azizcomputers.onrender.com';
+  /* Where server.js is running: apiBase in config.js. Use '' there if the
+     website itself is served by that same server. */
+  var API_BASE = (typeof storeConfig !== 'undefined' && typeof storeConfig.apiBase === 'string')
+    ? storeConfig.apiBase : 'https://azizcomputers.onrender.com';
 
   var stripe = null;
   var elements = null;

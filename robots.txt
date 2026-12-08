@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /checkout.html
 Disallow: /success.html
+Disallow: /orders.html
 
 Sitemap: https://www.azizcomputers.com/sitemap.xml

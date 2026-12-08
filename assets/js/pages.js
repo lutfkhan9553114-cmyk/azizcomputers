@@ -1180,6 +1180,10 @@ var Pages = (function () {
 
       var paymentInput = form.querySelector('input[name="payment"]:checked');
       var payment = paymentInput ? paymentInput.value : storeConfig.paymentMethods[0].label;
+      var payOption = paymentInput ? paymentInput.closest('.pay-option') : null;
+      var paymentId = payOption ? payOption.getAttribute('data-pay') : storeConfig.paymentMethods[0].id;
+      var items = Cart.detailed().map(function (it) { return { id: it.product.id, qty: it.qty }; });
+      var speed = Cart.speed();
 
       var order = A.WhatsApp.order({
         name: name, phone: phone, email: email,
@@ -1194,9 +1198,10 @@ var Pages = (function () {
         '<div class="panel" style="text-align:center;max-width:620px;margin:40px auto">' +
           '<div style="color:var(--success);margin-bottom:12px">' + icons.check + '</div>' +
           '<h2 style="font-family:var(--display);font-size:26px;font-weight:500">Order sent for confirmation</h2>' +
-          '<p class="panel-sub" style="margin-top:10px">Reference <strong>' + esc(order.ref) + '</strong>. ' +
+          '<p class="panel-sub" style="margin-top:10px">Reference <strong id="order-ref">' + esc(order.ref) + '</strong>. ' +
           'We have opened WhatsApp with your order details — press send there and we will confirm stock, ' +
           'final delivery time and payment.</p>' +
+          '<div class="order-sync" id="order-sync" role="status" aria-live="polite"></div>' +
           '<div class="note" style="text-align:left;margin:18px 0">If WhatsApp did not open, your browser may have blocked the pop-up. ' +
           '<a href="' + order.url + '" target="_blank" rel="noopener" style="font-weight:700;color:var(--gold-deep)">Open the message manually</a>.</div>' +
           '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
@@ -1205,9 +1210,65 @@ var Pages = (function () {
           '</div>' +
         '</div>');
 
+      sendOrderToShop({
+        ref: order.ref, items: items, payment: paymentId, delivery: speed,
+        customer: { name: name, phone: phone, email: email, address: address, city: city, notes: notes }
+      }, document.getElementById('order-sync'));
+
       Cart.clear();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+  }
+
+  /* The order also goes straight to the shop's server, which alerts the shop
+     (email, WhatsApp) and lists it on the orders desk, so it is not lost if
+     the customer never presses Send in WhatsApp. Sent as text/plain with
+     keepalive: no CORS pre-check, and the browser still delivers it if the
+     tab is closed while the server (Render's free plan) wakes up. A retry is
+     safe: the server recognises the same reference. */
+  function sendOrderToShop(payload, box) {
+    var base = String(storeConfig.apiBase || '').replace(/\/+$/, '');
+    var tries = 0;
+    var slow = null;
+    function show(state, html) {
+      if (!box) { return; }
+      box.className = 'order-sync is-' + state;
+      box.innerHTML = html;
+    }
+    function failed() {
+      show('warn', icons.whatsapp + '<span><b>Please press Send in WhatsApp</b> so we get your order — ' +
+        'it could not reach the shop automatically. You can also call us on ' + esc(storeConfig.phone) + '.</span>');
+    }
+    function attempt() {
+      tries++;
+      fetch(base + '/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; });
+      }).then(function (x) {
+        clearTimeout(slow);
+        if (x.ok) {
+          if (x.d.ref && x.d.ref !== payload.ref) { var el = document.getElementById('order-ref'); if (el) { el.textContent = x.d.ref; } }
+          show('done', icons.check + '<span><b>The shop has your order.</b> We will call or WhatsApp you to confirm' +
+            (x.d.email ? ', and a confirmation is on its way to ' + esc(payload.customer.email) : '') + '.</span>');
+          return;
+        }
+        if ((x.status >= 500 || x.status === 429) && tries < 3) { setTimeout(attempt, tries * 5000); return; }
+        failed();
+      }).catch(function () {
+        if (tries < 3) { setTimeout(attempt, tries * 5000); } else { clearTimeout(slow); failed(); }
+      });
+    }
+    show('sending', '<i class="order-sync-spin" aria-hidden="true"></i><span>Sending your order to the shop…</span>');
+    slow = setTimeout(function () {
+      if (box && box.classList.contains('is-sending')) {
+        box.querySelector('span').textContent = 'Sending your order to the shop… the server is waking up, this can take up to a minute.';
+      }
+    }, 6000);
+    attempt();
   }
 
   /* =======================================================================

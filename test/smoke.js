@@ -5,6 +5,8 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { createApp, readConst, readDelivery } = require('../server.js');
+const { createOrderStore } = require('../lib/order-store.js');
+const { waNumber } = require('../lib/notify.js');
 
 const root = path.join(__dirname, '..');
 let passed = 0;
@@ -157,11 +159,25 @@ const fakeStripe = {
 
   console.log('Server');
   let clock = uae(12, 10);   // the server's "now": Saturday 10 AM, Urgent offered
+  /* every alert the server sends (email, WhatsApp, Slack) lands here */
   const notifications = [];
-  const fakeFetch = async (url, opts) => { notifications.push({ url, body: JSON.parse(opts.body) }); return { ok: true, status: 200 }; };
+  const fakeFetch = async (url, opts) => {
+    notifications.push({ url, body: opts && opts.body ? JSON.parse(opts.body) : null });
+    return { ok: true, status: 200, json: async () => ({ id: 'x' }), text: async () => 'Message queued' };
+  };
+  const HOOK = 'https://hooks.example/test';
+  const hooks = (ref) => notifications.filter((n) => n.url === HOOK && n.body.text.indexOf(ref) !== -1);
+  const whatsapps = (ref) => notifications.filter((n) => n.url.indexOf('api.callmebot.com') !== -1 && decodeURIComponent(n.url).indexOf(ref) !== -1);
+  const emails = (ref) => notifications.filter((n) => n.url === 'https://api.resend.com/emails' && n.body.subject.indexOf(ref) !== -1);
+  const settle = () => new Promise((r) => setTimeout(r, 60));   // alerts go out just after the answer
+  const ADMIN = 'desk-key-12345';
   const app = createApp({
     stripe: fakeStripe, rootDir: root, log: quiet, fetch: fakeFetch, now: () => clock,
-    env: { STRIPE_WEBHOOK_SECRET: 'whsec_test', NOTIFY_WEBHOOK_URL: 'https://hooks.example/test', NODE_ENV: 'test' }
+    env: {
+      STRIPE_WEBHOOK_SECRET: 'whsec_test', NOTIFY_WEBHOOK_URL: HOOK, NODE_ENV: 'test',
+      RESEND_API_KEY: 're_test', NOTIFY_EMAIL: 'shop@example.com', NOTIFY_FROM: 'Aziz Computers <orders@azizcomputers.com>',
+      CALLMEBOT_PHONE: '+971 50 000 0000', CALLMEBOT_APIKEY: '123456', ADMIN_KEY: ADMIN
+    }
   });
   const server = await new Promise((r) => { const s = app.listen(0, () => r(s)); });
   const base = 'http://127.0.0.1:' + server.address().port;
@@ -319,10 +335,13 @@ const fakeStripe = {
       metadata: { ref: 'AZ-ABC123', name: 'Ali', phone: '0501112222', address: 'Tower 1', city: 'Dubai', items: 'SKU1 x2', vat: '25.00', subtotal: '500.00', delivery: '0.00' } } } };
     const r = await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' });
     assert.strictEqual(r.status, 200);
-    assert.strictEqual(notifications.length, 1);
-    assert(/AZ-ABC123/.test(notifications[0].body.text) && /0501112222/.test(notifications[0].body.text) && /525\.00 AED/.test(notifications[0].body.text));
+    assert.strictEqual(hooks('AZ-ABC123').length, 1);
+    const text = hooks('AZ-ABC123')[0].body.text;
+    assert(/0501112222/.test(text) && /525\.00 AED/.test(text) && /NEW PAID ORDER/.test(text), text);
+    assert.strictEqual(whatsapps('AZ-ABC123').length, 1, 'WhatsApp alert');
     await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' });
-    assert.strictEqual(notifications.length, 1, 'a retried event must not notify twice');
+    await post('/api/stripe-webhook', Object.assign({}, event, { id: 'evt_1b' }), { 'stripe-signature': 'good-signature' });
+    assert.strictEqual(hooks('AZ-ABC123').length, 1, 'a retried event must not notify twice');
   });
   await ok('webhook: an Urgent order is flagged in the notification', async () => {
     const event = { id: 'evt_2', type: 'payment_intent.succeeded', data: { object: {
@@ -330,11 +349,160 @@ const fakeStripe = {
       metadata: { ref: 'AZ-URG001', name: 'Sara', phone: '0503334444', address: 'Villa 2', city: 'Sharjah', items: 'SKU1 x1', vat: '30.00', subtotal: '500.00', delivery: '50.00',
         delivery_speed: 'urgent', delivery_eta: 'Saturday 12 Dec (same day)' } } } };
     assert.strictEqual((await post('/api/stripe-webhook', event, { 'stripe-signature': 'good-signature' })).status, 200);
-    assert(/DELIVERY: URGENT — must arrive Saturday 12 Dec \(same day\)/.test(notifications[1].body.text), notifications[1].body.text);
+    const text = hooks('AZ-URG001')[0].body.text;
+    assert(/DELIVERY: URGENT — must arrive Saturday 12 Dec \(same day\)/.test(text), text);
+    assert(/URGENT/.test(decodeURIComponent(whatsapps('AZ-URG001')[0].url)));
+    assert(/^⚡ URGENT/.test(emails('AZ-URG001')[0].body.subject));
+  });
+
+  console.log('Orders and alerts');
+  /* each test order from its own address, so the 8-per-10-minutes limit
+     (tested below) does not get in the way */
+  let ip = 10;
+  const order = (body) => fetch(base + '/api/order', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'X-Forwarded-For': '10.0.0.' + (ip++) }, body: JSON.stringify(body) });
+  const desk = (p, opts) => fetch(base + p, Object.assign({}, opts, { headers: Object.assign({ Authorization: 'Bearer ' + ADMIN, 'Content-Type': 'application/json' }, opts && opts.headers) }));
+  const cash = { ref: 'AZ-CASH01', items: [{ id: cheap.id, qty: 2 }], customer: Object.assign({}, customer, { email: 'cash@example.com' }), payment: 'cod', delivery: 'normal' };
+
+  await ok('cash order: priced by the server, saved, and the shop is alerted by email, WhatsApp and Slack', async () => {
+    const r = await order(Object.assign({}, cash, { items: [{ id: cheap.id, qty: 2, price: 1 }] }));   // a price from the browser is ignored
+    const d = await r.json();
+    assert.strictEqual(r.status, 200, JSON.stringify(d));
+    assert.deepStrictEqual([d.ok, d.ref, d.duplicate], [true, 'AZ-CASH01', false]);
+    const goods = Math.round(priceOf(cheap) * 100) * 2;
+    const delivery = goods >= config.freeDeliveryOver * 100 ? 0 : config.deliveryFee * 100;
+    assert.strictEqual(d.total, (goods + delivery + Math.round((goods + delivery) * config.vatRate)) / 100);
+    await settle();
+    assert.strictEqual(hooks('AZ-CASH01').length, 1);
+    assert(/NEW ORDER AZ-CASH01 — CASH ON DELIVERY \(not paid yet\)/.test(hooks('AZ-CASH01')[0].body.text));
+    const wa = decodeURIComponent(whatsapps('AZ-CASH01')[0].url);
+    assert(/phone=\+971500000000/.test(wa) && /apikey=123456/.test(wa) && wa.indexOf(cheap.name.slice(0, 40)) !== -1, wa);
+    const mails = emails('AZ-CASH01');
+    const shop = mails.find((m) => m.body.to[0] === 'shop@example.com');
+    const cust = mails.find((m) => m.body.to[0] === 'cash@example.com');
+    assert(shop && cust, 'one email to the shop and one to the customer');
+    assert.strictEqual(shop.body.reply_to, 'cash@example.com', 'the shop can reply straight to the customer');
+    assert.strictEqual(cust.body.reply_to, config.email);
+    assert.strictEqual(cust.body.from, 'Aziz Computers <orders@azizcomputers.com>');
+    assert(cust.body.html.indexOf('AZ-CASH01') !== -1 && cust.body.html.indexOf('Pay the driver in cash') !== -1);
+    assert(cust.body.html.indexOf('<script') === -1);
+  });
+  await ok('the same order sent twice (a retry) is saved and announced once', async () => {
+    const d = await (await order(cash)).json();
+    assert.deepStrictEqual([d.ref, d.duplicate], ['AZ-CASH01', true]);
+    await settle();
+    assert.strictEqual(hooks('AZ-CASH01').length, 1);
+  });
+  await ok('a reference already used by another customer gets a new one', async () => {
+    const d = await (await order(Object.assign({}, cash, { customer: Object.assign({}, cash.customer, { phone: '0559998877' }) }))).json();
+    assert(/^AZ-[A-Z0-9]{6}$/.test(d.ref) && d.ref !== 'AZ-CASH01', d.ref);
+  });
+  await ok('card, unknown or switched-off payment methods, bad details and empty carts are refused', async () => {
+    for (const payment of ['card', 'tabby', 'bitcoin', '']) {
+      assert.strictEqual((await order(Object.assign({}, cash, { ref: 'AZ-BAD001', payment }))).status, 400, payment);
+    }
+    assert.strictEqual((await order(Object.assign({}, cash, { ref: 'AZ-BAD002', customer: { name: 'x' } }))).status, 400);
+    assert.strictEqual((await order(Object.assign({}, cash, { ref: 'AZ-BAD003', items: [] }))).status, 400);
+    assert.strictEqual((await order(Object.assign({}, cash, { ref: 'AZ-BAD004', items: [{ id: 'nope', qty: 1 }] }))).status, 400);
+    assert.strictEqual((await fetch(base + '/api/order', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'X-Forwarded-For': '10.0.1.1' }, body: '{nope' })).status, 400);
+  });
+  await ok('one address can send at most 8 orders in 10 minutes', async () => {
+    const codes = [];
+    for (let i = 0; i < 9; i++) {
+      codes.push((await fetch(base + '/api/order', { method: 'POST', headers: { 'Content-Type': 'text/plain', 'X-Forwarded-For': '10.0.2.1' }, body: '{}' })).status);
+    }
+    assert.deepStrictEqual(codes, Array(8).fill(400).concat([429]));
+  });
+  await ok('an out-of-stock item is still recorded, with a warning for the shop', async () => {
+    const oos = products.find((p) => p.stock <= 0);
+    if (!oos) { return; }
+    const d = await (await order(Object.assign({}, cash, { ref: 'AZ-OOS001', payment: 'transfer', items: [{ id: oos.id, qty: 1 }] }))).json();
+    assert.strictEqual(d.ref, 'AZ-OOS001');
+    await settle();
+    assert(/CHECK: .*out of stock/.test(hooks('AZ-OOS001')[0].body.text));
+  });
+  await ok('a card payment reaching the receipt page is recorded even without the webhook', async () => {
+    retrieveMeta = { ref: 'AZ-CARD77', name: 'Mona', phone: '0507770000', email: 'mona@example.com', address: 'Marina Tower 5', city: 'Dubai', items: (cheap.sku || cheap.id) + ' x1 @ ' + priceOf(cheap).toFixed(2) };
+    try {
+      await fetch(base + '/api/verify-payment?payment_intent=pi_card77');
+      await settle();
+      await fetch(base + '/api/verify-payment?payment_intent=pi_card77');
+      await settle();
+    } finally { retrieveMeta = null; }
+    assert.strictEqual(hooks('AZ-CARD77').length, 1);
+    const cust = emails('AZ-CARD77').find((m) => m.body.to[0] === 'mona@example.com');
+    assert(cust && /^Payment received/.test(cust.body.subject), 'customer receipt email');
+  });
+
+  await ok('orders desk: needs the right key', async () => {
+    assert.strictEqual((await fetch(base + '/api/admin/orders')).status, 401);
+    assert.strictEqual((await fetch(base + '/api/admin/orders', { headers: { Authorization: 'Bearer wrong-key-1234' } })).status, 401);
+    const r = await desk('/api/admin/orders');
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers.get('cache-control'), 'no-store');
+  });
+  await ok('orders desk: lists every order newest first, with the alert channels', async () => {
+    const d = await (await desk('/api/admin/orders')).json();
+    const refs = d.orders.map((o) => o.ref);
+    ['AZ-CASH01', 'AZ-CARD77', 'AZ-ABC123', 'AZ-URG001'].forEach((r) => assert(refs.indexOf(r) !== -1, r + ' missing'));
+    const cashOrder = d.orders.find((o) => o.ref === 'AZ-CASH01');
+    assert.deepStrictEqual([cashOrder.status, cashOrder.payment.id, cashOrder.payment.paid, cashOrder.notified], ['new', 'cod', false, true]);
+    assert.strictEqual(cashOrder.items[0].name, cheap.name);
+    assert.strictEqual(d.orders.find((o) => o.ref === 'AZ-CARD77').payment.paid, true);
+    assert.deepStrictEqual(d.channels, { email: true, whatsapp: true, webhook: true, customer: true });
+    assert.strictEqual(d.storage.saved, false);
+    const same = await (await desk('/api/admin/orders?v=' + encodeURIComponent(d.version))).json();
+    assert.deepStrictEqual(same, { same: true, version: d.version });
+  });
+  await ok('orders desk: status changes are kept with their time', async () => {
+    const before = (await (await desk('/api/admin/orders')).json()).version;
+    const r = await desk('/api/admin/orders/AZ-CASH01', { method: 'POST', body: JSON.stringify({ status: 'confirmed' }) });
+    const d = await r.json();
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(d.order.status, 'confirmed');
+    assert.deepStrictEqual(d.order.history.map((h) => h.status), ['new', 'confirmed']);
+    assert.notStrictEqual(d.version, before, 'the desk sees the change');
+    assert.strictEqual((await desk('/api/admin/orders/AZ-CASH01', { method: 'POST', body: JSON.stringify({ status: 'lost' }) })).status, 400);
+    assert.strictEqual((await desk('/api/admin/orders/AZ-NONE00', { method: 'POST', body: JSON.stringify({ status: 'confirmed' }) })).status, 404);
+  });
+  await ok('orders desk: "send a test alert" goes through every channel and saves nothing', async () => {
+    const before = (await (await desk('/api/admin/orders')).json()).orders.length;
+    const d = await (await desk('/api/admin/test-alert', { method: 'POST', body: '{}' })).json();
+    assert.deepStrictEqual(d.results, { email: 'sent', whatsapp: 'sent', webhook: 'sent', customer: 'sent' });
+    const sample = emails('Test order').length ? null : notifications.filter((n) => n.url === 'https://api.resend.com/emails').slice(-1)[0];
+    assert(sample && sample.body.to[0] === 'shop@example.com', 'the customer email of the test goes to the shop');
+    assert.strictEqual((await (await desk('/api/admin/orders')).json()).orders.length, before);
+  });
+  await ok('WhatsApp numbers are written the way WhatsApp wants them', () => {
+    assert.deepStrictEqual(['0501234567', '+971 50 123 4567', '00971501234567', '501234567'].map(waNumber), Array(4).fill('971501234567'));
+  });
+
+  await ok('saved orders survive a restart (Upstash database)', async () => {
+    const db = new Map();
+    const zset = [];
+    const upstash = async (url, opts) => {
+      const [cmd, ...a] = JSON.parse(opts.body);
+      let result = null;
+      if (cmd === 'SET') { if (a[2] === 'NX' && db.has(a[0])) { result = null; } else { db.set(a[0], a[1]); result = 'OK'; } }
+      if (cmd === 'GET') { result = db.has(a[0]) ? db.get(a[0]) : null; }
+      if (cmd === 'MGET') { result = a.map((k) => (db.has(k) ? db.get(k) : null)); }
+      if (cmd === 'ZADD') { zset.push([a[0], a[1], a[2]]); result = 1; }
+      if (cmd === 'ZREVRANGE') { result = zset.slice().sort((x, y) => y[1] - x[1]).map((z) => z[2]).slice(a[1], a[2] + 1); }
+      return { ok: true, status: 200, json: async () => ({ result }) };
+    };
+    const env = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS_REST_TOKEN: 't' };
+    const one = createOrderStore({ env, fetch: upstash, log: quiet });
+    assert((await one.add({ ref: 'AZ-KEEP01', at: 1, phone: '1' })).added);
+    assert((await one.add({ ref: 'AZ-KEEP02', at: 2, phone: '2' })).added);
+    await one.update('AZ-KEEP01', { status: 'delivered' });
+    const two = createOrderStore({ env, fetch: upstash, log: quiet });   // after a restart
+    assert.deepStrictEqual((await two.list()).map((o) => o.ref), ['AZ-KEEP02', 'AZ-KEEP01']);
+    assert.strictEqual((await two.get('AZ-KEEP01')).status, 'delivered');
+    assert.strictEqual((await two.add({ ref: 'AZ-KEEP02', at: 2 })).added, false);
+    assert(two.status().saved);
   });
 
   await ok('private files are not served', async () => {
-    for (const p of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/.env', '/.git/config', '/test/smoke.js', '/tools/generate-sitemap.js']) {
+    for (const p of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/.env', '/.git/config', '/test/smoke.js', '/tools/generate-sitemap.js', '/lib/notify.js', '/lib/order-store.js']) {
       assert.strictEqual((await fetch(base + p)).status, 404, p);
     }
   });
@@ -350,6 +518,14 @@ const fakeStripe = {
   await ok('webhook without STRIPE_WEBHOOK_SECRET answers 503', async () => {
     const r = await fetch('http://127.0.0.1:' + s2.address().port + '/api/stripe-webhook', { method: 'POST', body: '{}' });
     assert.strictEqual(r.status, 503);
+  });
+  await ok('without ADMIN_KEY the orders desk is switched off; orders are still taken', async () => {
+    const b2 = 'http://127.0.0.1:' + s2.address().port;
+    const r = await fetch(b2 + '/api/admin/orders', { headers: { Authorization: 'Bearer anything-at-all' } });
+    assert.strictEqual(r.status, 503);
+    assert((await r.json()).setup);
+    const o = await fetch(b2 + '/api/order', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(cash) });
+    assert.strictEqual(o.status, 200);
   });
   s2.close();
 
