@@ -66,6 +66,8 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 
 | Change | File | Search for |
 |---|---|---|
+| The welcome screen, the laptop wall and the 3D box at the very top | `assets/js/config.js` | **showroom** — `enabled: false` removes all three; `intro: false` skips only the welcome screen (it shows once per visit and never to visitors who turned on "reduce motion"); `brands` is the column order on the wall; `showcase` is the product id of the laptop that comes out of the box; `title` and `text` are the words on the left of the wall (`{count}` and `{brands}` are filled in) |
+| Which laptops stand on the wall | `assets/js/products.js` | **shelf: true** on a laptop (or tick **Wall** in the Product Importer). Up to 3 per brand; a brand with none ticked has no column. Then run `npm run shelf-photos` to make the cut-out pictures |
 | Big headline "Components you can hold…" and paragraph | `index.html` | **hero-eyebrow** (about line 44–46) |
 | Hero buttons | `index.html` | **hero-actions** |
 | The 3 small boxes (Urgent delivery / Payment / Warranty) | `index.html` | **hero-stats** |
@@ -112,6 +114,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **sku** | Your stock code, unique |
 | **featured** | `true` shows it in "Picked by our counter staff" (8 shown) |
 | **newProduct** | `true` shows it in "Just landed" (keep to a few) |
+| **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. After ticking, run `npm run shelf-photos` |
 | **tags** | Search words |
 
 Daily jobs:

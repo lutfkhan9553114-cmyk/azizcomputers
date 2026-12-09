@@ -61,6 +61,7 @@ Edit `assets/js/products.js`. Copy an existing block and change it:
 - `stock: 0` shows "Out of stock" and blocks buying. **Stock is not reduced automatically when someone buys** — update the number yourself.
 - Categories and brands with no products are hidden automatically.
 - After changing products, run `npm run sitemap` and commit `sitemap.xml`.
+- `shelf: true` puts a laptop on the laptop wall at the top of the homepage (laptops only, 3 per brand). Then run `npm run shelf-photos`: it downloads the laptop's first photo, removes the white background and saves `assets/images/shelf/<id>.webp`. It needs Python with Pillow and numpy (`pip install pillow numpy`). Until the cut-out exists, the wall shows the normal photo.
 
 `npm test` will tell you if something is wrong (duplicate ids, sale price higher than price, unknown brand, missing image...).
 

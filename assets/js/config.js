@@ -420,6 +420,34 @@ const storeConfig = {
   ],
   insideOnProductPages: true,
 
+  /* ---- 14b. THE SHOWROOM AT THE TOP OF THE HOMEPAGE -------------------
+     First visit in a browser session: a welcome screen with the crest and
+     the name, then the view flies through the "A" onto the laptop wall.
+     The wall moves sideways as the visitor scrolls down: one column per
+     brand, three aluminium shelves each, then the 3D showcase where the
+     laptop below comes out of its box and comes apart.
+
+     Which laptops stand on the wall: tick them in products.js with
+       shelf: true,
+     (or the "Wall" tick in the Product Importer). Up to 3 per brand, in
+     the order they appear in products.js; a sold-out laptop leaves the
+     wall by itself, and a brand with none ticked has no column. After
+     ticking a new one, make its see-through photo:  npm run shelf-photos
+       enabled    false hides the whole showroom (welcome screen included)
+       intro      false skips the welcome screen
+       brands     the column order (other ticked brands follow at the end)
+       showcase   the product id of the laptop in the 3D showcase
+       title, text  the words on the left of the wall; {count} and
+                  {brands} become the number of laptops and brands */
+  showroom: {
+    enabled: true,
+    intro: true,
+    brands: ['Asus', 'MSI', 'Lenovo', 'HP', 'Dell', 'Acer', 'Razer'],
+    showcase: 'B0F8HLG93M',            // ASUS ROG Strix G18 (G815LW)
+    title: 'Welcome to the store.',
+    text: 'Walk along our laptop wall: {count} machines from {brands} brands, picked at the counter and in stock in Bur Dubai today.'
+  },
+
   /* ---- 15. ADS ON THE OTHER PAGES --------------------------------------
      Designed strips built from your products, like the ones on the homepage
      (same options as section 13: theme, kicker, title, subtitle, cta, href,

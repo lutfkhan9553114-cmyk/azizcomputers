@@ -46,6 +46,7 @@ const products = [
       'Compatible Devices': 'External displays, mice, keyboards, storage devices, printers, and other accessories that use USB, HDMI, Thunderbolt, Ethernet, or Bluetooth connections.',
       'Model': 'G815LW-G18.U95080'
     },
+    shelf: true,
     stock: 10,
     sku: 'G815LW-G18.U95080',
     featured: true,
@@ -91,6 +92,7 @@ const products = [
       'Memory Storage Capacity': '1 TB',
       'Model': '9S7-15M352-619'
     },
+    shelf: true,
     stock: 10,
     sku: '9S7-15M352-619',
     featured: true,
@@ -316,6 +318,7 @@ const products = [
       'Graphics Ram Type': 'Shared',
       'Model': 'FA808UH-RS74'
     },
+    shelf: true,
     stock: 10,
     sku: 'FA808UH-RS74',
     featured: false,
@@ -361,6 +364,7 @@ const products = [
       'Compatible Devices': 'Keyboards, mice, storage devices, external displays with USB, Wi-Fi or Bluetooth connections',
       'Model': 'G615JMR-AS74'
     },
+    shelf: true,
     stock: 10,
     sku: 'G615JMR-AS74',
     featured: true,
@@ -405,6 +409,7 @@ const products = [
       'Compatible Devices': 'External displays, mice, keyboards, storage devices, printers, and other accessories via USB, HDMI, Bluetooth, or Wi-Fi',
       'Item Dimensions L x W x Thickness': '23.5L x 36W x 2Th centimeters'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0GSKRVSD6',
     featured: false,
@@ -450,6 +455,7 @@ const products = [
       'Operating System Family': 'Windows',
       'Model': '14-KP0023DX'
     },
+    shelf: true,
     stock: 10,
     sku: '14-KP0023DX',
     featured: true,
@@ -495,6 +501,7 @@ const products = [
       'Graphics Ram Type': 'DDR SDRAM',
       'Model': 'B0FWCQ2B6J'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0FWCQ2B6J',
     featured: true,
@@ -584,6 +591,7 @@ const products = [
       'Warranty Description': '1 Year Seller Warranty',
       'UPC': '197961927917'
     },
+    shelf: true,
     stock: 10,
     sku: '9R181AA#ABB',
     featured: true,
@@ -674,6 +682,7 @@ const products = [
       'Camera Description': 'Front',
       'Model': 'LDB14250-7487BLU-PUS'
     },
+    shelf: true,
     stock: 10,
     sku: 'LDB14250-7487BLU-PUS',
     featured: true,
@@ -809,6 +818,7 @@ const products = [
       'Graphics Ram Type': 'GDDR7',
       'Model': 'Alienware 16 Aurora AC16250'
     },
+    shelf: true,
     stock: 10,
     sku: 'Alienware 16 Aurora AC16250',
     featured: false,
@@ -973,6 +983,7 @@ const products = [
       'Graphics': 'RTX 5060 8GB',
       'Warranty': '1 Year'
     },
+    shelf: true,
     stock: 10,
     sku: '9S7-15QL42-223',
     featured: false,
@@ -999,6 +1010,7 @@ const products = [
       'Graphics': 'RTX 5060 8GB',
       'Warranty': '1 Year'
     },
+    shelf: true,
     stock: 10,
     sku: '83KY001PAX',
     featured: true,
@@ -1051,6 +1063,7 @@ const products = [
       'Graphics': 'RTX 4070 8GB',
       'Warranty': '1 Year'
     },
+    shelf: true,
     stock: 5,
     sku: '9S7-15FK15-254',
     featured: false,
@@ -4703,6 +4716,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Lenovo'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0DQ4CRXDQ',
     featured: false,
@@ -4772,6 +4786,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Acer'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0H68M6SC4',
     featured: false,
@@ -5255,6 +5270,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0FH53F8JJ',
     featured: false,
@@ -5807,6 +5823,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Lenovo'
     },
+    shelf: true,
     stock: 10,
     sku: 'B0FJ2THY4X',
     featured: false,

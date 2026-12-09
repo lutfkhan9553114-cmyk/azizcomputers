@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node test/smoke.js",
-    "sitemap": "node tools/generate-sitemap.js"
+    "sitemap": "node tools/generate-sitemap.js",
+    "shelf-photos": "python -P tools/shelf-photos.py"
   },
   "dependencies": {
     "cors": "^2.8.6",

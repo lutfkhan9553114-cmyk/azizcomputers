@@ -74,6 +74,52 @@ const fakeStripe = {
       .forEach((i) => assert(fs.existsSync(path.join(root, i)), 'missing ' + i));
   });
 
+  console.log('Showroom (laptop wall and 3D showcase on the homepage)');
+  const wall = products.filter((p) => p.shelf);
+  await ok('only laptops are ticked for the wall, at most 3 in stock per brand', () => {
+    const notLaptops = wall.filter((p) => p.category !== 'laptops').map((p) => p.id);
+    assert.deepStrictEqual(notLaptops, [], 'shelf: true on a product that is not a laptop');
+    const perBrand = {};
+    wall.filter((p) => p.stock !== 0).forEach((p) => { perBrand[p.brand] = (perBrand[p.brand] || 0) + 1; });
+    const over = Object.keys(perBrand).filter((b) => perBrand[b] > 3).map((b) => b + ': ' + perBrand[b]);
+    assert.deepStrictEqual(over, [], 'a brand column holds 3 laptops; untick the extra ones');
+  });
+  await ok('every wall laptop has its cut-out photo (npm run shelf-photos makes them)', () => {
+    const missing = wall.filter((p) => !fs.existsSync(path.join(root, 'assets/images/shelf', p.id + '.webp'))).map((p) => p.id);
+    assert.deepStrictEqual(missing, []);
+  });
+  await ok('the 3D showcase laptop is in the catalogue and is a laptop', () => {
+    const id = config.showroom && config.showroom.showcase;
+    const p = products.find((x) => x.id === id);
+    assert(p, 'storeConfig.showroom.showcase = ' + id + ' is not a product id');
+    assert.strictEqual(p.category, 'laptops');
+  });
+  await ok('three.js is kept in the site and the 3D file imports only that copy', () => {
+    const src = fs.readFileSync(path.join(root, 'assets/js/showroom-3d.js'), 'utf8');
+    const froms = (src.match(/from\s+'([^']+)'/g) || []).map((m) => m.replace(/^from\s+'|'$/g, ''));
+    assert(froms.length > 0, 'no import found');
+    froms.forEach((f) => {
+      assert(f.startsWith('.'), 'bare import "' + f + '" needs a build step this site does not have');
+      assert(fs.existsSync(path.join(root, 'assets/js', f)), 'missing ' + f);
+    });
+    assert(fs.existsSync(path.join(root, 'assets/vendor/three/LICENSE')), 'three.js licence file is missing');
+  });
+  await ok('every three.js part the 3D file uses is in the trimmed three.js copy', () => {
+    const src = fs.readFileSync(path.join(root, 'assets/js/showroom-3d.js'), 'utf8');
+    const lib = fs.readFileSync(path.join(root, 'assets/vendor/three/three-r187.min.js'), 'utf8');
+    const tail = lib.slice(lib.lastIndexOf('export{'));
+    const have = new Set((tail.match(/ as ([A-Za-z0-9_]+)/g) || []).map((m) => m.slice(4)));
+    const used = new Set((src.match(/THREE\.([A-Za-z0-9_]+)/g) || []).map((m) => m.slice(6)));
+    (src.match(/const \{([^}]+)\} = THREE/) || ['', ''])[1].split(',').map((s) => s.trim()).filter(Boolean).forEach((n) => used.add(n));
+    const missing = [...used].filter((n) => !have.has(n));
+    assert.deepStrictEqual(missing, [], 'rebuild assets/vendor/three (see its README)');
+  });
+  await ok('the homepage loads the showroom files', () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const calls = (html.match(/loadAssets\(\[[^\]]*\]\)/g) || []).join(' ');
+    ['assets/css/showroom.css', 'assets/js/showroom.js'].forEach((f) => assert(calls.includes("'" + f + "'"), f));
+  });
+
   console.log('Pages');
   const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html') && !f.startsWith('__'));
   await ok('every page loads its own CSS/JS with a deploy tag (so a push is never stuck behind a cache)', () => {
@@ -99,6 +145,7 @@ const fakeStripe = {
     assert(/^[a-z0-9]+$/.test(v), 'tag: ' + v);
     assert.deepStrictEqual(written, [
       '<link rel="stylesheet" href="assets/css/styles.css?v=' + v + '">',
+      '<link rel="stylesheet" href="assets/css/showroom.css?v=' + v + '">',
       '<script src="assets/js/config.js?v=' + v + '"></script>',
       '<script src="assets/js/app.js?v=' + v + '"></script>'
     ]);
