@@ -403,11 +403,34 @@ function createApp(options) {
     };
   }
 
+  /* A card order gets its number once it is paid (not when the payment
+     starts), so declined cards use none; the same payment always gets the
+     same number. A payment saved before numbers were counted keeps its own. */
+  async function cardOrderFor(pi) {
+    const o = cardOrder(pi);
+    const before = await store.get(o.ref);
+    if (before && before.stripe === pi.id) { return o; }
+    o.ref = await store.refFor('pi:' + pi.id, () => o.ref);
+    return o;
+  }
+  async function saveCardOrder(pi) {
+    const saved = await store.add(await cardOrderFor(pi));
+    const m = pi.metadata || {};
+    /* the payment in the Stripe dashboard shows the same number (best effort) */
+    if (saved.added && saved.order.ref !== m.ref && stripe.paymentIntents && typeof stripe.paymentIntents.update === 'function') {
+      Promise.resolve().then(() => stripe.paymentIntents.update(pi.id, {
+        description: 'Order ' + saved.order.ref + (m.name ? ' — ' + clip(m.name, 60) : ''),
+        metadata: { ref: saved.order.ref }
+      })).catch((e) => log.error('Could not put the order number on ' + pi.id + ':', e && e.message));
+    }
+    return saved;
+  }
+
   /* Called by the Stripe webhook AND when the customer lands on the receipt
      page, so a card order is never missed even before the webhook is set up.
      Whichever comes first records it; the other finds it already there. */
   async function recordCardOrder(pi, saved) {
-    const { added, order } = saved || await store.add(cardOrder(pi));
+    const { added, order } = saved || await saveCardOrder(pi);
     if (!added && order.notified) { return { configured: 0, ok: 0, duplicate: true }; }
     return announce(order);
   }
@@ -541,8 +564,9 @@ function createApp(options) {
          The payment id alone (which can end up in a shared link) is not enough. */
       let saved = null;
       if (pi.status === 'succeeded') {
-        try { saved = await store.add(cardOrder(pi)); } catch (e) { /* the webhook records it instead */ }
+        try { saved = await saveCardOrder(pi); } catch (e) { /* the webhook records it instead */ }
       }
+      if (saved) { out.ref = saved.order.ref; }   // its counted number (AZ-AX…)
       if (sameSecret(req.query.client_secret, pi.client_secret)) {
         Object.assign(out, orderDetails(pi));
         /* the key of the customer's tracking page (track.html) */
@@ -579,16 +603,21 @@ function createApp(options) {
         q.warnings.push('Urgent delivery was chosen but is not offered right now');
       }
 
-      /* keep the reference the customer saw in WhatsApp; a repeat of the
-         same order (a retry) is recognised, a clash with another gets a new one */
-      let ref = /^AZ-[A-Z0-9]{4,10}$/.test(String(body.ref || '')) ? String(body.ref) : makeRef();
-      const existing = await store.get(ref);
-      if (existing) {
-        if (digits(existing.phone) === digits(customer.phone)) {
-          return res.json({ ok: true, ref, total: existing.total, duplicate: true, track: await keyFor(existing) });
-        }
-        ref = makeRef();
+      /* The order number: counted (AZ-AX001 …) when the database is on,
+         random otherwise (lib/order-store.js refFor). The checkout sends a
+         request id (rid) that stays the same when it retries, so a retry gets
+         the same number and is recognised as a repeat; a checkout page cached
+         from before sends its own number instead, which names it the same way. */
+      const rid = /^[A-Za-z0-9_-]{8,40}$/.test(String(body.rid || '')) ? String(body.rid) : '';
+      const sent = /^AZ-[A-Z0-9]{4,10}$/.test(String(body.ref || '')) ? String(body.ref) : '';
+      let ref = await store.refFor(rid ? 'rid:' + rid : (sent ? 'ref:' + sent : null), () => sent || makeRef());
+      let existing = await store.get(ref);
+      if (existing && digits(existing.phone) === digits(customer.phone)) {
+        return res.json({ ok: true, ref, total: existing.total, duplicate: true, track: await keyFor(existing) });
       }
+      /* the number is another customer's order: take the next one */
+      for (let tries = 0; existing && tries < 3; tries++) { ref = await store.refFor(null, makeRef); existing = await store.get(ref); }
+      if (existing) { ref = makeRef(); }
       const at = now();
       const order = Object.assign({
         ref, at, status: 'new', source: 'checkout',
@@ -628,9 +657,10 @@ function createApp(options) {
     try {
       const body = bodyOf(req);
       let ref = String(body.ref || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      ref = ref.replace(/^(?:AZ-?)?AX(\d{1,2})$/, (all, n) => 'AX' + n.padStart(3, '0'));   // "AX1" = AZ-AX001
       if (/^[A-Z0-9]{4,10}$/.test(ref) && ref.indexOf('AZ') !== 0) { ref = 'AZ-' + ref; }
       ref = ref.replace(/^AZ(?=[A-Z0-9]{4,10}$)/, 'AZ-');
-      if (!/^AZ-[A-Z0-9]{4,10}$/.test(ref)) { throw clientError('Check the order number. It looks like AZ-1A2B3C.'); }
+      if (!/^AZ-[A-Z0-9]{4,10}$/.test(ref)) { throw clientError('Check the order number. It looks like AZ-AX001.'); }
       const key = String(body.key || '');
       const o = await store.get(ref);
       if (key) {

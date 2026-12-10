@@ -135,15 +135,49 @@ var Showroom = (function () {
     '</div>';
   }).join(''));
 
-  /* a laptop without a cut-out photo yet stands on a small lit plinth */
+  /* A laptop without a saved cut-out (npm run shelf-photos): its product photo is cut out here, in the
+     browser (cutout.js), so it stands on the shelf like the others. Only when the photo can't be read
+     (its host refuses) or has no plain white background does it stand on a small lit plinth. */
+  function plinth(img, photo) {
+    img.parentNode.classList.add('is-photo');
+    img.parentNode.style.removeProperty('--img');
+    img.src = photo;
+  }
+  function cutOut(img, photo) {
+    var pic = new Image();
+    pic.crossOrigin = 'anonymous';
+    pic.decoding = 'async';
+    pic.onerror = function () { plinth(img, photo); };
+    pic.onload = function () {
+      try {
+        var sc = Math.min(1, 1260 / Math.max(pic.naturalWidth, 1));
+        var w = Math.max(1, Math.round(pic.naturalWidth * sc)), h = Math.max(1, Math.round(pic.naturalHeight * sc));
+        var cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        var cx = cv.getContext('2d');
+        cx.drawImage(pic, 0, 0, w, h);
+        var res = window.AzizCutout.cut(cx.getImageData(0, 0, w, h).data, w, h);
+        if (!res) { plinth(img, photo); return; }
+        cv.width = res.w; cv.height = res.h;
+        var data = cx.createImageData(res.w, res.h);
+        data.data.set(res.rgba);
+        cx.putImageData(data, 0, 0);
+        var url = cv.toDataURL('image/webp', 0.9);
+        if (url.indexOf('data:image/webp') !== 0) { url = cv.toDataURL('image/png'); }
+        img.parentNode.style.setProperty('--img', 'url("' + url + '")');
+        img.src = url;
+      } catch (e) { plinth(img, photo); }
+    };
+    /* Amazon serves the same photo larger when asked: a sharper cut-out */
+    pic.src = /media-amazon\.com\/images\/I\//.test(photo) ? photo.replace(/\/([^/.]+)\.[^/]*$/, '/$1._AC_SL1000_.jpg') : photo;
+  }
   each(track.querySelectorAll('.sr-lap img'), function (img) {
     img.addEventListener('error', function () {
       var photo = img.getAttribute('data-photo');
-      if (!photo || img.src.indexOf(photo) > -1) { return; }
-      img.parentNode.classList.add('is-photo');
-      img.parentNode.style.removeProperty('--img');
-      img.src = photo;
-    });
+      if (!photo || img.src.indexOf(photo) > -1 || img.src.indexOf('data:') === 0) { return; }
+      if (window.AzizCutout && document.createElement('canvas').getContext) { cutOut(img, photo); }
+      else { plinth(img, photo); }
+    }, { once: true });
   });
 
   /* ---------------------------------------------------------- the showcase */

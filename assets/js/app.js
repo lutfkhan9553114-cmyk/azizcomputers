@@ -97,6 +97,9 @@ var App = (function () {
 
   /* ----------------------------------------------------------------- icons */
   var icons = {
+    home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.7h4.4v-5.6h3.6v5.6h4.4V9"/></svg>',
+    store: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9.2 5.4 4.5h13.2L20 9.2"/><path d="M4 9.2c0 1.5 1.2 2.6 2.7 2.6s2.6-1.1 2.6-2.6c0 1.5 1.2 2.6 2.7 2.6s2.7-1.1 2.7-2.6c0 1.5 1.1 2.6 2.6 2.6S20 10.7 20 9.2"/><path d="M5.4 11.6v8h13.2v-8M10 19.6v-4.4h4v4.4"/></svg>',
+    spark: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c.6 3.9 1.9 5.3 5.8 6-3.9.7-5.2 2.1-5.8 6-.6-3.9-1.9-5.3-5.8-6 3.9-.7 5.2-2.1 5.8-6z"/><path d="M18.5 15.5c.3 1.6.8 2.2 2.4 2.5-1.6.3-2.1.9-2.4 2.5-.3-1.6-.8-2.2-2.4-2.5 1.6-.3 2.1-.9 2.4-2.5z"/></svg>',
     search: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
     cart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2.2l2 12.2h11.2L21 7H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg>',
     heart: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg>',
@@ -375,7 +378,10 @@ var App = (function () {
       var dark = Theme.current() === 'dark';
       var nodes = document.querySelectorAll('[data-theme-toggle]');
       Array.prototype.forEach.call(nodes, function (btn) {
-        btn.innerHTML = (dark ? icons.sun : icons.moon) + '<span>' + (dark ? 'Light' : 'Dark') + '</span>';
+        /* the menu drawer's switch shows both sides, the current one lit */
+        btn.innerHTML = btn.classList.contains('mn-theme')
+          ? '<b' + (dark ? '' : ' class="is-on"') + '>' + icons.sun + 'Light</b><b' + (dark ? ' class="is-on"' : '') + '>' + icons.moon + 'Dark</b>'
+          : (dark ? icons.sun : icons.moon) + '<span>' + (dark ? 'Light' : 'Dark') + '</span>';
         btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
         btn.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
       });
@@ -857,11 +863,14 @@ var App = (function () {
     },
 
     /* Whole cart, with or without customer details */
-    order: function (details) {
-      var ref = 'AZ-' + Date.now().toString(36).toUpperCase().slice(-6);
+    /* The order as a WhatsApp message. ref: the order number the shop's
+       server gave it (AZ-AX001 ...). Without one the message carries no
+       number: the cart's quick button never reaches the server, so the shop
+       numbers that order itself. */
+    orderText: function (details, ref) {
       var lines = [];
       lines.push('*New order — ' + storeConfig.businessName + '*');
-      lines.push('Ref: ' + ref);
+      if (ref) { lines.push('Order number: ' + ref); }
       lines.push('');
       lines.push('*Items*');
       Cart.detailed().forEach(function (item, i) {
@@ -891,7 +900,11 @@ var App = (function () {
       }
       lines.push('');
       lines.push('Please confirm stock and delivery time. Thank you.');
-      return { url: WhatsApp.link(lines.join('\n')), ref: ref };
+      return lines.join('\n');
+    },
+
+    order: function (details, ref) {
+      return { url: WhatsApp.link(WhatsApp.orderText(details, ref)), ref: ref || '' };
     },
 
     enquiry: function (subject) {
@@ -1197,8 +1210,38 @@ var App = (function () {
       if (!host) { return; }
       var a = storeConfig.address;
 
-      var mobileCats = categories.map(function (c) {
-        return '<a class="mn-sub" href="shop.html?category=' + encodeURIComponent(c.slug) + '">' + esc(c.name) + '</a>';
+      /* the menu drawer: every link a rounded box with its own coloured round icon (styles.css 05c);
+         --c is the colour of the dark theme, --cl of the light theme, --i the order they slide in */
+      var mnLinks = [
+        ['index.html', 'Home', 'home', '240,217,153', '59,123,255'],
+        ['shop.html', 'Shop all', 'store', '224,120,90', '139,92,246'],
+        ['shop.html?deals=1', 'Deals', 'badge', '244,63,94', '236,72,153'],
+        ['shop.html?new=1', 'New arrivals', 'spark', '178,107,255', '245,158,11'],
+        ['shop.html?saved=1', 'Saved items', 'heart', '255,123,172', '244,63,94'],
+        ['track.html', 'Track your order', 'truck', '45,212,191', '6,182,212']
+      ];
+      var tones = [['240,217,153', '59,123,255'], ['224,120,90', '139,92,246'], ['178,107,255', '236,72,153'], ['255,123,172', '245,158,11']];
+      var mobileLinks = mnLinks.map(function (l, i) {
+        return '<a class="mn-link" href="' + l[0] + '" style="--c:' + l[3] + ';--cl:' + l[4] + ';--i:' + i + '">' +
+          '<span class="mn-ico">' + (icons[l[2]] || '') + '</span><span class="mn-txt">' + esc(l[1]) + '</span>' +
+          '<span class="mn-arrow">' + icons.chevronRight + '</span></a>';
+      }).join('');
+      var mobileCats = categories.filter(function (c) { return Catalog.countIn ? Catalog.countIn(c.slug) > 0 : true; }).map(function (c, i) {
+        var t = tones[i % tones.length];
+        return '<a class="mn-cat" href="shop.html?category=' + encodeURIComponent(c.slug) + '" style="--c:' + t[0] + ';--cl:' + t[1] + ';--i:' + (i + 6) + '">' +
+          '<span class="mn-ico">' + (icons[c.icon] || icons.box) + '</span><span class="mn-txt">' + esc(c.name) + '</span></a>';
+      }).join('');
+      var logos = typeof brandLogos !== 'undefined' ? brandLogos : {};
+      var logosDark = typeof brandLogosDark !== 'undefined' ? brandLogosDark : {};
+      /* the brands with the most products, as logos in circles (a dark-theme copy when there is one) */
+      var vt = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
+      var mobileBrands = (typeof brands !== 'undefined' ? brands : []).filter(function (b) { return logos[b]; }).map(function (b) {
+        return { b: b, n: Catalog.all().filter(function (p) { return p.brand === b; }).length };
+      }).filter(function (x) { return x.n; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 10).map(function (x, i) {
+        var dark = logosDark[x.b];
+        return '<a class="mn-brand" href="shop.html?brand=' + encodeURIComponent(x.b) + '" aria-label="' + esc(x.b) + '" title="' + esc(x.b) + '" style="--i:' + (i + 8) + '">' +
+          '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(vt(logos[x.b])) + '" alt="" loading="lazy">' +
+          (dark ? '<img class="logo-d" src="' + esc(vt(dark)) + '" alt="" loading="lazy">' : '') + '</a>';
       }).join('');
 
       host.innerHTML = '' +
@@ -1260,24 +1303,27 @@ var App = (function () {
         '</header>' +
 
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">' +
-          '<div class="mobile-nav-head">' +
-            '<span class="brand-name" style="font-size:17px">' + esc(storeConfig.businessName) + '</span>' +
+          '<span class="mn-glow" aria-hidden="true"></span>' +
+          '<div class="mobile-nav-head mn-head">' +
+            '<a class="mn-logo" href="index.html"><span class="mn-ring"><img src="' + esc(storeConfig.logo) + '" alt="" width="34" height="34"></span>' +
+              '<span class="brand-name">' + esc(storeConfig.businessName) + '</span></a>' +
             '<button class="icon-x" type="button" id="mobile-close" aria-label="Close menu">' + icons.close + '</button>' +
           '</div>' +
           '<div class="mobile-nav-body">' +
-            '<a href="index.html">Home</a>' +
-            '<a href="shop.html">Shop all</a>' +
-            '<a href="shop.html?deals=1">Deals</a>' +
-            '<a href="shop.html?new=1">New arrivals</a>' +
-            '<a href="shop.html?saved=1">Saved items</a>' +
-            '<a href="track.html">Track your order</a>' +
-            '<div class="mn-group">CATEGORIES</div>' + mobileCats +
-            '<div class="mn-group">COMPANY</div>' +
-            '<a href="about.html">About us</a>' +
-            '<a href="contact.html">Contact &amp; store</a>' +
-            '<a href="tel:' + esc(storeConfig.phoneDial) + '">' + esc(storeConfig.phone) + '</a>' +
+            '<div class="mn-links">' + mobileLinks + '</div>' +
+            '<div class="mn-group">Categories</div>' +
+            '<div class="mn-cats">' + mobileCats + '</div>' +
+            (mobileBrands ? '<div class="mn-group">Brands</div><div class="mn-brands">' + mobileBrands + '</div>' : '') +
+            '<div class="mn-group">Aziz Computers</div>' +
+            '<div class="mn-small">' +
+              '<a href="about.html">About us</a><a href="contact.html">Contact and store</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="mn-foot">' +
             (storeConfig.showThemeToggle === false ? '' :
-              '<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false"></button>') +
+              '<button class="theme-toggle mn-theme" type="button" data-theme-toggle aria-pressed="false"></button>') +
+            '<a class="mn-call" href="tel:' + esc(storeConfig.phoneDial) + '" aria-label="Call ' + esc(storeConfig.phone) + '">' + icons.phone + '</a>' +
+            '<a class="mn-wa" href="' + WhatsApp.enquiry('a product') + '" target="_blank" rel="noopener">' + icons.whatsapp + ' WhatsApp</a>' +
           '</div>' +
         '</nav>';
 
@@ -1717,12 +1763,15 @@ var App = (function () {
           if (mobileClose) { mobileClose.focus(); }
         });
         var hide = function () {
+          if (!mobile.classList.contains('open')) { return; }
+          var had = mobile.contains(document.activeElement);
           mobile.classList.remove('open');
           burger.setAttribute('aria-expanded', 'false');
           if (!document.getElementById('cart-drawer').classList.contains('open')) { UI.showScrim(false); }
+          if (had) { burger.focus(); }   /* keyboard users carry on from the menu button */
         };
         if (mobileClose) { mobileClose.addEventListener('click', hide); }
-        mobile.addEventListener('click', function (e) { if (e.target.tagName === 'A') { hide(); } });
+        mobile.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) { hide(); } });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); } });
         UI._closeMobile = hide;
       }

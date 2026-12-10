@@ -39,6 +39,28 @@ const fakeStripe = {
   }
 };
 
+/* a stand-in for the Upstash database (the commands the order store uses) */
+const fakeUpstash = (opts) => {
+  const db = new Map();
+  const zset = [];
+  const f = async (url, req) => {
+    if (String(url).indexOf('upstash') === -1) { return { ok: true, status: 200, json: async () => ({ id: 'x' }), text: async () => '' }; }
+    const [cmd, ...a] = JSON.parse(req.body);
+    if (opts && opts.down && opts.down.includes(cmd)) { return { ok: false, status: 503, json: async () => ({ error: 'down' }) }; }
+    let result = null;
+    if (cmd === 'SET') { if (a[2] === 'NX' && db.has(a[0])) { result = null; } else { db.set(a[0], a[1]); result = 'OK'; } }
+    if (cmd === 'GET') { result = db.has(a[0]) ? db.get(a[0]) : null; }
+    if (cmd === 'MGET') { result = a.map((k) => (db.has(k) ? db.get(k) : null)); }
+    if (cmd === 'INCR') { const v = Number(db.get(a[0]) || 0) + 1; db.set(a[0], String(v)); result = v; }
+    if (cmd === 'ZADD') { zset.push([a[0], a[1], a[2]]); result = 1; }
+    if (cmd === 'ZREVRANGE') { result = zset.slice().sort((x, y) => y[1] - x[1]).map((z) => z[2]).slice(a[1], a[2] + 1); }
+    return { ok: true, status: 200, json: async () => ({ result }) };
+  };
+  f.db = db;
+  return f;
+};
+const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS_REST_TOKEN: 't' };
+
 (async () => {
   const config = readConst(fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8'), 'storeConfig');
   const products = readConst(fs.readFileSync(path.join(root, 'assets/js/products.js'), 'utf8'), 'products');
@@ -84,8 +106,9 @@ const fakeStripe = {
     const over = Object.keys(perBrand).filter((b) => perBrand[b] > 3).map((b) => b + ': ' + perBrand[b]);
     assert.deepStrictEqual(over, [], 'a brand column holds 3 laptops; untick the extra ones');
   });
-  await ok('every wall laptop has its cut-out photo (npm run shelf-photos makes them)', () => {
-    const missing = wall.filter((p) => !fs.existsSync(path.join(root, 'assets/images/shelf', p.id + '.webp'))).map((p) => p.id);
+  /* a saved cut-out (npm run shelf-photos) is sharper, but no longer needed: the wall cuts the photo out itself */
+  await ok('every wall laptop has a cut-out or a photo to cut out', () => {
+    const missing = wall.filter((p) => !fs.existsSync(path.join(root, 'assets/images/shelf', p.id + '.webp')) && !(p.images || [])[0]).map((p) => p.id);
     assert.deepStrictEqual(missing, []);
   });
   await ok('the 3D showcase laptop is in the catalogue and is a laptop', () => {
@@ -119,6 +142,30 @@ const fakeStripe = {
     const calls = (html.match(/loadAssets\(\[[^\]]*\]\)/g) || []).join(' ');
     ['assets/css/showroom.css', 'assets/js/showroom.js'].forEach((f) => assert(calls.includes("'" + f + "'"), f));
   });
+  /* a test photo: white, with a dark laptop-like box that has a white key inside it */
+  const photo = (w, h, paint) => {
+    const px = new Uint8ClampedArray(w * h * 4);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) { const c = paint(x, y); const i = (y * w + x) * 4; px[i] = px[i + 1] = px[i + 2] = c; px[i + 3] = 255; }
+    }
+    return px;
+  };
+  await ok('a wall laptop without a cut-out gets its white background removed', () => {
+    const { cut } = require('../assets/js/cutout.js');
+    const inBox = (x, y) => x >= 50 && x < 150 && y >= 45 && y < 105;
+    const inKey = (x, y) => x >= 90 && x < 110 && y >= 70 && y < 80;
+    const out = cut(photo(200, 150, (x, y) => (inKey(x, y) ? 255 : inBox(x, y) ? 30 : (x * 7 + y * 3) % 3 + 252)), 200, 150);
+    assert(out, 'no cut-out made');
+    assert.deepStrictEqual([out.w, out.h], [104, 64], 'cropped to the laptop with a 1% margin');
+    const a = (x, y) => out.rgba[(y * out.w + x) * 4 + 3];
+    assert.strictEqual(a(10, 10), 255, 'the laptop itself stays solid');
+    assert.strictEqual(a(52, 32), 255, 'white inside the laptop (a key) is kept');
+    assert.strictEqual(a(0, 0), 0, 'the background around it is see-through');
+  });
+  await ok('a photo without a white background is left alone', () => {
+    const { cut } = require('../assets/js/cutout.js');
+    assert.strictEqual(cut(photo(30, 20, () => 120), 30, 20), null);
+  });
   await ok('the homepage hides the old header but keeps its menu drawer', () => {
     const css = fs.readFileSync(path.join(root, 'assets/css/showroom.css'), 'utf8');
     const hides = (part) => new RegExp('\\.showroom\\s*~\\s*#site-header\\s*>\\s*\\.' + part + '[^{]*\\{[^}]*display:\\s*none').test(css);
@@ -132,7 +179,15 @@ const fakeStripe = {
     const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
     ['hdr-fx', 'hdr-idle', 'hdr-glow', 'hdr-line', 'ib-saved', 'ib-cart', 'ib-menu', 'wireHeaderLight'].forEach((s) => assert(app.includes(s), 'app.js has no ' + s));
   });
-  await ok("the header's moving effects stop for visitors who turn motion off", () => {
+  await ok('the menu drawer has round icons, category tiles and brand logos', () => {
+    const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
+    ['mn-link', 'mn-ico', 'mn-cat', 'mn-brand', 'mn-theme'].forEach((s) => assert(app.includes(s), 'app.js has no ' + s));
+  });
+  await ok('the shop filters show category icons and brand logos', () => {
+    const js = fs.readFileSync(path.join(root, 'assets/js/pages.js'), 'utf8');
+    ['fo-ico', 'is-brands', 'is-switch', 'filter-on', 'brandLogos'].forEach((s) => assert(js.includes(s), 'pages.js has no ' + s));
+  });
+  await ok("the header's and the menu's moving effects stop for visitors who turn motion off", () => {
     const css = fs.readFileSync(path.join(root, 'assets/css/styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const rules = (text) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((r) => ({ sels: r[1].split(',').map((s) => s.trim()), body: r[2] }));
     const reduce = [];
@@ -144,7 +199,7 @@ const fakeStripe = {
       reduce.push(...rules(css.slice(head.lastIndex, i - 1)));
     }
     const outside = css.replace(/@(media|keyframes)[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
-    const moving = rules(outside).filter((r) => /animation[^;]*\bhdr[A-Za-z]+/.test(r.body)).flatMap((r) => r.sels);
+    const moving = rules(outside).filter((r) => /animation[^;]*\b(hdr|mn)[A-Z][A-Za-z]*/.test(r.body)).flatMap((r) => r.sels);
     assert(moving.length >= 3, 'expected the idle light, the shimmer and the delivery text to move');
     moving.forEach((s) => assert(reduce.some((r) => r.sels.includes(s) && /animation:\s*none/.test(r.body)), s + ' keeps moving for visitors who turn motion off'));
   });
@@ -679,6 +734,28 @@ const fakeStripe = {
     assert(two.status().saved);
   });
 
+  await ok('order numbers count up from AZ-AX001 with the database, and a retry keeps its number', async () => {
+    const up = fakeUpstash();
+    const random = () => 'AZ-RAND01';
+    const one = createOrderStore({ env: UPSTASH, fetch: up, log: quiet });
+    assert.strictEqual(await one.refFor('rid:a', random), 'AZ-AX001');
+    assert.strictEqual(await one.refFor('rid:b', random), 'AZ-AX002');
+    assert.strictEqual(await one.refFor('rid:a', random), 'AZ-AX001', 'the same order asked again');
+    const two = createOrderStore({ env: UPSTASH, fetch: up, log: quiet });   // after a restart
+    assert.strictEqual(await two.refFor('rid:a', random), 'AZ-AX001');
+    assert.strictEqual(await two.refFor(null, random), 'AZ-AX003');
+    up.db.set('aziz:counter:order', '998');
+    assert.deepStrictEqual([await two.refFor('rid:x', random), await two.refFor('rid:y', random)], ['AZ-AX999', 'AZ-AX1000']);
+    assert.strictEqual(two.status().counting, true);
+  });
+  await ok('without the database (or when it fails) order numbers are random, as before', async () => {
+    const plain = createOrderStore({ env: {}, log: quiet });
+    assert.strictEqual(plain.status().counting, false);
+    assert.strictEqual(await plain.refFor('rid:a', () => 'AZ-RAND01'), 'AZ-RAND01');
+    assert.strictEqual(await plain.refFor('rid:a', () => 'AZ-RAND02'), 'AZ-RAND01', 'a retry keeps its number');
+    const broken = createOrderStore({ env: UPSTASH, fetch: fakeUpstash({ down: ['INCR', 'GET'] }), log: quiet });
+    assert.strictEqual(await broken.refFor('rid:a', () => 'AZ-RAND03'), 'AZ-RAND03', 'the order is still taken');
+  });
   await ok('private files are not served', async () => {
     for (const p of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/.env', '/.git/config', '/test/smoke.js', '/tools/generate-sitemap.js', '/lib/notify.js', '/lib/order-store.js']) {
       assert.strictEqual((await fetch(base + p)).status, 404, p);
@@ -706,6 +783,25 @@ const fakeStripe = {
     assert.strictEqual(o.status, 200);
   });
   s2.close();
+
+  const counted = createApp({ stripe: fakeStripe, rootDir: root, log: quiet, fetch: fakeUpstash(), env: Object.assign({ NODE_ENV: 'test' }, UPSTASH) });
+  const s3 = await new Promise((r) => { const s = counted.listen(0, () => r(s)); });
+  await ok('checkout and card orders get counted numbers (AZ-AX001 …)', async () => {
+    const b3 = 'http://127.0.0.1:' + s3.address().port;
+    const send = async (body) => (await fetch(b3 + '/api/order', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) })).json();
+    const first = Object.assign({}, cash, { ref: undefined, rid: 'r1-abcdefgh' });
+    assert.deepStrictEqual(await send(first).then((d) => [d.ref, d.duplicate]), ['AZ-AX001', false]);
+    assert.deepStrictEqual(await send(first).then((d) => [d.ref, d.duplicate]), ['AZ-AX001', true], 'a retry keeps its number');
+    assert.strictEqual((await send(Object.assign({}, first, { rid: 'r2-abcdefgh' }))).ref, 'AZ-AX002');
+    const oldPage = Object.assign({}, cash, { ref: 'AZ-OLDPG1' });   // a checkout page cached from before
+    assert.strictEqual((await send(oldPage)).ref, 'AZ-AX003');
+    assert.deepStrictEqual(await send(oldPage).then((d) => [d.ref, d.duplicate]), ['AZ-AX003', true]);
+    const paid = async () => (await fetch(b3 + '/api/verify-payment?payment_intent=pi_count1')).json();
+    assert.deepStrictEqual([(await paid()).ref, (await paid()).ref], ['AZ-AX004', 'AZ-AX004'], 'a card order gets its number once it is paid');
+    const tracked = await (await fetch(b3 + '/api/track', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ref: 'ax1', phone: '4567' }) })).json();
+    assert.strictEqual(tracked.order && tracked.order.ref, 'AZ-AX001', 'AX1 is enough on the tracking page');
+  });
+  s3.close();
 
   console.log('\n' + passed + ' checks passed' + (process.exitCode ? ', some FAILED' : '.'));
 })();

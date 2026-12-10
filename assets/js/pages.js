@@ -413,39 +413,78 @@ var Pages = (function () {
     var host = $('#filter-body');
     if (!host) { return; }
 
-    var catList = categories.map(function (c) {
-      var n = C.countIn(c.slug);
-      return '<label class="filter-opt"><input type="checkbox" data-filter="category" value="' + esc(c.slug) + '"' +
-        (shopState.categories.indexOf(c.slug) !== -1 ? ' checked' : '') + '>' +
-        '<span>' + esc(c.name) + '</span><span class="n">' + n + '</span></label>';
+    /* every choice is a rounded chip with a round icon (category icon, or the brand's logo, or its
+       initials) and a count bubble; the real checkbox stays inside for keyboards and screen readers.
+       --c is the chip's colour in the dark theme, --cl in the light theme (styles.css 05d SHOP FILTERS) */
+    var tones = [['240,217,153', '59,123,255'], ['224,120,90', '139,92,246'], ['178,107,255', '236,72,153'], ['255,123,172', '245,158,11']];
+    var logos = typeof brandLogos !== 'undefined' ? brandLogos : {};
+    var logosDark = typeof brandLogosDark !== 'undefined' ? brandLogosDark : {};
+    var vt = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
+    var initials = function (b) { return esc(b.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() || b.charAt(0)); };
+    function chip(kind, value, name, n, ico, style) {
+      return '<label class="filter-opt' + (n ? '' : ' is-empty') + '"' + (style ? ' style="' + style + '"' : '') + '>' +
+        '<input type="checkbox" data-filter="' + kind + '" value="' + esc(value) + '"' +
+        ((kind === 'category' ? shopState.categories : shopState.brands).indexOf(value) !== -1 ? ' checked' : '') + '>' +
+        '<span class="fo-ico" aria-hidden="true">' + ico + '</span>' +
+        '<span class="fo-name">' + esc(name) + '</span><span class="n">' + n + '</span></label>';
+    }
+
+    var catList = categories.map(function (c, i) {
+      var t = tones[i % tones.length];
+      return chip('category', c.slug, c.name, C.countIn(c.slug), icons[c.icon] || icons.box, '--c:' + t[0] + ';--cl:' + t[1]);
     }).join('');
 
     var brandList = brands.map(function (b) {
       var n = C.all().filter(function (p) { return p.brand === b; }).length;
-      return '<label class="filter-opt"><input type="checkbox" data-filter="brand" value="' + esc(b) + '"' +
-        (shopState.brands.indexOf(b) !== -1 ? ' checked' : '') + '>' +
-        '<span>' + esc(b) + '</span><span class="n">' + n + '</span></label>';
+      var dark = logosDark[b];
+      var ico = logos[b]
+        ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(vt(logos[b])) + '" alt="" loading="lazy">' +
+          (dark ? '<img class="logo-d" src="' + esc(vt(dark)) + '" alt="" loading="lazy">' : '')
+        : '<b>' + initials(b) + '</b>';
+      return chip('brand', b, b, n, ico, '');
     }).join('');
 
+    function toggleSwitch(id, label, on) {
+      return '<label class="filter-opt is-switch"><input type="checkbox" role="switch" id="' + id + '"' + (on ? ' checked' : '') + '>' +
+        '<span class="fo-name">' + label + '</span><span class="fo-switch" aria-hidden="true"></span></label>';
+    }
+
     host.innerHTML =
-      '<div class="filter-group"><h3>CATEGORY</h3><div class="filter-list">' + catList + '</div></div>' +
-      '<div class="filter-group"><h3>BRAND</h3><div class="filter-list">' + brandList + '</div></div>' +
-      '<div class="filter-group"><h3>PRICE (' + esc(storeConfig.currency) + ')</h3>' +
+      '<div class="filter-group"><h3>Category</h3><div class="filter-list">' + catList + '</div></div>' +
+      '<div class="filter-group"><h3>Brand</h3><div class="filter-list is-brands">' + brandList + '</div></div>' +
+      '<div class="filter-group"><h3>Price (' + esc(storeConfig.currency) + ')</h3>' +
         '<div class="price-inputs">' +
+          '<label class="sr-only" for="price-min">Lowest price</label>' +
           '<input type="number" id="price-min" placeholder="Min" min="0" inputmode="numeric" value="' +
             (shopState.min != null ? shopState.min : '') + '">' +
-          '<span>–</span>' +
+          '<span aria-hidden="true">–</span>' +
+          '<label class="sr-only" for="price-max">Highest price</label>' +
           '<input type="number" id="price-max" placeholder="Max" min="0" inputmode="numeric" value="' +
             (shopState.max != null ? shopState.max : '') + '">' +
         '</div>' +
-        '<button class="btn btn-ghost btn-sm" type="button" id="price-apply" style="margin-top:10px;width:100%">Apply price</button>' +
+        '<button class="btn btn-ghost btn-sm price-apply" type="button" id="price-apply">Apply price</button>' +
       '</div>' +
-      '<div class="filter-group"><h3>AVAILABILITY</h3>' +
-        '<label class="filter-opt"><input type="checkbox" id="stock-only"' +
-          (shopState.inStockOnly ? ' checked' : '') + '><span>In stock only</span></label>' +
-        '<label class="filter-opt" style="margin-top:8px"><input type="checkbox" id="deals-only"' +
-          (shopState.deals ? ' checked' : '') + '><span>On offer only</span></label>' +
+      '<div class="filter-group"><h3>Availability</h3>' +
+        toggleSwitch('stock-only', 'In stock only', shopState.inStockOnly) +
+        toggleSwitch('deals-only', 'On offer only', shopState.deals) +
       '</div>';
+  }
+
+  /* "2 on" next to the Filters heading */
+  function updateFilterCount(n) {
+    var head = $('.filter-head h2');
+    if (!head) { return; }
+    var badge = $('#filter-on');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'filter-on';
+      badge.className = 'filter-on';
+      head.appendChild(badge);
+    }
+    badge.textContent = n ? n + ' on' : '';
+    badge.hidden = !n;
+    var clear = $('#clear-filters');
+    if (clear) { clear.disabled = !n; }
   }
 
   function wireShop() {
@@ -577,6 +616,7 @@ var Pages = (function () {
     if (shopState.min != null || shopState.max != null) {
       chips.push({ t: (shopState.min != null ? money(shopState.min) : 'Any') + ' – ' + (shopState.max != null ? money(shopState.max) : 'Any'), k: 'price' });
     }
+    updateFilterCount(chips.length);
     set('#active-filters', chips.length
       ? chips.map(function (c) {
         return '<button class="chip" type="button" data-clear="' + esc(c.k) + '" data-val="' + esc(c.v || '') + '">' +
@@ -1324,47 +1364,82 @@ var Pages = (function () {
       var items = Cart.detailed().map(function (it) { return { id: it.product.id, qty: it.qty }; });
       var speed = Cart.speed();
 
-      var order = A.WhatsApp.order({
+      /* The order goes to the shop's server first, which gives it its number
+         (AZ-AX001 ...); the confirmation then offers it on WhatsApp with that
+         number. The message is written now, with a mark where the number goes,
+         because the cart is emptied straight away. */
+      var MARK = '\uE000';
+      var draft = A.WhatsApp.orderText({
         name: name, phone: phone, email: email,
         address: address.replace(/\s*\n\s*/g, ', '),
         city: city, payment: payment, notes: notes
-      });
+      }, MARK);
+      var whatsappUrl = function (ref) {
+        return A.WhatsApp.link(ref ? draft.replace(MARK, ref)
+          : draft.split('\n').filter(function (line) { return line.indexOf(MARK) === -1; }).join('\n'));
+      };
 
-      window.open(order.url, '_blank', 'noopener');
-
-      /* show the confirmation state and clear the cart */
       set('#checkout-root',
-        '<div class="panel" style="text-align:center;max-width:620px;margin:40px auto">' +
-          '<div style="color:var(--success);margin-bottom:12px">' + icons.check + '</div>' +
-          '<h2 style="font-family:var(--display);font-size:26px;font-weight:500">Order sent for confirmation</h2>' +
-          '<p class="panel-sub" style="margin-top:10px">Reference <strong id="order-ref">' + esc(order.ref) + '</strong>. ' +
-          'We have opened WhatsApp with your order details — press send there and we will confirm stock, ' +
-          'final delivery time and payment.</p>' +
+        '<div class="panel order-done is-placing" id="order-done">' +
+          '<div class="order-done-mark" aria-hidden="true">' + icons.check + '</div>' +
+          '<h2 class="order-done-title" id="order-title" tabindex="-1">Placing your order…</h2>' +
+          '<p class="order-number" id="order-number" hidden>Your order number<strong id="order-ref"></strong></p>' +
           '<div class="order-sync" id="order-sync" role="status" aria-live="polite"></div>' +
-          '<div class="note" style="text-align:left;margin:18px 0">If WhatsApp did not open, your browser may have blocked the pop-up. ' +
-          '<a href="' + order.url + '" target="_blank" rel="noopener" style="font-weight:700;color:var(--gold-deep)">Open the message manually</a>.</div>' +
-          '<div id="order-acts" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px">' +
-            '<a class="btn btn-primary btn-sm" href="shop.html">Continue shopping</a>' +
+          '<div class="order-wa" id="order-wa"></div>' +
+          '<div id="order-acts" class="order-acts">' +
+            '<a class="btn btn-outline btn-sm" href="shop.html">Continue shopping</a>' +
             '<a class="btn btn-outline btn-sm" href="tel:' + esc(storeConfig.phoneDial) + '">Call the shop</a>' +
           '</div>' +
         '</div>');
-
-      sendOrderToShop({
-        ref: order.ref, items: items, payment: paymentId, delivery: speed,
-        customer: { name: name, phone: phone, email: email, address: address, city: city, notes: notes }
-      }, document.getElementById('order-sync'));
-
       Cart.clear();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      var done = false;
+      function offerWhatsApp(ref, note) {
+        var box = document.getElementById('order-wa');
+        if (!box) { return; }
+        box.innerHTML = (note ? '<p class="order-wa-note">' + note + '</p>' : '') +
+          '<a class="btn btn-whatsapp" href="' + esc(whatsappUrl(ref)) + '" target="_blank" rel="noopener">' + icons.whatsapp +
+          (ref ? ' Send on WhatsApp' : ' Send on WhatsApp now') + '</a>';
+      }
+      function title(text) {
+        var t = document.getElementById('order-title');
+        if (t) { t.textContent = text; }
+      }
+
+      sendOrderToShop({
+        rid: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12),
+        items: items, payment: paymentId, delivery: speed,
+        customer: { name: name, phone: phone, email: email, address: address, city: city, notes: notes }
+      }, document.getElementById('order-sync'), {
+        /* the shop has it: its number, tracking, and WhatsApp with the number */
+        done: function (d) {
+          done = true;
+          var root = document.getElementById('order-done');
+          if (root) { root.className = 'panel order-done is-placed'; }
+          title('Order placed');
+          var num = document.getElementById('order-number');
+          if (num && d.ref) { document.getElementById('order-ref').textContent = d.ref; num.hidden = false; }
+          offerWhatsApp(d.ref, 'Send it to us on WhatsApp too, and we will confirm stock, delivery time and payment there.');
+          var t = document.getElementById('order-title');
+          if (t) { t.focus({ preventScroll: true }); }
+        },
+        /* the server is slow to wake up: the customer need not wait */
+        slow: function () {
+          if (done) { return; }
+          offerWhatsApp('', 'You can send your order on WhatsApp now. Your order number will show here as soon as it is ready.');
+        },
+        /* it never reached the server: WhatsApp is how the shop gets it */
+        failed: function () {
+          var root = document.getElementById('order-done');
+          if (root) { root.className = 'panel order-done is-failed'; }
+          title('Send your order on WhatsApp');
+          offerWhatsApp('', '');
+        }
+      });
     });
   }
 
-  /* The order also goes straight to the shop's server, which alerts the shop
-     (email, WhatsApp) and lists it on the orders desk, so it is not lost if
-     the customer never presses Send in WhatsApp. Sent as text/plain with
-     keepalive: no CORS pre-check, and the browser still delivers it if the
-     tab is closed while the server (Render's free plan) wakes up. A retry is
-     safe: the server recognises the same reference. */
   /* once the server has the order: a button to its live tracking page
      (track.html), which also remembers it so the page opens it next time */
   function offerTracking(ref, key) {
@@ -1376,18 +1451,29 @@ var Pages = (function () {
     }
   }
 
-  function sendOrderToShop(payload, box) {
+  /* The order goes to the shop's server, which gives it its number, alerts
+     the shop (email, WhatsApp) and lists it on the orders desk. Sent as
+     text/plain with keepalive: no CORS pre-check, and the browser still
+     delivers it if the tab is closed while the server (Render's free plan)
+     wakes up. A retry is safe: the request id (rid) stays the same, so the
+     server gives the same number and recognises the repeat.
+     on.done(answer) once it is there, on.slow() after 15 seconds without an
+     answer, on.failed() when it cannot get there. */
+  function sendOrderToShop(payload, box, on) {
     var base = String(storeConfig.apiBase || '').replace(/\/+$/, '');
     var tries = 0;
-    var slow = null;
+    var waking = null, slow = null;
     function show(state, html) {
       if (!box) { return; }
       box.className = 'order-sync is-' + state;
       box.innerHTML = html;
     }
+    function stop() { clearTimeout(waking); clearTimeout(slow); }
     function failed() {
-      show('warn', icons.whatsapp + '<span><b>Please press Send in WhatsApp</b> so we get your order — ' +
+      stop();
+      show('warn', icons.whatsapp + '<span><b>Please press Send on WhatsApp</b> so we get your order — ' +
         'it could not reach the shop automatically. You can also call us on ' + esc(storeConfig.phone) + '.</span>');
+      on.failed();
     }
     function attempt() {
       tries++;
@@ -1399,26 +1485,27 @@ var Pages = (function () {
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; });
       }).then(function (x) {
-        clearTimeout(slow);
         if (x.ok) {
-          if (x.d.ref && x.d.ref !== payload.ref) { var el = document.getElementById('order-ref'); if (el) { el.textContent = x.d.ref; } }
-          if (x.d.track) { offerTracking(x.d.ref || payload.ref, x.d.track); }
+          stop();
+          if (x.d.track && x.d.ref) { offerTracking(x.d.ref, x.d.track); }
           show('done', icons.check + '<span><b>The shop has your order.</b> We will call or WhatsApp you to confirm' +
             (x.d.email ? ', and a confirmation is on its way to ' + esc(payload.customer.email) : '') + '.</span>');
+          on.done(x.d);
           return;
         }
         if ((x.status >= 500 || x.status === 429) && tries < 3) { setTimeout(attempt, tries * 5000); return; }
         failed();
       }).catch(function () {
-        if (tries < 3) { setTimeout(attempt, tries * 5000); } else { clearTimeout(slow); failed(); }
+        if (tries < 3) { setTimeout(attempt, tries * 5000); } else { failed(); }
       });
     }
     show('sending', '<i class="order-sync-spin" aria-hidden="true"></i><span>Sending your order to the shop…</span>');
-    slow = setTimeout(function () {
+    waking = setTimeout(function () {
       if (box && box.classList.contains('is-sending')) {
         box.querySelector('span').textContent = 'Sending your order to the shop… the server is waking up, this can take up to a minute.';
       }
     }, 6000);
+    slow = setTimeout(function () { on.slow(); }, 15000);
     attempt();
   }
 
