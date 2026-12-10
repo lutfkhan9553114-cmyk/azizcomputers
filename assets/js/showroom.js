@@ -564,10 +564,21 @@ var Showroom = (function () {
     });
 
     b.querySelector('.sr-cart').addEventListener('click', function () { A.UI.openCart(); });
-    /* the header's own menu button: same drawer, links and theme switch */
-    b.querySelector('.sr-menu').addEventListener('click', function () {
-      var m = document.getElementById('burger');
-      if (m) { m.click(); }
+    /* the header's own menu button: same drawer, links and theme switch. The header itself is hidden on
+       the homepage, so when the drawer closes, keyboard focus comes back here instead of to nowhere. */
+    var menuBtn = b.querySelector('.sr-menu');
+    menuBtn.addEventListener('click', function () {
+      var m = document.getElementById('burger'), nav = document.getElementById('mobile-nav');
+      if (!m) { return; }
+      m.click();
+      if (!nav || !window.MutationObserver) { return; }
+      var mo = new MutationObserver(function () {
+        if (nav.classList.contains('open')) { return; }
+        mo.disconnect();
+        var a = document.activeElement;
+        if (!a || a === document.body || nav.contains(a)) { show(true, 'focus'); menuBtn.focus(); }
+      });
+      mo.observe(nav, { attributes: true, attributeFilter: ['class'] });
     });
 
     var badge = b.querySelector('.count');
@@ -584,19 +595,50 @@ var Showroom = (function () {
       }
     });
 
-    var on = null, t = 0;
-    function place() {
-      t = 0;
-      var now = section.getBoundingClientRect().bottom > 72;
-      if (now === on) { return; }
-      on = now;
+    /* The bar is the homepage's header, out of the way until wanted. It shows on the first screen, when
+       the visitor scrolls up a little, when the mouse comes near the top, and while it is in use (hovered,
+       search open, focus inside). Scrolling down hides it, and so does the mouse leaving the top if the
+       mouse is what brought it in. Small scroll bounces (trackpads, iOS rubber-banding) change nothing:
+       only ~24px in one direction counts. */
+    var on = null, why = '', lastY = window.scrollY || 0, acc = 0, mouseY = -1, t = 0;
+    function pinned() {
+      return b.matches(':hover') || find.classList.contains('is-open') || b.contains(document.activeElement);
+    }
+    function show(v, reason) {
+      if (v && reason) { why = reason; }
+      /* shown for something other than scrolling up: earlier scrolling must not hide it straight away */
+      if (v && reason && reason !== 'up') { acc = 0; }
+      if (v === on) { return; }
+      on = v;
       b.classList.toggle('is-off', !on);
       document.body.classList.toggle('sr-bar-on', on);
-      if (!on) { setOpen(false); }
+      if (!on) { setOpen(false); why = ''; }
     }
-    window.addEventListener('scroll', function () { if (!t) { t = requestAnimationFrame(place); } }, { passive: true });
-    window.addEventListener('resize', place);
-    place();
+    function update() {
+      t = 0;
+      var y = window.scrollY || 0, dy = y - lastY;
+      lastY = y;
+      if (dy && (dy > 0) !== (acc > 0)) { acc = 0; }
+      acc += dy;
+      b.classList.toggle('is-page', section.getBoundingClientRect().bottom <= 72);
+      if (y < 60) { show(true, 'top'); return; }
+      if (mouseY >= 0 && mouseY < 80) { show(true, 'mouse'); return; }
+      if (acc <= -24) { show(true, 'up'); return; }
+      if (pinned()) { return; }
+      if (acc >= 24 || (why === 'mouse' && mouseY > 140)) { show(false); }
+    }
+    function later() { if (!t) { t = requestAnimationFrame(update); } }
+    window.addEventListener('scroll', later, { passive: true });
+    window.addEventListener('resize', later);
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') { return; }
+      mouseY = e.clientY;
+      later();
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { mouseY = -1; });
+    b.addEventListener('focusin', function () { show(true, 'focus'); });
+    b.addEventListener('focusout', function () { setTimeout(later, 0); });
+    update();
   })();
 
   return {

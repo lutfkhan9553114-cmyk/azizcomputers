@@ -119,6 +119,35 @@ const fakeStripe = {
     const calls = (html.match(/loadAssets\(\[[^\]]*\]\)/g) || []).join(' ');
     ['assets/css/showroom.css', 'assets/js/showroom.js'].forEach((f) => assert(calls.includes("'" + f + "'"), f));
   });
+  await ok('the homepage hides the old header but keeps its menu drawer', () => {
+    const css = fs.readFileSync(path.join(root, 'assets/css/showroom.css'), 'utf8');
+    const hides = (part) => new RegExp('\\.showroom\\s*~\\s*#site-header\\s*>\\s*\\.' + part + '[^{]*\\{[^}]*display:\\s*none').test(css);
+    assert(hides('topbar'), 'the delivery strip still shows on the homepage');
+    assert(hides('header'), 'the big header still shows on the homepage');
+    assert(!hides('mobile-nav'), 'the menu drawer must stay: the glass bar menu button opens it');
+  });
+
+  console.log('Header (pointer light on every page but the homepage)');
+  await ok('every page header gets the light layers and coloured buttons', () => {
+    const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
+    ['hdr-fx', 'hdr-idle', 'hdr-glow', 'hdr-line', 'ib-saved', 'ib-cart', 'ib-menu', 'wireHeaderLight'].forEach((s) => assert(app.includes(s), 'app.js has no ' + s));
+  });
+  await ok("the header's moving effects stop for visitors who turn motion off", () => {
+    const css = fs.readFileSync(path.join(root, 'assets/css/styles.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = (text) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((r) => ({ sels: r[1].split(',').map((s) => s.trim()), body: r[2] }));
+    const reduce = [];
+    const head = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{/g;
+    let m;
+    while ((m = head.exec(css))) {
+      let depth = 1, i = head.lastIndex;
+      while (depth && i < css.length) { if (css[i] === '{') { depth++; } else if (css[i] === '}') { depth--; } i++; }
+      reduce.push(...rules(css.slice(head.lastIndex, i - 1)));
+    }
+    const outside = css.replace(/@(media|keyframes)[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, '');
+    const moving = rules(outside).filter((r) => /animation[^;]*\bhdr[A-Za-z]+/.test(r.body)).flatMap((r) => r.sels);
+    assert(moving.length >= 3, 'expected the idle light, the shimmer and the delivery text to move');
+    moving.forEach((s) => assert(reduce.some((r) => r.sels.includes(s) && /animation:\s*none/.test(r.body)), s + ' keeps moving for visitors who turn motion off'));
+  });
 
   console.log('Pages');
   const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html') && !f.startsWith('__'));

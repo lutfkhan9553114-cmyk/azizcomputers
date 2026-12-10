@@ -27,9 +27,11 @@
 }
 .sr-skip:focus{transform:none;opacity:1;}
 #site-header:focus{outline:none;}
-/* the header's hide-on-scroll slide (styles.css) only makes sense while it is stuck to the top; under the
-   showroom it would slide up over the bottom of the 3D scene instead */
-.showroom ~ #site-header .header.header-hide{transform:none;}
+/* on the homepage the glass bar (.sr-bar) does the header's job for the whole page. The menu drawer
+   (.mobile-nav) stays: the glass bar's menu button opens it. With the showroom turned off
+   (config.js -> showroom.enabled) the section is removed and the header comes back by itself. */
+.showroom ~ #site-header > .topbar,
+.showroom ~ #site-header > .header{display:none;}
 
 .sr-pin{
   position:sticky;top:0;
@@ -287,6 +289,18 @@ html.intro-on .sr-bar{opacity:0;}
 }
 .sr-cart .count[hidden]{display:none;}
 body.sr-bar-on .cart-fab{opacity:0;pointer-events:none;transform:scale(.85);}
+/* below the showroom the bar sits on the normal page: the accent replaces the showroom red,
+   and the light theme gets light glass so the icons stay readable on white */
+.sr-bar.is-page .sr-glass:hover{background:rgba(var(--glow),.22);border-color:rgba(var(--glow),.55);}
+.sr-bar.is-page .sr-glass:focus-visible{outline-color:var(--gold);}
+.sr-bar.is-page .sr-find input:focus{border-color:rgba(var(--glow),.7);}
+[data-theme="light"] .sr-bar.is-page .sr-glass,
+[data-theme="light"] .sr-bar.is-page .sr-find input{
+  background:rgba(255,255,255,.66);color:var(--ink);border-color:rgba(16,18,21,.1);
+  box-shadow:0 8px 22px rgba(16,18,21,.12),inset 0 1px 0 rgba(255,255,255,.7);
+}
+[data-theme="light"] .sr-bar.is-page .sr-find input::placeholder{color:var(--ink-3);}
+[data-theme="light"] .sr-bar.is-page .sr-glass:hover{background:rgba(255,255,255,.9);}
 
 /* --- phones ----------------------------------------------------------------- */
 @media (max-width:760px){

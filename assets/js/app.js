@@ -1215,6 +1215,7 @@ var App = (function () {
         '</div></div>' +
 
         '<header class="header">' +
+          '<span class="hdr-fx" aria-hidden="true"><i class="hdr-idle"></i><i class="hdr-glow"></i></span>' +
           '<div class="wrap header-main">' +
             '<a class="brand" href="index.html">' +
               '<img src="' + esc(storeConfig.logo) + '" alt="' + esc(storeConfig.businessName) + ' logo" width="52" height="52">' +
@@ -1231,12 +1232,12 @@ var App = (function () {
             '</div>' +
 
             '<div class="header-actions">' +
-              '<a class="iconbtn" href="shop.html?saved=1" aria-label="Saved items">' + icons.heart +
+              '<a class="iconbtn ib-saved" href="shop.html?saved=1" aria-label="Saved items">' + icons.heart +
                 '<span class="count" id="wish-count" hidden>0</span></a>' +
-              '<button class="iconbtn" type="button" id="cart-open" aria-haspopup="dialog" aria-controls="cart-drawer">' +
+              '<button class="iconbtn ib-cart" type="button" id="cart-open" aria-haspopup="dialog" aria-controls="cart-drawer">' +
                 icons.cart + '<span class="label">Cart</span>' +
                 '<span class="count" id="cart-count" hidden>0</span></button>' +
-              '<button class="iconbtn burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false">' + icons.menu + '</button>' +
+              '<button class="iconbtn burger ib-menu" type="button" id="burger" aria-label="Open menu" aria-expanded="false">' + icons.menu + '</button>' +
             '</div>' +
           '</div>' +
 
@@ -1255,6 +1256,7 @@ var App = (function () {
               '<a class="btn btn-whatsapp btn-sm" href="' + WhatsApp.enquiry('a product') + '" target="_blank" rel="noopener">' + icons.whatsapp + ' WhatsApp</a>' +
             '</div>' +
           '</div></nav>' +
+          '<span class="hdr-line" aria-hidden="true"><i></i></span>' +
         '</header>' +
 
         '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">' +
@@ -1584,9 +1586,36 @@ var App = (function () {
       });
     },
 
+    /* ---------------------------------------- header light (styles.css 05b) */
+    /* A soft coloured light follows the mouse across the header and lights the
+       bottom line under it. Only the pointer position is set here: the look, the
+       light that drifts by itself and the shimmer are all CSS. Touch screens have
+       no pointer to follow and keep the idle effects. */
+    wireHeaderLight: function () {
+      var header = document.querySelector('.header');
+      if (!header || !header.querySelector('.hdr-fx')) { return; }
+      var x = 0, y = 0, t = 0;
+      function paint() {
+        t = 0;
+        header.style.setProperty('--hx', Math.round(x) + 'px');
+        header.style.setProperty('--hy', Math.round(y) + 'px');
+      }
+      header.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') { return; }
+        var r = header.getBoundingClientRect();
+        x = e.clientX - r.left;
+        y = e.clientY - r.top;
+        /* first move: put the light under the pointer before it fades in */
+        if (!header.classList.contains('is-lit')) { paint(); header.classList.add('is-lit'); return; }
+        if (!t) { t = window.requestAnimationFrame(paint); }
+      }, { passive: true });
+      header.addEventListener('pointerleave', function () { header.classList.remove('is-lit'); });
+    },
+
     /* ------------------------------------------------------------ wiring */
 
     wireHeader: function () {
+      UI.wireHeaderLight();
       var mega = document.getElementById('mega-wrap');
       var megaBtn = document.getElementById('mega-btn');
       if (mega && megaBtn) {

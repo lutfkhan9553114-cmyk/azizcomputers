@@ -2732,3 +2732,132 @@ main > .section:nth-of-type(even){
 @media (prefers-reduced-motion:reduce){
   .pdp-rating,.rev-bars i b{animation:none;}
 }
+
+
+/* ==========================================================================
+   05b  HEADER LIGHT  (every page but the homepage, where the glass bar of
+   showroom.css stands in for the header)
+   A soft coloured light drifts along the header by itself and follows the
+   mouse while it is over it (app.js -> wireHeaderLight sets --hx / --hy).
+   The bottom line lights up under the pointer, and a shimmer runs along it
+   every few seconds. Everything moves by transform and opacity only, except
+   the small delivery text whose gradient flows.
+   ========================================================================== */
+:root{
+  --hdr-c1:59,123,255;              /* light colours as r,g,b: blue, violet, pink */
+  --hdr-c2:139,92,246;
+  --hdr-c3:236,72,153;
+  --hdr-a:.3;                       /* how strong the light is */
+  --hdr-search:59,123,255;
+  --ib-saved:236,72,153;            /* button glows: saved items, cart, menu */
+  --ib-cart:59,123,255;
+  --ib-menu:139,92,246;
+  /* the top strip stays dark in both themes, so the light theme's delivery text uses brighter stops */
+  --grad-live:linear-gradient(90deg,#7FA6FF,#B79BFF,#FF7BAC,#FFC25C,#7FA6FF);
+}
+[data-theme="dark"]{
+  --hdr-c1:240,217,153;             /* gold, coral, violet */
+  --hdr-c2:224,120,90;
+  --hdr-c3:178,107,255;
+  --hdr-a:.38;
+  --hdr-search:224,120,90;
+  --ib-saved:255,123,172;
+  --ib-cart:240,217,153;
+  --ib-menu:196,155,255;
+  --grad-live:linear-gradient(90deg,#F0D999,#E0785A,#B26BFF,#F0D999);
+}
+
+.header{isolation:isolate;}
+.hdr-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+/* the rows sit above the light; the top row above the links row, so search suggestions open over it */
+.header-main{position:relative;z-index:2;}
+.navbar{position:relative;z-index:1;background:transparent;}
+
+.hdr-idle,.hdr-glow{position:absolute;left:0;border-radius:50%;will-change:transform,opacity;}
+.hdr-idle{
+  top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;
+  background:radial-gradient(closest-side,rgba(var(--hdr-c2),var(--hdr-a)),rgba(var(--hdr-c3),calc(var(--hdr-a) * .6)) 42%,rgba(var(--hdr-c1),calc(var(--hdr-a) * .3)) 68%,transparent);
+  animation:hdrDrift 26s ease-in-out infinite alternate;
+  transition:opacity .5s ease;
+}
+@keyframes hdrDrift{
+  from{transform:translate3d(6vw,-10px,0);}
+  50%{transform:translate3d(50vw,16px,0);}
+  to{transform:translate3d(94vw,-8px,0);}
+}
+.hdr-glow{
+  top:0;width:400px;height:400px;margin:-200px 0 0 -200px;
+  background:radial-gradient(closest-side,rgba(var(--hdr-c1),calc(var(--hdr-a) * 1.6)),rgba(var(--hdr-c2),var(--hdr-a)) 40%,rgba(var(--hdr-c3),calc(var(--hdr-a) * .45)) 68%,transparent);
+  transform:translate3d(var(--hx,-999px),var(--hy,-999px),0);
+  opacity:0;transition:opacity .35s ease;
+}
+.header.is-lit .hdr-glow{opacity:1;}
+.header.is-lit .hdr-idle{opacity:0;}
+
+/* the bottom line: lit under the pointer, with a shimmer every few seconds */
+.header::after{background:var(--grad-multi);}
+.hdr-line{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;overflow:hidden;pointer-events:none;}
+.hdr-line i{
+  position:absolute;top:-3px;left:0;width:300px;height:8px;margin-left:-150px;
+  background:radial-gradient(closest-side,#fff,rgb(var(--hdr-c1)) 32%,rgba(var(--hdr-c2),.9) 58%,transparent);
+  transform:translate3d(var(--hx,-999px),0,0);opacity:0;transition:opacity .35s ease;
+}
+.header.is-lit .hdr-line i{opacity:1;}
+.hdr-line::after{
+  content:"";position:absolute;top:0;left:0;width:240px;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);
+  transform:translate3d(-260px,0,0);
+  animation:hdrShimmer 6s ease-in-out 1.2s infinite;
+}
+@keyframes hdrShimmer{
+  0%{transform:translate3d(-260px,0,0);}
+  34%,100%{transform:translate3d(100vw,0,0);}
+}
+
+/* buttons glow in their own colour */
+.ib-saved{--ib:var(--ib-saved);}
+.ib-cart{--ib:var(--ib-cart);}
+.ib-menu{--ib:var(--ib-menu);}
+.header-actions .iconbtn{transition:color .25s ease,background .25s ease,box-shadow .25s ease;}
+.header-actions .iconbtn:hover,
+.header-actions .iconbtn:focus-visible{
+  color:rgb(var(--ib));background:rgba(var(--ib),.1);
+  box-shadow:0 0 0 1px rgba(var(--ib),.5),0 0 22px rgba(var(--ib),.45);
+}
+
+.search input{transition:border-color .25s ease,box-shadow .25s ease,background .25s ease;}
+/* see-through, so the light passes behind the search box too */
+.header .search input:not(:focus){background:rgba(250,250,248,.72);}
+[data-theme="dark"] .header .search input:not(:focus){background:rgba(15,18,22,.6);}
+.search input:hover{border-color:rgba(var(--hdr-search),.55);box-shadow:0 0 18px -4px rgba(var(--hdr-search),.45);}
+.search input:focus{border-color:rgb(var(--hdr-search));box-shadow:0 0 0 3px rgba(var(--hdr-search),.18),0 0 24px -4px rgba(var(--hdr-search),.55);}
+
+.brand-name{transition:text-shadow .3s ease;}
+.brand:hover .brand-name{text-shadow:0 0 18px rgba(var(--hdr-c1),.75);}
+.brand img{transition:filter .3s ease;}
+.brand:hover img{filter:drop-shadow(0 0 10px rgba(var(--hdr-c1),.6));}
+
+/* links: a gradient underline grows in on hover and stays under the current page */
+.nav-link{position:relative;transition:color .25s ease,text-shadow .25s ease;}
+.nav-link,.nav-link[aria-current="page"]{border-bottom-color:transparent;}
+.nav-link::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;
+  background:var(--grad-multi);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease);
+}
+.nav-link:hover::after,.nav-link:focus-visible::after,.nav-link[aria-current="page"]::after{transform:scaleX(1);}
+.nav-link:hover{text-shadow:0 0 14px rgba(var(--hdr-c2),.6);}
+
+/* the top strip: the delivery line written in the flowing gradient, links that glow */
+.topbar-left b{
+  background:var(--grad-live);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:hdrFlow 9s linear infinite;
+}
+@keyframes hdrFlow{to{background-position:200% 0;}}
+.topbar a,.topbar .theme-toggle{transition:color .2s ease,text-shadow .2s ease;}
+.topbar a:hover,.topbar .theme-toggle:hover{text-shadow:0 0 12px rgba(var(--hdr-c1),.8);}
+
+@media (prefers-reduced-motion:reduce){
+  .hdr-idle,.hdr-line::after,.topbar-left b{animation:none;}
+  .hdr-idle{transform:translate3d(70vw,0,0);}
+}
