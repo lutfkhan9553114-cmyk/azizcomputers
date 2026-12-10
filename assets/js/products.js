@@ -455,7 +455,7 @@ const products = [
       'Operating System Family': 'Windows',
       'Model': '14-KP0023DX'
     },
-    shelf: true,
+    shelf: false,
     stock: 10,
     sku: '14-KP0023DX',
     featured: true,
