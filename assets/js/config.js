@@ -550,7 +550,7 @@ const categories = [
 const brands = [
   'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA', 'ASRock', 'Palit', 'Sapphire',
   'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer', 'Epson',
-  'Canon', 'Brother', 'Cisco', 'Sony', 'Dyson', 'Realme', 'Xiaomi', 'Mi', 'SanDisk', 'Seagate',
+  'Canon', 'Brother', 'Cisco', 'Sony', 'Dyson', 'Realme', 'XIAOMI', 'SanDisk', 'Seagate',
   'WD', 'Kaspersky', 'Google', 'Zebra', 'JBL', 'Huawei'
 ];
 
@@ -587,8 +587,7 @@ const brandLogos = {
   'Sony': 'assets/images/brands/sony.svg',
   'Dyson': 'assets/images/brands/dyson.svg',
   'Realme': 'assets/images/brands/realme.svg',
-  'Xiaomi': 'assets/images/brands/xiaomi.svg',
-  'Mi': 'assets/images/brands/mi.svg',
+  'XIAOMI': 'assets/images/brands/xiaomi.svg',
   'SanDisk': 'assets/images/brands/sandisk.svg',
   'Seagate': 'assets/images/brands/seagate.svg',
   'WD': 'assets/images/brands/wd.svg',
@@ -622,7 +621,7 @@ const brandLogosDark = {
   'Brother': 'assets/images/brands/brother-dark.svg',
   'Sony': 'assets/images/brands/sony-dark.svg',
   'Dyson': 'assets/images/brands/dyson-dark.svg',
-  'Xiaomi': 'assets/images/brands/xiaomi-dark.svg',
+  'XIAOMI': 'assets/images/brands/xiaomi-dark.svg',
   'SanDisk': 'assets/images/brands/sandisk-dark.svg',
   'Seagate': 'assets/images/brands/seagate-dark.svg',
   'WD': 'assets/images/brands/wd-dark.svg',
