@@ -37,6 +37,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.azizcomputers.com/shop.html?category=consoles</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.azizcomputers.com/shop.html?category=keyboards</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -101,6 +107,18 @@
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=playstation-5-disc-console-new-slim-model-uae-version-works-globally-1-year</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.azizcomputers.com/product.html?p=microsoft-newxbox-series-s-512gb-ssd-all-digital-gaming-console-1-wireless</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.azizcomputers.com/product.html?p=macbook-air-13-inch-m5-chip-10-core-cpu-8-core-gpu-midnight-16gb-memory-512gb</loc>

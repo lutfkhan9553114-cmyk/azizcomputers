@@ -132,7 +132,7 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 
 ## 5. Categories and brands → `assets/js/config.js` (bottom)
 
-- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" (Consoles does this, so it is ready for your first console).
+- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" until its first product is added (Consoles, Smartphones and Pads do this).
   In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products, and a button that opens all of them.
 - **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products. Every brand in the list shows on the site, also with no products yet: its page then says "arriving soon" with a WhatsApp button.
 - **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.

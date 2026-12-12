@@ -61,6 +61,7 @@ var Showroom = (function () {
     n = n.replace(/^(?:\((?:Upgraded|Renewed)\)|Newest|New|Latest)\s+/i, '');
     if (brand && lower(n).indexOf(lower(brand) + ' ') === 0) { n = n.slice(brand.length + 1); }
     n = n.replace(/^\((?:Upgraded|Renewed)\)\s+/i, '');
+    n = n.replace(/^20\d\d\s+(?=[a-z])/i, '');   /* "2026 MacBook Pro": the year is not the model */
     n = n.split(/\s*[,|–—(]\s*|\s+-\s+|\s+with\s+/i)[0];
     n = n.replace(/\s+(?:\d{4}\s+)?(?:(?:Gaming|Business|AI\+?|Touch|Slim|Thin)\s+)*(?:Laptop|Notebook|Computer)\b.*$/i, '');
     n = n.replace(/\s+(?:2-in-1|Copilot\+? PC|Intel|AMD|NVIDIA|Core|Ryzen)\b.*$/i, '');

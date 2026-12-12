@@ -365,7 +365,9 @@ p{margin:0;}
 .mega-all:hover{border-color:rgba(var(--glow),.6);box-shadow:0 12px 24px -14px rgba(var(--glow),.9);}
 .mega-all:hover svg{transform:translateX(3px);}
 
-.mega-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px 14px;align-items:start;}
+/* up to three columns; short groups share one, so the menu never gets taller than the screen */
+.mega-groups{columns:3 190px;column-gap:14px;margin-bottom:-16px;}
+.mega-group{break-inside:avoid;padding-bottom:16px;}
 .mega-group h3{display:flex;align-items:center;gap:10px;margin:0 0 8px 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
 .mega-group h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
 .mega-group ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
@@ -662,7 +664,9 @@ p{margin:0;}
 .usp-item p{font-size:12.5px;color:var(--ink-3);}
 
 /* category tiles */
-.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;} /* fills the row whatever the number of categories */
+/* --row: how many tiles share this tile's row (pages.js), so every row is full */
+.cat-grid{display:flex;flex-wrap:wrap;gap:14px;}
+.cat-grid > .cat-tile{flex:1 1 calc((100% - (var(--row,7) - 1)*14px)/var(--row,7) - 1px);min-width:0;}
 .cat-tile{
   position:relative;display:block;aspect-ratio:4/3;overflow:hidden;
   border:1px solid var(--line);border-radius:var(--radius);
@@ -1465,7 +1469,7 @@ p{margin:0;}
    14  RESPONSIVE
    ========================================================================== */
 @media (max-width:1180px){
-  .cat-grid{grid-template-columns:repeat(3,1fr);}
+  .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);}
   .brand-strip{justify-content:center;gap:28px 32px;}
   .grid-products.cols-4{grid-template-columns:repeat(3,minmax(0,1fr));}
   .ad-side-text{display:none;}
@@ -1513,6 +1517,7 @@ p{margin:0;}
   .grid-products,.grid-products.cols-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   .pcard{--r:16px;}
   .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .cat-grid > .cat-tile:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:8/3;} /* no gap beside the last one */
   .brand-strip{gap:22px 26px;}
   .usp .wrap{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr;gap:28px;padding-block:40px 28px;}

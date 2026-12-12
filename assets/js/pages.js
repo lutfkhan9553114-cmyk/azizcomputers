@@ -105,10 +105,14 @@ var Pages = (function () {
         '<div><h3>' + esc(uspText(u.title)) + '</h3><p>' + esc(uspText(u.text)) + '</p></div></div>';
     }).join(''));
 
-     /* category tiles */
-    set('#category-grid', categories.map(function (c) {
+     /* category tiles: one row for up to seven, then rows of about the same
+        length (nine = 4 + 5), so no tile is ever left alone on its own row */
+    var many = categories.length, rows = many < 8 ? 1 : Math.ceil(many / 6);
+    var short = Math.floor(many / rows), shortRows = rows - many % rows;
+    set('#category-grid', categories.map(function (c, i) {
+      var inRow = i < short * shortRows ? short : short + 1;
       var n = C.countIn(c.slug), count = n ? n + (n === 1 ? ' item' : ' items') : 'Arriving soon';
-      return '<a class="cat-tile" href="shop.html?category=' + encodeURIComponent(c.slug) +
+      return '<a class="cat-tile" style="--row:' + inRow + '" href="shop.html?category=' + encodeURIComponent(c.slug) +
         '" aria-label="' + esc(c.name) + ', ' + count + '">' +
         A.imgTag(c.image, c.name) +
         '<span class="cat-tile-label"><h3>' + esc(c.name) + '</h3>' +

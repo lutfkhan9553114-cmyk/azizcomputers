@@ -443,7 +443,7 @@ const storeConfig = {
   showroom: {
     enabled: true,
     intro: true,
-    brands: ['Asus', 'MSI', 'Lenovo', 'HP', 'Dell', 'Acer', 'Razer'],
+    brands: ['Apple', 'Asus', 'MSI', 'Lenovo', 'HP', 'Dell', 'Acer', 'Razer'],
     showcase: 'B0F8HLG93M',            // ASUS ROG Strix G18 (G815LW)
     title: 'Welcome to the store.',
     text: 'Walk along our laptop wall: {count} machines from {brands} brands, picked at the counter and in stock in Bur Dubai today.'
@@ -527,6 +527,10 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1696710257827-75e2e5954059?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
   { slug: 'consoles',       name: 'Consoles',         group: 'Systems',     icon: 'gamepad',  featured: true,  showEmpty: true,
     image: 'assets/images/consoles.svg' },
+  { slug: 'smartphones',    name: 'Smartphones',      group: 'Mobile',      icon: 'smartphone', featured: true, showEmpty: true,
+    image: 'assets/images/smartphones.svg' },
+  { slug: 'pads',           name: 'Pads',             group: 'Mobile',      icon: 'tablet',   featured: true,  showEmpty: true,
+    image: 'assets/images/pads.svg' },
   { slug: 'monitors',       name: 'Monitors',         group: 'Peripherals', icon: 'monitor',  featured: true,
     image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=70' },
   { slug: 'keyboards',      name: 'Keyboards',        group: 'Peripherals', icon: 'keyboard', featured: false,

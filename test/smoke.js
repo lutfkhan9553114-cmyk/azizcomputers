@@ -106,9 +106,11 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     assert.deepStrictEqual(page.categories.map((c) => c.slug), ['laptops', 'nothing-yet']);
     assert.strictEqual(page.brands.length, 2);
   });
-  await ok('the Consoles category is there, with its picture and icon', () => {
-    const c = categories.find((x) => x.slug === 'consoles');
-    assert(c && (c.showEmpty || products.some((p) => p.category === 'consoles')), 'Consoles would be hidden');
+  await ok('Consoles, Smartphones and Pads are there, and every category has its picture and icon', () => {
+    ['consoles', 'smartphones', 'pads'].forEach((slug) => {
+      const c = categories.find((x) => x.slug === slug);
+      assert(c && (c.showEmpty || products.some((p) => p.category === slug)), slug + ' would be hidden');
+    });
     const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
     categories.forEach((x) => {
       if (x.image && !/^https?:/.test(x.image)) { assert(fs.existsSync(path.join(root, x.image)), x.slug + ': missing ' + x.image); }
