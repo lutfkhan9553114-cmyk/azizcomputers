@@ -8,6 +8,55 @@
 
 const products = [
   {
+    id: 'B0CN5RCWDD',
+    name: 'PlayStation 5 Disc Console (New Slim Model )- UAE Version (Works Globally) , 1 Year Manufacturer Warranty',
+    slug: 'playstation-5-disc-console-new-slim-model-uae-version-works-globally-1-year',
+    brand: 'Sony',
+    category: 'consoles',
+    subcategory: '',
+    price: 2500,
+    salePrice: 2425,
+    images: ['https://m.media-amazon.com/images/I/51tSjJJl82L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51NO7vddw2L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51pZ7SoiEyL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71nOhDasoSL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81CvLqHGgBL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81ZML1gck3L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/81UyVrpHAxL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61VXX7oltdL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/613whhRDmPL._AC_SL1500_.jpg'],
+    shortDescription: 'Slim Design - With PS5 Disc Console, players get powerful gaming technology packed inside a sleek and compact console design.',
+    description: 'Slim Design - With PS5 Disc Console, players get powerful gaming technology packed inside a sleek and compact console design. Experience lightning-fast loading with an ultra-high-speed SSD, deeper immersion with support for haptic feedback, adaptive triggers and 3D Audio, and an all-new generation of incredible PlayStation games. Breathtaking Immersion - discover a deeper gaming experience with support for haptic feedback, adaptive triggers, and 3D Audio technology. Vertical Stand sold separately. IMPORTANT NOTICE From Jan. 2028, newly released games on PlayStation will be available for purchase on PlayStation Store and at retailers in digital format only. Discs for games released before Jan. 2028 can continue to be played on this console. Slim Design - With PS5 Disc Console, players get powerful gaming technology packed inside a sleek and compact console design.',
+    specifications: {
+      'Language': 'English',
+      'Product Dimensions': '17 x 43 x 35 cm; 5.44 kg',
+      'Release date': '22 December 2023',
+      'Model': 'CFI2116A01Y'
+    },
+    gaming: true,
+    stock: 10,
+    sku: 'CFI2116A01Y',
+    featured: false,
+    newProduct: true,
+    tags: ['sony']
+  },
+  {
+    id: 'B09N7JBPWD',
+    name: 'Microsoft NewXbox Series S 512GB SSD All-Digital Gaming Console + 1 Wireless Controller, White - 1440p Resolution, Up to 120 FPS, 802.11ac 2x2 WiFi WEPGPY USB_Cable',
+    slug: 'microsoft-newxbox-series-s-512gb-ssd-all-digital-gaming-console-1-wireless',
+    brand: 'Microsoft',
+    category: 'consoles',
+    subcategory: '',
+    price: 2409,
+    salePrice: 2337,
+    images: ['https://m.media-amazon.com/images/I/71H2uheuqJL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61mRVct105L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/615zNvWew7L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/31FodVYv3hL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/41JRFnl5xqL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51H9i2h0ALL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/619ym-qa4xL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/61Z70zhvkNL._AC_SL1138_.jpg'],
+    shortDescription: 'What\'s in the box: Xbox Series S 512GB console, 1 Xbox Wireless Controller, High Speed HDMI cable.',
+    description: 'What\'s in the box: Xbox Series S 512GB console, 1 Xbox Wireless Controller, High Speed HDMI cable. CPU: 8X Cores @ 3.6 GHz (3.4 GHz w/SMT) Custom Zen 2 CPU; GPU: 4 TFLOPS, 20 CUs @1.565 GHz Custom RDNA 2 GPU; SOC Die Size: 197.05 mm2. Memory: 10GB GDDR6 128 bit-wide bus; Memory Bandwidth: 8GB @ 224 GB/s, 2GB @ 56 GB/s.; Internal Storage: 512GB Custom NVME SSD. Gaming Resolution: 1440p; Performance Target: Up to 120 FPS; HDMI Features: Auto Low Latency Mode, HDMI Variable Refresh Rate, AMD FreeSync. Bundled with Ultra High Speed WEPGPY USB_Extension_Cable. ProcessorCPU: 8X Cores @ 3.6 GHz (3.4 GHz w/SMT) Custom Zen 2 CPUGPU: 4 TFLOPS, 20 CUs @1.565 GHzMemory & StorageMemory: 10GB GDDR6 128 bit-wide busMemory Bandwidth: 8GB @ 224 GB/s, 2GB @ 56 GB/s.Internal Storage: 512GB Custom NVME SSDI/O Throughput: 2.4 GB/s (Raw), 4.8 GB/s (Compressed, with custom hardware decompression block)Expandable Storage: Support for 1TB Seagate Expansion Card for Xbox Series X|S matches internal storage exactly (sold separately). Support for USB 3.1 external HDD (sold separately)Video CapabilitiesGaming Resolution: 1440pPerformance Target: Up to 120 FPSHDMI Features: Auto Low Latency Mode. HDMI Variable Refresh Rate. AMD FreeSyncSound CapabilitiesL-PCM, up to 7.1Dolby Digital 5.1DTS 5.1Dolby TrueHD with AtmosPorts & Connectivity1 x HDMI 2.1 port3 x USB 3.1 Gen 1 portsWireless: 802.11ac dual bandEthernet: 802.3 10/100/1000Accessories radio: Dedicated dual band Xbox Wireless radioDimensions & Weight10.8" x 5.9" x 2.6", 4.25 lbsWhat\'s in the BoxXbox Series S consoleXbox Wireless ControllerHigh Speed HDMI cable',
+    specifications: {
+      'Batteries': '2 AAA batteries required. (included)',
+      'Product Dimensions': '27.48 x 15.09 x 6.48 cm; 1.93 kg',
+      'Model': 'X'
+    },
+    gaming: true,
+    stock: 10,
+    sku: 'X',
+    featured: false,
+    newProduct: true,
+    tags: ['microsoft']
+  },
+  {
     id: 'lap-002',
     name: 'MacBook Air, 13-inch, M5 Chip, 10-core CPU, 8-core GPU, Midnight, 16GB memory, 512GB storage',
     slug: 'macbook-air-13-inch-m5-chip-10-core-cpu-8-core-gpu-midnight-16gb-memory-512gb',
