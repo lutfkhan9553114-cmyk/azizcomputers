@@ -579,7 +579,24 @@ const brandLogos = {
   'Palit': 'assets/images/brands/palit.svg',
   'Sapphire': 'assets/images/brands/sapphire.svg',
   'LogiTech': 'assets/images/brands/logitech.svg',
-  'Razer': 'assets/images/brands/razer.svg'
+  'Razer': 'assets/images/brands/razer.svg',
+  'Epson': 'assets/images/brands/epson.svg',
+  'Canon': 'assets/images/brands/canon.svg',
+  'Brother': 'assets/images/brands/brother.svg',
+  'Cisco': 'assets/images/brands/cisco.svg',
+  'Sony': 'assets/images/brands/sony.svg',
+  'Dyson': 'assets/images/brands/dyson.svg',
+  'Realme': 'assets/images/brands/realme.svg',
+  'Xiaomi': 'assets/images/brands/xiaomi.svg',
+  'Mi': 'assets/images/brands/mi.svg',
+  'SanDisk': 'assets/images/brands/sandisk.svg',
+  'Seagate': 'assets/images/brands/seagate.svg',
+  'WD': 'assets/images/brands/wd.svg',
+  'Kaspersky': 'assets/images/brands/kaspersky.svg',
+  'Google': 'assets/images/brands/google.svg',
+  'Zebra': 'assets/images/brands/zebra.svg',
+  'JBL': 'assets/images/brands/jbl.svg',
+  'Huawei': 'assets/images/brands/huawei.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -599,5 +616,17 @@ const brandLogosDark = {
   'Palit': 'assets/images/brands/palit-dark.svg',
   'Sapphire': 'assets/images/brands/sapphire-dark.svg',
   'LogiTech': 'assets/images/brands/logitech-dark.svg',
-  'Razer': 'assets/images/brands/razer-dark.svg'
+  'Razer': 'assets/images/brands/razer-dark.svg',
+  'Epson': 'assets/images/brands/epson-dark.svg',
+  'Canon': 'assets/images/brands/canon-dark.svg',
+  'Brother': 'assets/images/brands/brother-dark.svg',
+  'Sony': 'assets/images/brands/sony-dark.svg',
+  'Dyson': 'assets/images/brands/dyson-dark.svg',
+  'Xiaomi': 'assets/images/brands/xiaomi-dark.svg',
+  'SanDisk': 'assets/images/brands/sandisk-dark.svg',
+  'Seagate': 'assets/images/brands/seagate-dark.svg',
+  'WD': 'assets/images/brands/wd-dark.svg',
+  'Kaspersky': 'assets/images/brands/kaspersky-dark.svg',
+  'Zebra': 'assets/images/brands/zebra-dark.svg',
+  'Huawei': 'assets/images/brands/huawei-dark.svg'
 };

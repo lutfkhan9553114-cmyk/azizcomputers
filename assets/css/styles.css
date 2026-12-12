@@ -1962,7 +1962,9 @@ a:hover .promo-cta span, .pstrip:hover .promo-cta span{transform:translateX(4px)
 
 /* ---- scroll reveal: fx.js adds .rv, then .rv-in once it is on screen ---- */
 .fx-on .rv{opacity:0;transform:translateY(34px) scale(.97);}
-.fx-on .rv.rv-in{
+/* .rv-in twice on purpose: it has to beat the starting positions below, or the
+   block waits off to the side and then jumps into place */
+.fx-on .rv.rv-in.rv-in{
   opacity:1;transform:none;
   transition:opacity .7s var(--ease) var(--rv-d,0ms),transform .9s cubic-bezier(.16,1,.3,1) var(--rv-d,0ms);
 }
