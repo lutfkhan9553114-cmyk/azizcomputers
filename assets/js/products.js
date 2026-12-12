@@ -83,6 +83,7 @@ const products = [
       'Included components': 'Mac mini, Power cord',
       'Colour': 'Silver'
     },
+    gaming: true,
     stock: 100,
     sku: 'B0HGGGN3R4',
     featured: false,
@@ -112,6 +113,7 @@ const products = [
       'Included components': 'Mac mini, Power cord',
       'Colour': 'Silver'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0HGGLZC9G',
     featured: false,
@@ -305,6 +307,7 @@ const products = [
       'Model': 'PREDATOR HELIOS NEO 16 AI'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'PREDATOR HELIOS NEO 16 AI',
     featured: false,
@@ -349,6 +352,7 @@ const products = [
       'Screen Size': '16 Inches',
       'Resolution': '1920x1200'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0HV83X986',
     featured: false,
@@ -738,6 +742,7 @@ const products = [
       'Compatible Devices': 'USB devices, HDMI displays, Wi-Fi-enabled devices',
       'Model': 'B5EQ3UA#ABA'
     },
+    gaming: true,
     stock: 10,
     sku: 'B5EQ3UA#ABA',
     featured: false,
@@ -783,6 +788,7 @@ const products = [
       'Item Dimensions L x W x Thickness': '36L x 4W x 30Th centimeters',
       'Model': '15-FA2013DX'
     },
+    gaming: true,
     stock: 10,
     sku: '15-FA2013DX',
     featured: false,
@@ -828,6 +834,7 @@ const products = [
       'Item Dimensions L x W x Thickness': '36L x 4W x 30Th centimeters',
       'Model': '15-FA2013DX'
     },
+    gaming: true,
     stock: 10,
     sku: '15-FA2013DX-2',
     featured: false,
@@ -873,6 +880,7 @@ const products = [
       'Item Dimensions L x W x Thickness': '36L x 4W x 30Th centimeters',
       'Model': '15-FA2013DX'
     },
+    gaming: true,
     stock: 10,
     sku: '15-FA2013DX-3',
     featured: false,
@@ -918,6 +926,7 @@ const products = [
       'Item Dimensions L x W x Thickness': '36L x 4W x 30Th centimeters',
       'Model': '15-FA2013DX'
     },
+    gaming: true,
     stock: 10,
     sku: '15-FA2013DX-4',
     featured: false,
@@ -947,6 +956,7 @@ const products = [
       'Special features': 'Backlit Keyboard',
       'Graphics card description': 'Dedicated'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0FLPZPRH9',
     featured: false,
@@ -993,6 +1003,7 @@ const products = [
       'Model': 'Victus15'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'Victus15',
     featured: false,
@@ -1039,6 +1050,7 @@ const products = [
       'Model': 'G815LW-G18.U95080'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'G815LW-G18.U95080',
     featured: true,
@@ -1085,6 +1097,7 @@ const products = [
       'Model': '9S7-15M352-619'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: '9S7-15M352-619',
     featured: true,
@@ -1175,6 +1188,7 @@ const products = [
       'Theme': 'Gaming',
       'Model': 'G213 Prodigy'
     },
+    gaming: true,
     stock: 10,
     sku: 'G213 Prodigy',
     featured: false,
@@ -1220,6 +1234,7 @@ const products = [
       'Finish': 'Matte',
       'Model': 'RZ01-04000100-R3M1'
     },
+    gaming: true,
     stock: 10,
     sku: 'RZ01-04000100-R3M1',
     featured: false,
@@ -1265,6 +1280,7 @@ const products = [
       'Graphics Ram Type': 'GDDR7',
       'Model': '83LY000LUS'
     },
+    gaming: true,
     stock: 10,
     sku: '83LY000LUS',
     featured: true,
@@ -1311,6 +1327,7 @@ const products = [
       'Model': 'FA808UH-RS74'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'FA808UH-RS74',
     featured: false,
@@ -1357,6 +1374,7 @@ const products = [
       'Model': 'G615JMR-AS74'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'G615JMR-AS74',
     featured: true,
@@ -1494,6 +1512,7 @@ const products = [
       'Model': 'B0FWCQ2B6J'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'B0FWCQ2B6J',
     featured: true,
@@ -1584,6 +1603,7 @@ const products = [
       'UPC': '197961927917'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: '9R181AA#ABB',
     featured: true,
@@ -1629,6 +1649,7 @@ const products = [
       'Compatible Devices': 'External displays, keyboards, mice, storage devices, printers, and other USB/Bluetooth peripherals',
       'Model': '83LY00'
     },
+    gaming: true,
     stock: 10,
     sku: '83LY00',
     featured: false,
@@ -1811,6 +1832,7 @@ const products = [
       'Model': 'Alienware 16 Aurora AC16250'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'Alienware 16 Aurora AC16250',
     featured: false,
@@ -1871,6 +1893,7 @@ const products = [
       'Weight': '2.45 kg',
       'Warranty': '1 year'
     },
+    gaming: true,
     stock: 5,
     sku: 'LAP-LEG5-001',
     featured: false,
@@ -1897,6 +1920,7 @@ const products = [
       'Graphics': 'RTX 5060 8GB',
       'Warranty': '3 Years'
     },
+    gaming: true,
     stock: 10,
     sku: 'CVHI3AE894SH',
     featured: false,
@@ -1923,6 +1947,7 @@ const products = [
       'Graphics': 'RTX 3050 4GB',
       'Warranty': '1 Year'
     },
+    gaming: true,
     stock: 10,
     sku: '9S7-16RK11-653',
     featured: false,
@@ -1949,6 +1974,7 @@ const products = [
       'Graphics': 'RTX 5050 8GB',
       'Warranty': '1 Year'
     },
+    gaming: true,
     stock: 10,
     sku: '9S7-15QL42-224',
     featured: false,
@@ -1976,6 +2002,7 @@ const products = [
       'Warranty': '1 Year'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: '9S7-15QL42-223',
     featured: false,
@@ -2003,6 +2030,7 @@ const products = [
       'Warranty': '1 Year'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: '83KY001PAX',
     featured: true,
@@ -2056,6 +2084,7 @@ const products = [
       'Warranty': '1 Year'
     },
     shelf: true,
+    gaming: true,
     stock: 5,
     sku: '9S7-15FK15-254',
     featured: false,
@@ -2126,6 +2155,7 @@ const products = [
       'Memory': 'GDDR7 12GB',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070AORUSM-12GD',
     featured: false,
@@ -2148,6 +2178,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N3060GAMING-OC-8GD',
     featured: false,
@@ -2192,6 +2223,7 @@ const products = [
       'Memory': '16GB GDDR7',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50620H-10M',
     featured: false,
@@ -2238,6 +2270,7 @@ const products = [
       'Cores': '8960 CUDA Cores',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'B11F3AA',
     featured: false,
@@ -2284,6 +2317,7 @@ const products = [
       'Cores': '8960 CUDA Cores',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'VCNTRTXPRO4000-SB',
     featured: false,
@@ -2305,6 +2339,7 @@ const products = [
     specifications: {
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: '8D6B7AA',
     featured: false,
@@ -2326,6 +2361,7 @@ const products = [
     specifications: {
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'VCNRTXA400-SB',
     featured: false,
@@ -2370,6 +2406,7 @@ const products = [
       'SKU': 'ZT-A30500K-10M',
       'Warranty': '1 Year'
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-A30500K-10M',
     featured: false,
@@ -2393,6 +2430,7 @@ const products = [
       'Cores': '384 CUDA Cores',
       'Interface': 'PCI Express 2.0'
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0H20-M0NA00',
     featured: false,
@@ -2437,6 +2475,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5050WF2-OC-8GD',
     featured: false,
@@ -2459,6 +2498,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5050GAMING-OC-8GD',
     featured: false,
@@ -2481,6 +2521,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50500E-10M',
     featured: false,
@@ -2503,6 +2544,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N406TEAGLE-OC-8GD',
     featured: false,
@@ -2525,6 +2567,7 @@ const products = [
       'Memory': 'GDDR6 8GB',
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N406TWF2-OC-8GD',
     featured: false,
@@ -2568,6 +2611,7 @@ const products = [
       'Memory': 'GDDR6 6GB',
       'Interface': 'PCI Express 4.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N3050WF2OC-V2-6GD',
     featured: false,
@@ -2590,6 +2634,7 @@ const products = [
       'Memory': 'GDDR7 16GB',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M30-M0NA00',
     featured: false,
@@ -2613,6 +2658,7 @@ const products = [
       'SKU': '90YV0LV0-M0NA00',
       'Warranty': '1 Year'
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LV0-M0NA00',
     featured: false,
@@ -2659,6 +2705,7 @@ const products = [
       'Cores': '4608 CUDA Cores',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG5060T16DFXPB1-O',
     featured: false,
@@ -2682,6 +2729,7 @@ const products = [
       'Cores': '14080 CUDA Cores',
       'Interface': 'PCI Express 5.0'
     },
+    gaming: true,
     stock: 10,
     sku: 'VCNRTXPRO5000-72-E-DU',
     featured: false,
@@ -2742,6 +2790,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5060</li>\n\n<li>Engine Clock: 2527 MHz</li>\n\n<li>Video Memory: 8GB GDDR7</li>\n\n<li>AI Performance: 614 AI TOPs</li>\n\n<li>CUDA Cores: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50600Q-10M',
     featured: false,
@@ -2762,6 +2811,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5060</li>\n\n<li>Engine Clock: 2497 MHz</li>\n\n<li>Video Memory: 8GB GDDR7</li>\n\n<li>AI Performance: 614 AI TOPS</li>\n\n<li>CUDA Cores: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50600E2-10M',
     featured: false,
@@ -2782,6 +2832,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5060</li>\n\n<li>Engine Clock: 2497 MHz</li>\n\n<li>Video Memory: 8GB GDDR7</li>\n\n<li>AI Performance: 614 AI TOPS</li>\n\n<li>CUDA Cores: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50600E-10M',
     featured: false,
@@ -2802,6 +2853,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Boost Clock: Up to 2527 MHz</li>\n\n<li>CUDA Cores: 3840</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50600H-10M',
     featured: false,
@@ -2822,6 +2874,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2550 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060EAGLEMAX-OC-8',
     featured: false,
@@ -2842,6 +2895,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2512 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060WF2MAX-OC-8GD',
     featured: false,
@@ -2862,6 +2916,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2588 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TGAMING-OC-16',
     featured: false,
@@ -2882,6 +2937,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2512 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060WF2-OC-8GD',
     featured: false,
@@ -2902,6 +2958,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12GB</li>\n\n<li>Engine Clock: 2587 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 988 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070EAGLE OC-ICE',
     featured: false,
@@ -2922,6 +2979,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Extreme Performance: 2617 MHz (MSI Center)</li>\n\n<li>Engine Clock Boost: 2602 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V536-023',
     featured: false,
@@ -2942,6 +3000,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5070</li>\n\n<li>Engine Clock: 2587 MHz</li>\n\n<li>Video Memory: 12GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070EAGLE-OC-12GD',
     featured: false,
@@ -2962,6 +3021,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5070</li>\n\n<li>Engine Clock: 2625 MHz</li>\n\n<li>Video Memory: 12GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V532-255',
     featured: false,
@@ -2982,6 +3042,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Boost Clock: Up to 2602 MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50610H-10M',
     featured: false,
@@ -3022,6 +3083,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4070 Ti Super</li>\n\n<li>Memory: GDDR6X 16GB</li>\n\n<li>Engine Clock: 2655 MHz</li>\n\n<li>CUDA Core: 8448</li>\n\n<li>AI Performance: 706 TOPS</li>\n\n<li>Memory Speed: 21 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N407TSGAMING-OC-1',
     featured: false,
@@ -3042,6 +3104,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>32 GB GDDR7</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Engine Clock: 2610 MHz</li>\n\n<li>CUDA Cores: 21760</li>\n\n<li>Memory Interface: 512-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LW0-M0NA00',
     featured: false,
@@ -3062,6 +3125,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Extreme Performance: 2617 MHz (MSI Center)</li>\n\n<li>Engine Clock Boost: 2602 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V536-024-001',
     featured: false,
@@ -3082,6 +3146,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: AMD Radeon RX 9070 XT</li>\n\n<li>Engine Clock: Up to 3060 MHz Boost</li>\n\n<li>Video Memory: 16GB GDDR6</li>\n\n<li>Stream Processors: 4096</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-R907XGAMING-OC-ICE',
     featured: false,
@@ -3102,6 +3167,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5060</li>\n\n<li>Engine Clock: 2550 MHz</li>\n\n<li>Video Memory: 8GB GDDR7</li>\n\n<li>AI Performance: 614 AI TOPS</li>\n\n<li>CUDA Cores: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060EAGLE-OC-8GD',
     featured: false,
@@ -3122,6 +3188,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5080</li>\n\n<li>Engine Clock: 2655 MHz</li>\n\n<li>Video Memory: 16GB GDDR7</li>\n\n<li>AI Performance: 1801 TOPs</li>\n\n<li>CUDA Cores: 10,752</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V531-658',
     featured: false,
@@ -3142,6 +3209,7 @@ const products = [
     description: '<ul>\n\n <li>NVIDIA® GeForce RTX 5070 Ti</li>\n\n <li>Memory: 16GB GDDR7</li>\n\n <li>Memory Bus: 256-bit</li>\n\n <li>Core Clock: 2670 MHz</li>\n\n <li>CUDA Cores: 8960 Units</li>\n\n <li>Memory Speed: 28 Gbps</li>\n\n <li>Digital Max Resolution: 7680 x 4320</li>\n\n <li>Power Connectors: 16-pin (12V-2x6) x 1</li>\n\n <li>1 Year Warranty</li>\n\n </ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TAORUS-M-16GD',
     featured: false,
@@ -3162,6 +3230,7 @@ const products = [
     description: '<ul>\n\n <li>NVIDIA® GeForce RTX 5060 Ti</li>\n\n <li>Memory: 8GB GDDR7</li>\n\n <li>Memory Bus: 128-bit</li>\n\n <li>Core Clock: 2617 MHz</li>\n\n <li>CUDA Cores: 4608 Units</li>\n\n <li>Memory Speed: 28 Gbps</li>\n\n <li>Digital Max Resolution: 7680 x 4320</li>\n\n <li>Power Connectors: 8-pin x 1</li>\n\n <li>1 Year Warranty</li>\n\n </ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TEAGLEMAX-OC-8',
     featured: false,
@@ -3182,6 +3251,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5070</li>\n\n<li>Engine Clock: 2557 MHz</li>\n\n<li>Video Memory: 12GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V532-004',
     featured: false,
@@ -3202,6 +3272,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: NVIDIA GeForce RTX 5070</li>\n\n<li>Engine Clock: 2557 MHz</li>\n\n<li>Video Memory: 12GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Bus Standard: PCIe 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V532-009',
     featured: false,
@@ -3222,6 +3293,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: AMD Radeon RX 9070 XT</li>\n\n<li>Graphics Memory: 16GB GDDR6</li>\n\n<li>Boost Clock: Up to 3100MHz</li>\n\n<li>Game Clock: 2570MHz</li>\n\n<li>Stream Processors: 4096</li>\n\n<li>Memory Speed: 20Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Maximum Resolution: 7680 × 4320</li>\n\n<li>Maximum Displays: 4</li>\n\n<li>Recommended PSU: 850W</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90-GA5HZZ-00UANF',
     featured: false,
@@ -3242,6 +3314,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Graphics Memory: 8GB GDDR7</li>\n\n<li>Boost Clock: 2587MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Maximum Resolution: 7680 × 4320</li>\n\n<li>Maximum Displays: 4</li>\n\n<li>Recommended PSU: 650W</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TWF2OC-8GD',
     featured: false,
@@ -3262,6 +3335,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 5090</li>\n\n<li>Graphics Memory: 32GB GDDR7</li>\n\n<li>Boost Clock: 2407MHz</li>\n\n<li>CUDA Cores: 21,760</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Maximum Resolution: 7680 × 4320</li>\n\n<li>Maximum Displays: 4</li>\n\n<li>Video Outputs: 3 x DisplayPort 2.1, 1 x HDMI 2.1</li>\n\n<li>USB Ports: Thunderbolt 5 Type-C, USB 3.2 Gen 2 Type-C</li>\n\n<li>Power Supply: 850W, &gt;90% Efficiency</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5090IXEB-32GD',
     featured: false,
@@ -3282,6 +3356,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Graphics Memory: 16GB GDDR7</li>\n\n<li>Boost Clock: Up to 2572MHz</li>\n\n<li>Graphics Clock: 2407MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Maximum Resolution: 7680 × 4320</li>\n\n<li>Maximum Displays: 4</li>\n\n<li>Recommended PSU: 600W</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'NE7506T019T1-GB2061S',
     featured: false,
@@ -3302,6 +3377,7 @@ const products = [
     description: '<ul>\n\n<li>GPU: NVIDIA GeForce RTX 4060</li>\n\n<li>Boost Clock: 2460MHz</li>\n\n<li>Memory: 8GB GDDR6</li>\n\n<li>Memory Speed: 17Gbps</li>\n\n<li>Memory Bus: 128-bit</li>\n\n<li>AI Performance: 242 TOPS</li>\n\n<li>CUDA Cores: 3072</li>\n\n<li>Interface: PCI Express 4.0</li>\n\n<li>Connectivity: DisplayPort 1.4a, HDMI</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-D40600E-10M',
     featured: false,
@@ -3322,6 +3398,7 @@ const products = [
     description: '<ul>\n\n<li>GPU: NVIDIA GeForce RTX 2060</li>\n\n<li>Boost Clock: 1830MHz</li>\n\n<li>Memory: 6GB GDDR6</li>\n\n<li>Memory Speed: 14Gbps</li>\n\n<li>Memory Bus: 192-bit</li>\n\n<li>CUDA Cores: 1920</li>\n\n<li>Interface: PCI Express 3.0</li>\n\n<li>Connectivity: DisplayPort 1.4a, HDMI</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V375-009',
     featured: false,
@@ -3342,6 +3419,7 @@ const products = [
     description: '<ul>\n\n<li>GPU: NVIDIA GeForce RTX 3050</li>\n\n<li>Boost Clock: 1807MHz</li>\n\n<li>Memory: 8GB GDDR6</li>\n\n<li>Memory Speed: 14Gbps</li>\n\n<li>Memory Bus: 96-bit</li>\n\n<li>CUDA Cores: 2304</li>\n\n<li>Interface: PCI Express 4.0</li>\n\n<li>Connectivity: DisplayPort 1.4a, HDMI, DL-DVI-D</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V809-4419',
     featured: false,
@@ -3362,6 +3440,7 @@ const products = [
     description: '<ul>\n\n<li>GPU: NVIDIA GeForce RTX 5090</li>\n\n<li>Boost Clock: 2730MHz</li>\n\n<li>Memory: 32GB GDDR7</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Bus: 512-bit</li>\n\n<li>AI Performance: 3352 TOPs</li>\n\n<li>CUDA Cores: 21760</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Connectivity: HDMI 2.1b, DisplayPort 2.1b</li>\n\n<li>Maximum Resolution: 7680 × 4320</li>\n\n<li>Maximum Displays: 4</li>\n\n<li>Recommended PSU: 1000W</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5090AORUS-IF-32GD',
     featured: false,
@@ -3382,6 +3461,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: AMD Radeon RX 9060 XT</li>\n\n<li>Boost Clock Speed: Up to 3320 MHz</li>\n\n<li>Memory Size: 16GB GDDR6</li>\n\n<li>Memory Bus: 128-bit</li>\n\n<li>Memory Clock Speed: 20 Gbps</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Ports: DisplayPort 2.1a, HDMI 2.1b</li>\n\n<li>Cooling System: WINDFORCE Cooling System</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-R9060XTGAMING-OC-1',
     featured: false,
@@ -3402,6 +3482,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics Engine: AMD Radeon RX 9060 XT</li>\n\n<li>Boost Clock Speed: Up to 3320 MHz</li>\n\n<li>Memory Size: 16GB GDDR6</li>\n\n<li>Memory Bus: 128-bit</li>\n\n<li>Memory Clock Speed: 20 Gbps</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n<li>Ports: DisplayPort 2.1a, HDMI 2.1b</li>\n\n<li>Color: White</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-906XGAMING-OC-ICE',
     featured: false,
@@ -3422,6 +3503,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: 772 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Core Clock: 2587 MHz</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TWF2MAX-OC-16G',
     featured: false,
@@ -3442,6 +3524,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI Performance: 1801 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Core Clock: 2805 MHz</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Architecture: NVIDIA Blackwell</li>\n\n<li>Ray Tracing Performance: 171 TFLOPS</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080AORUS-M-16GD',
     featured: false,
@@ -3462,6 +3545,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: 32GB GDDR7</li>\n\n<li>CUDA Cores: 21760</li>\n\n<li>AI Performance: 3352 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Core Clock: 2655 MHz</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Architecture: NVIDIA Blackwell</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Maximum Display Support: 4</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-5090AORUSST-ICE-32',
     featured: false,
@@ -3482,6 +3566,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI Performance: 1801 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2730 MHz</li>\n\n<li>Engine Clock Default mode: 2700 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Maximum Display Support: 4</li>\n\n<li>Recommended PSU: 850W</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N30-M0NA00',
     featured: false,
@@ -3502,6 +3587,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: 759 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2602 MHz</li>\n\n<li>Engine Clock Default mode: 2572 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Maximum Display Support: 4</li>\n\n<li>Recommended PSU: 550W</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MP3-M0NA00',
     featured: false,
@@ -3522,6 +3608,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: 32GB GDDR7</li>\n\n<li>CUDA Cores: 21760</li>\n\n<li>AI Performance: 3352 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2760 MHz</li>\n\n<li>Engine Clock Default mode: 2730 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Maximum Display Support: 4</li>\n\n<li>Recommended PSU: 1000W</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0NF2-M0NA00',
     featured: false,
@@ -3542,6 +3629,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI Performance: 1801 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2730 MHz</li>\n\n<li>Engine Clock Default mode: 2700 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Maximum Display Support: 4</li>\n\n<li>Recommended PSU: 850W</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M32-M0NA00',
     featured: false,
@@ -3582,6 +3670,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 3050</li>\n\n<li>Memory: 6GB GDDR6</li>\n\n<li>CUDA Cores: 2304</li>\n\n<li>Bus Standard: PCI Express 4.0</li>\n\n<li>Core Clock: 1792 MHz</li>\n\n<li>Memory Speed: 14000 MHz (14 Gbps)</li>\n\n<li>Memory Interface: 96-bit</li>\n\n<li>Architecture: NVIDIA Ampere</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N3050WF2OCV2-8GD',
     featured: false,
@@ -3602,6 +3691,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9070</li>\n\n<li>Memory: 16GB GDDR6</li>\n\n<li>Stream Processors: 3584</li>\n\n<li>AI Performance: 578 AI TOPS (Peak FP8 with Sparsity)</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: up to 2610 MHz</li>\n\n<li>Engine Clock Default mode: up to 2590 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Architecture: AMD RDNA 4</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MQ0-M0NA00',
     featured: false,
@@ -3622,6 +3712,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: 32GB GDDR7</li>\n\n<li>CUDA Cores: 21760</li>\n\n<li>AI Performance: 3352 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2580 MHz</li>\n\n<li>Engine Clock Default mode: 2550 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LY0-M0NA00',
     featured: false,
@@ -3642,6 +3733,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: 16GB GDDR7</li>\n\n<li>CUDA Cores: 8960</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2610 MHz</li>\n\n<li>Engine Clock Default mode: 2588 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0NR0-M0NA00',
     featured: false,
@@ -3662,6 +3754,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5050</li>\n\n<li>Memory: 8GB GDDR6</li>\n\n<li>CUDA Cores: 2560</li>\n\n<li>AI Performance: 421 AI TOPS</li>\n\n<li>Bus Standard: PCI Express 5.0</li>\n\n<li>Engine Clock OC mode: 2707 MHz</li>\n\n<li>Engine Clock Default mode: 2677 MHz (Boost Clock)</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N70-M0NA00',
     featured: false,
@@ -3682,6 +3775,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2542 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TEAGLEOC-ICE-1',
     featured: false,
@@ -3702,6 +3796,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2497 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TWF30C-16GD',
     featured: false,
@@ -3722,6 +3817,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2452 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TWF3-16GD',
     featured: false,
@@ -3742,6 +3838,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2542 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TEAGLE-OC-16G',
     featured: false,
@@ -3762,6 +3859,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2588 MHz</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TAERO-OC-16GD',
     featured: false,
@@ -3782,6 +3880,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9070 XT</li>\n\n<li>Memory: GDDR6 16GB</li>\n\n<li>Boost Clock: 3060 MHz</li>\n\n<li>Stream Processors: 4096</li>\n\n<li>AI Performance: 779 TOPS</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 3 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-R9070XTGAMINGOC-16',
     featured: false,
@@ -3802,6 +3901,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9070 XT</li>\n\n<li>Memory: GDDR6 16GB</li>\n\n<li>Boost Clock: 3100 MHz</li>\n\n<li>Stream Processors: 4096</li>\n\n<li>AI Performance: 779 TOPS</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 3 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-R9070XTAORUS-E-16G',
     featured: false,
@@ -3822,6 +3922,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4070 Ti Super</li>\n\n<li>Memory: GDDR6X 16GB</li>\n\n<li>Engine Clock: 2640 MHz</li>\n\n<li>CUDA Core: 8448</li>\n\n<li>AI Performance: 706 TOPS</li>\n\n<li>Memory Speed: 21 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N407TSEAGLE-OC-16G',
     featured: false,
@@ -3842,6 +3943,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: GDDR7 32GB</li>\n\n<li>Engine Clock: 2655 MHz</li>\n\n<li>CUDA Core: 21760</li>\n\n<li>AI Performance: 3352 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5090AORUSX-W-32GD',
     featured: false,
@@ -3862,6 +3964,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: GDDR7 32GB</li>\n\n<li>Engine Clock: 2655 MHz</li>\n\n<li>CUDA Core: 21760</li>\n\n<li>AI Performance: 3352 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5090AORUS-M-ICE-3',
     featured: false,
@@ -3882,6 +3985,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2617 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080WF3-16GD',
     featured: false,
@@ -3902,6 +4006,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2670 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080WF3OC-16GD',
     featured: false,
@@ -3922,6 +4027,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2805 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080AORUSM-ICE-16',
     featured: false,
@@ -3942,6 +4048,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2730 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080AEROOC-16GD',
     featured: false,
@@ -3962,6 +4069,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12GB</li>\n\n<li>Engine Clock: 2625 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 988 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070GAMING-OC-12G',
     featured: false,
@@ -3982,6 +4090,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12GB</li>\n\n<li>Engine Clock: 2542 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 988 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070WF3OC-12GD',
     featured: false,
@@ -4002,6 +4111,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2647 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TGAMINGOC-16GD',
     featured: false,
@@ -4022,6 +4132,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2647 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TAEROOC-16GD',
     featured: false,
@@ -4042,6 +4153,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2647 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TAERO-OC-8GD',
     featured: false,
@@ -4062,6 +4174,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9070</li>\n\n<li>Memory: GDDR6 16GB</li>\n\n<li>Boost Clock: 2700 MHz</li>\n\n<li>Stream Processors: 3584</li>\n\n<li>AI Performance: 578 TOPS</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 2 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-R9070GAMING-OC-16G',
     featured: false,
@@ -4082,6 +4195,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4070 Super</li>\n\n<li>Memory: GDDR6X 12GB</li>\n\n<li>Engine Clock: 2505 MHz</li>\n\n<li>CUDA Core: 7168</li>\n\n<li>AI Performance: 568 TOPS</li>\n\n<li>Memory Speed: 21 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N407SWF3OC-12GD',
     featured: false,
@@ -4102,6 +4216,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: GDDR7 32GB</li>\n\n<li>Engine Clock: 2550 MHz</li>\n\n<li>CUDA Core: 21760</li>\n\n<li>AI Performance: 3352 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5090GAMING-OC-32',
     featured: false,
@@ -4142,6 +4257,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Clock Speed: 2325 MHz</li>\n\n<li>Boost Clock:  2572 MHz</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Maximum Digital Resolution: 4K at 480Hz or 8K at 120Hz with DSC</li>\n\n<li>Power Connector: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'NE75070T19K9-GB2050A',
     featured: false,
@@ -4162,6 +4278,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Clock Speed: 2325 MHz</li>\n\n<li>Boost Clock:  2512 MHz</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Maximum Digital Resolution: 4K at 480Hz or 8K at 120Hz with DSC</li>\n\n<li>Power Connector: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'NE75070019K9-GB2050A',
     featured: false,
@@ -4182,6 +4299,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Clock Speed: 2407 MHz</li>\n\n<li>Boost Clock:  2573 MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Maximum Digital Resolution: 4K at 480Hz or 8K at 120Hz with DSC</li>\n\n<li>Power Connector: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'NE7506T019P1-GB2062D',
     featured: false,
@@ -4222,6 +4340,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16 GB</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Boost Clock: 2625 MHz</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Bandwidth: 960  GB/s</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG508016TFXPB1-O',
     featured: false,
@@ -4242,6 +4361,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16 GB</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Boost Clock: 2790 MHz</li>\n\n<li>CUDA Cores: 8960</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Bandwidth: 896  GB/s</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG5070T16TFXPB1-O',
     featured: false,
@@ -4262,6 +4382,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Boost Clock: 2775 MHz</li>\n\n<li>CUDA Cores: 7168</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Bandwidth: 672  GB/s</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG507012TFXXPB1-O',
     featured: false,
@@ -4282,6 +4403,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4060 Ti</li>\n\n<li>Memory: GDDR6 16 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Boost Clock: 2550 MHz</li>\n\n<li>CUDA Cores: 4352</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Bandwidth: 288  GB/s</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG4060T16DFXPB1-E',
     featured: false,
@@ -4402,6 +4524,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16 GB</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Boost Clock: Up to 2640 MHz</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 30  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 3 x 8-pin</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50800Q-10P',
     featured: false,
@@ -4422,6 +4545,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Boost Clock: Up to 2542 MHz</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 2 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50700J-10P',
     featured: false,
@@ -4442,6 +4566,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Boost Clock: Up to 2572 MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50610E-10M',
     featured: false,
@@ -4462,6 +4587,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Boost Clock: Up to 2632 MHz</li>\n\n<li>CUDA Cores: 4608</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50610F-10M',
     featured: false,
@@ -4482,6 +4608,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9060 XT</li>\n\n<li>Memory: GDDR6 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Game Clock: Up to 2700 MHz</li>\n\n<li>Boost Clock: Up to 3290 MHz</li>\n\n<li>Stream Processors: 2048</li>\n\n<li>AI Performance: 32 CUs (3rd Gen RT + 2nd Gen AI Accelerators)</li>\n\n<li>Memory Speed: 20  GBps​</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '11350-04-20G',
     featured: false,
@@ -4502,6 +4629,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 9060 XT</li>\n\n<li>Memory: GDDR6 16 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Game Clock: Up to 2700 MHz</li>\n\n<li>Boost Clock: Up to 3290 MHz</li>\n\n<li>Stream Processors: 2048</li>\n\n<li>AI Performance: 32 CUs (3rd Gen RT + 2nd Gen AI Accelerators)</li>\n\n<li>Memory Speed: 20  GBps​</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '11350-02-20G',
     featured: false,
@@ -4522,6 +4650,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Extreme Performance: 2655 MHz (MSI Center)</li>\n\n<li>Engine Clock Boost: 2640 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V532-054',
     featured: false,
@@ -4542,6 +4671,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Extreme Performance: 2625 MHz (MSI Center)</li>\n\n<li>Engine Clock Boost: 2610 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V532-019',
     featured: false,
@@ -4562,6 +4692,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4060 Ti</li>\n\n<li>Memory: GDDR6 8 GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Extreme Performance: 2580 MHz (MSI Center)</li>\n\n<li>Engine Clock Boost: 2565 MHz</li>\n\n<li>CUDA Core: 4352</li>\n\n<li>AI Performance: N/A</li>\n\n<li>Memory Speed: 18  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V515-024',
     featured: false,
@@ -4582,6 +4713,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: GDDR7 32  GB</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Engine Clock OC mode: 2610 MHz</li>\n\n<li>Engine Clock Default mode: 2580 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 21,760</li>\n\n<li>AI Performance: 3593 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Cooling: 360mm Liquid Cooling</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LW2-M0NA00',
     featured: false,
@@ -4602,6 +4734,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Engine Clock OC mode: 2640 MHz</li>\n\n<li>Engine Clock Default mode: 2610 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 1026 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LZ0-M0NA00',
     featured: false,
@@ -4622,6 +4755,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Engine Clock OC mode: 2685 MHz</li>\n\n<li>Engine Clock Default mode: 2655 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 1044 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M80-M0NA00',
     featured: false,
@@ -4642,6 +4776,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Engine Clock OC mode: 2587 MHz</li>\n\n<li>Engine Clock Default mode: 2557 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 1005 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>SFF: Compatible</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M19-M0NA00',
     featured: false,
@@ -4662,6 +4797,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Engine Clock OC mode: 2542 MHz</li>\n\n<li>Engine Clock Default mode: 2512 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 988 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>SFF: Compatible</li>\n\n<li>Memory Interface: 192-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M11-M0NA00',
     featured: false,
@@ -4682,6 +4818,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12 GB</li>\n\n<li>Engine Clock OC mode: 2572 MHz</li>\n\n<li>Engine Clock Default mode: 2542 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 1000 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>SFF: Compatible</li>\n\n<li>Memory Interface: 192-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M17-M0NA00',
     featured: false,
@@ -4702,6 +4839,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2692 MHz</li>\n\n<li>Engine Clock Default mode: 2662 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MR0-M0NA00',
     featured: false,
@@ -4722,6 +4860,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2647 MHz</li>\n\n<li>Engine Clock Default mode: 2617 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 772 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MP0-M0NA00',
     featured: false,
@@ -4742,6 +4881,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2632 MHz</li>\n\n<li>Engine Clock Default mode: 2602 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 767 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MP2-M0NA00',
     featured: false,
@@ -4762,6 +4902,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16 GB</li>\n\n<li>Engine Clock OC mode: 2647 MHz</li>\n\n<li>Engine Clock Default mode: 2617 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 772 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MH2-M0NA00',
     featured: false,
@@ -4782,6 +4923,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16 GB</li>\n\n<li>Engine Clock OC mode: 2692 MHz</li>\n\n<li>Engine Clock Default mode: 2662 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MG0-M0NA00',
     featured: false,
@@ -4802,6 +4944,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2677 MHz</li>\n\n<li>Engine Clock Default mode: 2640 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 648 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N00-M0NA00',
     featured: false,
@@ -4822,6 +4965,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2595 MHz</li>\n\n<li>Engine Clock Default mode: 2565 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 630 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N10-M0NA00',
     featured: false,
@@ -4842,6 +4986,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8 GB</li>\n\n<li>Engine Clock OC mode: 2565 MHz</li>\n\n<li>Engine Clock Default mode: 2535MHz (Boost Clock)</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 623 TOPs</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N12-M0NA00',
     featured: false,
@@ -4862,6 +5007,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4070 Ti SUPER</li>\n\n<li>Memory: GDDR6X 16 GB</li>\n\n<li>Engine Clock OC mode: 2670 MHz</li>\n\n<li>Engine Clock Default mode: 2640 MHz (boost)</li>\n\n<li>CUDA Core: 8448</li>\n\n<li>AI Performance: 714 TOPs</li>\n\n<li>Memory Speed: 21  GBps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0KI0-M0NA00',
     featured: false,
@@ -4882,6 +5028,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 4070Ti\n\n</li>\n\n<li>?GDDR6 12 GB</li>\n\n<li>21  GBps</li>\n\n<li>192Bit Memory Interface</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-D40710B-10P',
     featured: false,
@@ -4922,6 +5069,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon™ RX 7900 XT</li>\n\n<li>20 GB GDDR6</li>\n\n<li>Memory Speed: 20  GBps</li>\n\n<li>Engine Clock: 2400 MHz</li>\n\n<li>CUDA Cores: 5376</li>\n\n<li>Memory Interface: 320-bits</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '11323-01-40G',
     featured: false,
@@ -4942,6 +5090,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon™ RX 7900 XT</li>\n\n<li>20 GB GDDR6</li>\n\n<li>Memory Speed: 20  GBps</li>\n\n<li>Engine Clock: 2535 MHz</li>\n\n<li>CUDA Cores: 5376</li>\n\n<li>Memory Interface: 320-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0IV1-M0NA00',
     featured: false,
@@ -4962,6 +5111,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 3050</li>\n\n<li>8 GB GDDR6</li>\n\n<li>Memory Speed: 14  GBps</li>\n\n<li>Engine Clock: 1852 MHz</li>\n\n<li>CUDA Cores: 2560</li>\n\n<li>Memory Interface: 128-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0GH6-M0NA00',
     featured: false,
@@ -4982,6 +5132,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 3050</li>\n\n<li>6 GB GDDR6</li>\n\n<li>Memory Speed: 14  GBps</li>\n\n<li>Engine Clock: 1537 MHz</li>\n\n<li>CUDA Cores: 2304</li>\n\n<li>Memory Interface: 96-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0K60-M0NA00',
     featured: false,
@@ -5002,6 +5153,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>12 GB GDDR7</li>\n\n<li>Memory Speed: 28  GBps</li>\n\n<li>Engine Clock: 2587 MHz</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Interface: 192-Bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0M10-M0NA00',
     featured: false,
@@ -5022,6 +5174,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 3070</li>\n\n<li>Graphics Memory: 8GB GDDR6</li>\n\n<li>Boost Clock: 1935MHz</li>\n\n<li>Base Clock: 1500MHz</li>\n\n<li>CUDA Cores: 5,888</li>\n\n<li>Memory Speed: 14Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Interface: PCI Express 4.0</li>\n\n<li>Power Consumption: 220W</li>\n\n<li>Warranty: 1 Year</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0FR7-M0NA00',
     featured: false,
@@ -5042,6 +5195,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5090</li>\n\n<li>Memory: GDDR7 32GB</li>\n\n<li>Engine Clock OC mode: 2610 MHz</li>\n\n<li>Engine Clock Default mode: 2580 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 21760</li>\n\n<li>AI Performance: 3352 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 512-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LWA-M0NA00',
     featured: false,
@@ -5062,6 +5216,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock OC mode: 2790 MHz</li>\n\n<li>Engine Clock Default mode: 2760 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPs</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LV6-M0NM00',
     featured: false,
@@ -5082,6 +5237,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock OC mode: 2610 MHz</li>\n\n<li>Engine Clock Default mode: 2588 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>Color: White</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MD3-M0NA00',
     featured: false,
@@ -5102,6 +5258,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock OC mode: 2610 MHz</li>\n\n<li>Engine Clock Default mode: 2588 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MD0-M0NA00',
     featured: false,
@@ -5122,6 +5279,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock OC mode: 2527 MHz</li>\n\n<li>Engine Clock Default mode: 2497 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 8960</li>\n\n<li>AI Performance: 1406 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MF0-M0NA00',
     featured: false,
@@ -5142,6 +5300,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock OC mode: 2602 MHz</li>\n\n<li>Engine Clock Default mode: 2572 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 759 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0MH0-M0NA00',
     featured: false,
@@ -5162,6 +5321,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5050</li>\n\n<li>Memory: GDDR6 8GB</li>\n\n<li>Engine Clock OC mode: 2677 MHz</li>\n\n<li>Engine Clock Default mode: 2647 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 2560</li>\n\n<li>AI Performance: 421 TOPs</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N72-M0NA00',
     featured: false,
@@ -5182,6 +5342,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock OC mode: 2565 MHz</li>\n\n<li>Engine Clock Default mode: 2535 MHz (Boost Clock)</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0N15-M0NA00',
     featured: false,
@@ -5202,6 +5363,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5070</li>\n\n<li>Memory: GDDR7 12GB</li>\n\n<li>Engine Clock: 2512 MHz</li>\n\n<li>CUDA Core: 6144</li>\n\n<li>AI Performance: 988 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070WF3-12GD',
     featured: false,
@@ -5222,6 +5384,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5050</li>\n\n<li>Memory: GDDR6 8GB</li>\n\n<li>Engine Clock: 2587 MHz</li>\n\n<li>CUDA Core: 2560</li>\n\n<li>AI Performance: 421 TOPS</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5050-OC-8GL',
     featured: false,
@@ -5242,6 +5405,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2572 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TWF2-8GD',
     featured: false,
@@ -5262,6 +5426,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2617 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TEAGLE-OC-ICE',
     featured: false,
@@ -5282,6 +5447,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2617 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TEAGLE-OC-8GD',
     featured: false,
@@ -5302,6 +5468,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060 Ti</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2617 MHz</li>\n\n<li>CUDA Core: 4608</li>\n\n<li>AI Performance: 785 TOPS</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N506TEAGLEMAXOC-16',
     featured: false,
@@ -5322,6 +5489,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2550 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060EAGLE-OC-ICE',
     featured: false,
@@ -5342,6 +5510,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Engine Clock: 2595 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>AI Performance: 614 TOPs</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5060AERO-OC-8GD',
     featured: false,
@@ -5362,6 +5531,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Engine Clock Boost: 2535 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG50608DFXPB1-O',
     featured: false,
@@ -5402,6 +5572,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Engine Clock Boost: 2640 MHz</li>\n\n<li>CUDA Cores: 10752</li>\n\n<li>AI TOPS: 1801</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50800J2-10P',
     featured: false,
@@ -5422,6 +5593,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5050</li>\n\n<li>Memory: GDDR6 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Engine Clock Boost: 2602 MHz</li>\n\n<li>CUDA Cores: 2560</li>\n\n<li>AI TOPS: 421</li>\n\n<li>Memory Speed: 20 Gbps</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-B50500H-10M',
     featured: false,
@@ -5442,6 +5614,7 @@ const products = [
     description: '<ul>\n\n<li>AMD Radeon RX 6600</li>\n\n<li>Memory: GDDR6 8GB</li>\n\n<li>Boost Clock: 2491 MHz</li>\n\n<li>Stream Processors: 1792</li>\n\n<li>Memory Speed: 14 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90-GA2RZZ-00UANF',
     featured: false,
@@ -5462,6 +5635,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2655 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '90YV0LX0-M0NA00',
     featured: false,
@@ -5482,6 +5656,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce GT 710</li>\n\n<li>Memory: DDR3 2GB</li>\n\n<li>Core Clock: 954 MHz</li>\n\n<li>CUDA Core: 192</li>\n\n<li>Memory Speed: 1600 MHz</li>\n\n<li>Digital Max Resolution: 4096 X 2160</li>\n\n<li>Memory Interface: 64-bit</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N710D3-2GL',
     featured: false,
@@ -5502,6 +5677,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5080</li>\n\n<li>Memory: GDDR7 16GB</li>\n\n<li>Engine Clock: 2730 MHz</li>\n\n<li>CUDA Core: 10752</li>\n\n<li>AI Performance: 1801 TOPS</li>\n\n<li>Memory Speed: 30 Gbps</li>\n\n<li>Digital Max Resolution: 7680 x 4320</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Power Connectors: 1 x 16-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5080GAMING-OC-16G',
     featured: false,
@@ -5522,6 +5698,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Engine Clock Boost: 2625 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V537-021',
     featured: false,
@@ -5542,6 +5719,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Engine Clock Boost: 2640 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: '912-V537-023',
     featured: false,
@@ -5582,6 +5760,7 @@ const products = [
     description: '<ul>\n\n<li>NVIDIA GeForce RTX 5060</li>\n\n<li>Memory: GDDR7 8GB</li>\n\n<li>Memory Interface: 128-bit</li>\n\n<li>Engine Clock Boost: 2580 MHz</li>\n\n<li>CUDA Core: 3840</li>\n\n<li>Memory Speed: 28 Gbps</li>\n\n<li>Power Connectors: 1 x 8-pin</li>\n\n<li>1 Year Warranty</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'VCG50608TFXXPB1-O',
     featured: false,
@@ -5602,6 +5781,7 @@ const products = [
     description: '<ul>\n\n<li>GeForce RTX 3050 6 GB</li>\n\n<li>6 GB GDDR6</li>\n\n<li>Memory Speed: 14  GBps</li>\n\n<li>Engine Clock: 1477 MHz</li>\n\n<li>CUDA Cores: 2304</li>\n\n<li>Memory Interface: 96-bit</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'ZT-A30510H-10L',
     featured: false,
@@ -5622,6 +5802,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 5070 Ti</li>\n\n<li>Boost Clock: 2670MHz</li>\n\n<li>Graphics Memory: 16GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 8960</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Interface: 256-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N507TAORUS-IF-16GD',
     featured: false,
@@ -5662,6 +5843,7 @@ const products = [
     description: '<ul>\n\n<li>Graphics: NVIDIA GeForce RTX 5070</li>\n\n<li>Boost Clock: 2715MHz</li>\n\n<li>Graphics Memory: 12GB GDDR7</li>\n\n<li>AI Performance: 1406 AI TOPS</li>\n\n<li>CUDA Cores: 6144</li>\n\n<li>Memory Speed: 28Gbps</li>\n\n<li>Memory Interface: 192-bit</li>\n\n<li>Interface: PCI Express 5.0</li>\n\n</ul>',
     specifications: {
     },
+    gaming: true,
     stock: 10,
     sku: 'GV-N5070AORUS-IF-12GD',
     featured: false,
@@ -5732,6 +5914,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'ASUS'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0FKNNLWYB',
     featured: false,
@@ -5779,6 +5962,7 @@ const products = [
       'Brand': 'Acer'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'B0H68M6SC4',
     featured: false,
@@ -5848,6 +6032,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0D845LL5R',
     featured: false,
@@ -5917,6 +6102,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0H9XCZL1K',
     featured: false,
@@ -5986,6 +6172,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Lenovo'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0HCNXD7LL',
     featured: false,
@@ -6009,6 +6196,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0D841QS9D',
     featured: false,
@@ -6239,6 +6427,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Lenovo'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0G2BPD2FX',
     featured: false,
@@ -6263,6 +6452,7 @@ const products = [
       'Brand': 'HP'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'B0FH53F8JJ',
     featured: false,
@@ -6470,6 +6660,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0DGSMZ54J',
     featured: false,
@@ -6539,6 +6730,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0DQ18D7KX',
     featured: false,
@@ -6562,6 +6754,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0FLPXTG42',
     featured: false,
@@ -6816,6 +7009,7 @@ const products = [
       'Brand': 'Lenovo'
     },
     shelf: true,
+    gaming: true,
     stock: 10,
     sku: 'B0FJ2THY4X',
     featured: false,
@@ -6862,6 +7056,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0G1M5GV56',
     featured: false,
@@ -6908,6 +7103,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'Lenovo'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0FHXGDZ5Q',
     featured: false,
@@ -7161,6 +7357,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0D9PKL6VM',
     featured: false,
@@ -7253,6 +7450,7 @@ const products = [
       'Category': 'Laptop',
       'Brand': 'HP'
     },
+    gaming: true,
     stock: 10,
     sku: 'B0HM89YPNZ',
     featured: false,
@@ -7538,20 +7736,17 @@ const products = [
 ];
 
 /* ==========================================================================
-   Hide categories and brands that have no products yet, so the menu, filters
-   and homepage never lead to an empty page. As soon as you add a product to
-   a category it appears automatically. (Guarded so server.js can read this
-   file on its own.)
+   Hide categories that have no products yet, so the menu, filters and
+   homepage never lead to an empty page. As soon as you add a product to a
+   category it appears automatically. A category marked showEmpty: true in
+   config.js (Consoles) shows from the start, as "Arriving soon". Brands
+   always show, with or without products. (Guarded so server.js can read
+   this file on its own.)
    ========================================================================== */
 (function () {
   if (typeof categories !== 'undefined') {
     for (var i = categories.length - 1; i >= 0; i--) {
-      if (!products.some(function (p) { return p.category === categories[i].slug; })) { categories.splice(i, 1); }
-    }
-  }
-  if (typeof brands !== 'undefined') {
-    for (var j = brands.length - 1; j >= 0; j--) {
-      if (!products.some(function (p) { return p.brand === brands[j]; })) { brands.splice(j, 1); }
+      if (!categories[i].showEmpty && !products.some(function (p) { return p.category === categories[i].slug; })) { categories.splice(i, 1); }
     }
   }
 })();

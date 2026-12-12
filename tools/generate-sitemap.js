@@ -26,6 +26,7 @@ const add = (loc, priority, freq) => urls.push({ loc: base + '/' + loc, priority
 
 add('index.html', '1.0');
 add('shop.html', '0.9');
+add('gaming.html', '0.9');
 categories
   .filter((c) => products.some((p) => p.category === c.slug))
   .forEach((c) => add('shop.html?category=' + encodeURIComponent(c.slug), '0.8'));

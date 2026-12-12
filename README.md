@@ -59,7 +59,8 @@ Edit `assets/js/products.js`. Copy an existing block and change it:
 - `price` is the normal price; `salePrice` is a lower price or `null` (it must be **lower** than `price`, otherwise leave it `null`).
 - `brand` must match an entry in the `brands` list in `config.js`; `category` must match a category `slug`.
 - `stock: 0` shows "Out of stock" and blocks buying. **Stock is not reduced automatically when someone buys** — update the number yourself.
-- Categories and brands with no products are hidden automatically.
+- Categories with no products are hidden automatically, unless the category has `showEmpty: true` in `config.js` (Consoles). Brands always show.
+- `gaming: true` puts a product on the Gaming page (`gaming.html`). Leave the line out for everything else.
 - After changing products, run `npm run sitemap` and commit `sitemap.xml`.
 - `shelf: true` puts a laptop on the laptop wall at the top of the homepage (laptops only, 3 per brand). The wall removes the photo's white background by itself, in the visitor's browser (`assets/js/cutout.js`); the first photo needs a plain white background. For a sharper picture that also loads faster, run `npm run shelf-photos`: it saves the cut-out as `assets/images/shelf/<id>.webp`. It needs Python with Pillow and numpy (`pip install pillow numpy`).
 

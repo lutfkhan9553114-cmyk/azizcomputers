@@ -96,6 +96,80 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
       .forEach((i) => assert(fs.existsSync(path.join(root, i)), 'missing ' + i));
   });
 
+  await ok('brands always show; an empty category shows only with showEmpty', () => {
+    const run = (cats, brs) => {
+      const page = { categories: cats, brands: brs };
+      require('vm').runInNewContext(fs.readFileSync(path.join(root, 'assets/js/products.js'), 'utf8'), page);
+      return page;
+    };
+    const page = run([{ slug: 'laptops' }, { slug: 'nothing-here' }, { slug: 'nothing-yet', showEmpty: true }], ['HP', 'A brand with nothing']);
+    assert.deepStrictEqual(page.categories.map((c) => c.slug), ['laptops', 'nothing-yet']);
+    assert.strictEqual(page.brands.length, 2);
+  });
+  await ok('the Consoles category is there, with its picture and icon', () => {
+    const c = categories.find((x) => x.slug === 'consoles');
+    assert(c && (c.showEmpty || products.some((p) => p.category === 'consoles')), 'Consoles would be hidden');
+    const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
+    categories.forEach((x) => {
+      if (x.image && !/^https?:/.test(x.image)) { assert(fs.existsSync(path.join(root, x.image)), x.slug + ': missing ' + x.image); }
+      if (x.icon) { assert(new RegExp('\\b' + x.icon + ':').test(app), x.slug + ': no icon called ' + x.icon); }
+    });
+  });
+  await ok('every brand logo belongs to a brand in the list, and its file exists', () => {
+    const src = fs.readFileSync(path.join(root, 'assets/js/config.js'), 'utf8');
+    [readConst(src, 'brandLogos'), readConst(src, 'brandLogosDark')].forEach((logos) => {
+      Object.keys(logos).forEach((b) => {
+        assert(brands.includes(b), b + ' is not in the brands list');
+        assert(/^https?:/.test(logos[b]) || fs.existsSync(path.join(root, logos[b])), b + ': missing ' + logos[b]);
+      });
+    });
+    assert.strictEqual(new Set(brands.map((b) => b.toLowerCase())).size, brands.length, 'a brand is listed twice');
+  });
+
+  console.log('Gaming page');
+  const Gaming = require('vm').runInNewContext(fs.readFileSync(path.join(root, 'assets/js/gaming.js'), 'utf8') + ';Gaming');
+  const gaming = products.filter((p) => p.gaming);
+  const pays = (p) => (p.salePrice != null && p.salePrice < p.price ? p.salePrice : p.price);
+  await ok('gaming is either "gaming: true" or left out, and the page has products', () => {
+    const odd = products.filter((p) => p.gaming !== undefined && p.gaming !== true).map((p) => p.id);
+    assert.deepStrictEqual(odd, []);
+    assert(gaming.length > 0, 'no product has gaming: true, so gaming.html would be empty');
+  });
+  await ok('graphics chips are read from names and specifications', () => {
+    const name = (n, specifications) => { const c = Gaming.chip({ name: n, specifications }); return c && c.name; };
+    assert.strictEqual(name('Gigabyte GeForce RTX 5070 Ti Gaming OC 16G'), 'RTX 5070 Ti');
+    assert.strictEqual(name('ASUS RTX4070TiSUPER'), 'RTX 4070 Ti Super');
+    assert.strictEqual(name('Sapphire Radeon RX 9070 XT 16GB'), 'RX 9070 XT');
+    assert.strictEqual(name('HP Victus 15', { Graphics: 'NVIDIA®GeForce®RTX 4050 6GB' }), 'RTX 4050');
+    assert.strictEqual(name('PNY RTX A400 4GB'), null);
+    assert.strictEqual(name('Logitech keyboard'), null);
+    const power = (n) => Gaming.chip({ name: n }).power;
+    ['RTX 3050', 'RTX 4060', 'RTX 5060 Ti', 'RTX 5070', 'RTX 5070 Ti', 'RTX 5080', 'RTX 5090'].reduce((a, b) => {
+      assert(power(a) < power(b), a + ' should be weaker than ' + b);
+      return b;
+    });
+  });
+  await ok('the budget slider never suggests something over budget or out of stock', () => {
+    ['laptops', 'graphics-cards'].forEach((cat) => {
+      const tubes = Gaming.rack(gaming.filter((p) => p.category === cat), pays);
+      assert(tubes.length > 1, cat + ': fewer than two chips in stock');
+      assert.strictEqual(Gaming.budgetAt(tubes, tubes.length - 1), Infinity);
+      let power = 0;
+      for (let pos = 0; pos <= tubes.length - 1; pos += 0.25) {
+        const budget = Gaming.budgetAt(tubes, pos), best = Gaming.pick(tubes, budget, pays);
+        assert(best, cat + ': nothing for AED ' + budget);
+        assert(pays(best.product) <= budget && best.product.stock > 0, cat + ': ' + best.product.id + ' for AED ' + budget);
+        assert(best.tube.power >= power, cat + ': a bigger budget gave a weaker chip');
+        power = best.tube.power;
+      }
+    });
+  });
+  await ok('the Gaming page is linked in the menu, the phone menu, the footer and the sitemap', () => {
+    const app = fs.readFileSync(path.join(root, 'assets/js/app.js'), 'utf8');
+    assert(app.split('gaming.html').length - 1 >= 3, 'a link to gaming.html is missing in app.js');
+    assert(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').includes('/gaming.html'), 'run npm run sitemap');
+  });
+
   console.log('Showroom (laptop wall and 3D showcase on the homepage)');
   const wall = products.filter((p) => p.shelf);
   await ok('only laptops are ticked for the wall, at most 3 in stock per brand', () => {

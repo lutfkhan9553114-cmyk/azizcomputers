@@ -128,6 +128,7 @@ var App = (function () {
     laptop: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2.5 19h19"/></svg>',
     desktop: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="1.6"/><path d="M9 7h6M9 10h3"/></svg>',
     gpu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="7" width="19" height="10" rx="1.5"/><circle cx="9" cy="12" r="2.4"/><circle cx="16" cy="12" r="2.4"/></svg>',
+    gamepad: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 7h9.2c2.4 0 4 1.7 4.4 4.2l.7 4.1c.3 1.8-.8 3.2-2.4 3.2-1 0-1.8-.5-2.5-1.4L15.3 15.5H8.7L7.2 17.1c-.7.9-1.5 1.4-2.5 1.4-1.6 0-2.7-1.4-2.4-3.2l.7-4.1C3.4 8.7 5 7 7.4 7z"/><path d="M8.3 9.7v3.2M6.7 11.3h3.2M15.2 12.5h.01M17.4 10.3h.01"/></svg>',
     cpu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></svg>',
     board: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="6" height="6" rx="1"/><path d="M16 8h2M16 11h2M8 17h8"/></svg>',
     ram: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="8" width="19" height="8" rx="1.2"/><path d="M6 16v2M10 16v2M14 16v2M18 16v2"/></svg>',
@@ -187,6 +188,14 @@ var App = (function () {
 
     countIn: function (slug) {
       return products.filter(function (p) { return p.category === slug; }).length;
+    },
+
+    /* every brand in config.js with its number of products: most products
+       first, then those with none yet, A to Z -> [{ b, n }] */
+    brandList: function () {
+      return (typeof brands !== 'undefined' ? brands : []).map(function (b) {
+        return { b: b, n: products.filter(function (p) { return p.brand === b; }).length };
+      }).sort(function (x, y) { return (y.n - x.n) || x.b.localeCompare(y.b); });
     },
 
     price: function (p) { return (p.salePrice != null && p.salePrice < p.price) ? p.salePrice : p.price; },
@@ -1101,7 +1110,7 @@ var App = (function () {
       if (!categories.length) { return ''; }
       var tones = ['59,123,255', '139,92,246', '16,185,129', '244,63,94', '245,158,11', '6,182,212'];
       var miss = ' onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'"';
-      function count(n) { return n + (n === 1 ? ' product' : ' products'); }
+      function count(n) { return n ? n + (n === 1 ? ' product' : ' products') : 'Arriving soon'; }
       function vtag(u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; }
 
       var info = categories.map(function (c, i) {
@@ -1153,9 +1162,7 @@ var App = (function () {
         '</div>';
       }).join('');
 
-      var top = (typeof brands === 'undefined' ? [] : brands).map(function (b) {
-        return { b: b, n: products.filter(function (p) { return p.brand === b; }).length };
-      }).sort(function (x, y) { return y.n - x.n; }).slice(0, 8);
+      var every = Catalog.brandList(), top = every.slice(0, 8);
       var chips = top.map(function (x, j) {
         var logo = vtag(typeof brandLogos !== 'undefined' && brandLogos[x.b] || '');
         var dark = vtag(typeof brandLogosDark !== 'undefined' && brandLogosDark[x.b] || '');
@@ -1165,13 +1172,16 @@ var App = (function () {
           (logo ? '<img' + (dark ? ' class="logo-l"' : '') + ' data-src="' + esc(logo) + '" alt=""' + gone + '>' : '') +
           (logo && dark ? '<img class="logo-d" data-src="' + esc(dark) + '" alt=""' + gone + '>' : '') +
           '<span>' + esc(x.b) + '</span></a>';
-      }).join('');
+      }).join('') + (every.length > top.length
+        ? '<a class="mega-brand mega-brand--all" href="#all-brands" data-all-brands style="--i:' + (k + top.length) + '"><span>All ' + every.length + ' brands</span></a>' : '');
 
-      /* three quick links under the tiles: deals, new arrivals, delivery */
+      /* quick links under the tiles: gaming, deals, new arrivals, delivery */
+      var play = products.filter(function (p) { return p.gaming; }).length;
       var onSale = products.filter(function (p) { return Catalog.discountPct(p) > 0; });
       var maxOff = onSale.reduce(function (m, p) { return Math.max(m, Catalog.discountPct(p)); }, 0);
       var fresh = products.filter(function (p) { return p.newProduct; }).length;
       var quick = [
+        play ? { href: 'gaming.html', tone: '124,92,255', g: '#B670FF,#5B43E8', t: 'Gaming', s: count(play) + ', by budget', ico: icons.gamepad } : null,
         onSale.length ? { href: 'shop.html?deals=1', tone: '244,63,94', g: '#FB7185,#F59E0B', t: 'Up to ' + maxOff + '% off', s: count(onSale.length) + ' on offer',
           ico: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg>' } : null,
         fresh ? { href: 'shop.html?new=1', tone: '139,92,246', g: '#A78BFA,#3B7BFF', t: 'New arrivals', s: fresh + ' just landed',
@@ -1215,6 +1225,7 @@ var App = (function () {
       var mnLinks = [
         ['index.html', 'Home', 'home', '240,217,153', '59,123,255'],
         ['shop.html', 'Shop all', 'store', '224,120,90', '139,92,246'],
+        ['gaming.html', 'Gaming', 'gamepad', '182,112,255', '91,67,232'],
         ['shop.html?deals=1', 'Deals', 'badge', '244,63,94', '236,72,153'],
         ['shop.html?new=1', 'New arrivals', 'spark', '178,107,255', '245,158,11'],
         ['shop.html?saved=1', 'Saved items', 'heart', '255,123,172', '244,63,94'],
@@ -1226,20 +1237,22 @@ var App = (function () {
           '<span class="mn-ico">' + (icons[l[2]] || '') + '</span><span class="mn-txt">' + esc(l[1]) + '</span>' +
           '<span class="mn-arrow">' + icons.chevronRight + '</span></a>';
       }).join('');
-      var mobileCats = categories.filter(function (c) { return Catalog.countIn ? Catalog.countIn(c.slug) > 0 : true; }).map(function (c, i) {
+      var mobileCats = categories.map(function (c, i) {
         var t = tones[i % tones.length];
-        return '<a class="mn-cat" href="shop.html?category=' + encodeURIComponent(c.slug) + '" style="--c:' + t[0] + ';--cl:' + t[1] + ';--i:' + (i + 6) + '">' +
+        return '<a class="mn-cat" href="shop.html?category=' + encodeURIComponent(c.slug) + '" style="--c:' + t[0] + ';--cl:' + t[1] + ';--i:' + (i + 7) + '">' +
           '<span class="mn-ico">' + (icons[c.icon] || icons.box) + '</span><span class="mn-txt">' + esc(c.name) + '</span></a>';
       }).join('');
       var logos = typeof brandLogos !== 'undefined' ? brandLogos : {};
       var logosDark = typeof brandLogosDark !== 'undefined' ? brandLogosDark : {};
-      /* the brands with the most products, as logos in circles (a dark-theme copy when there is one) */
+      /* every brand, the ones with the most products first: its logo in a circle
+         (a dark-theme copy when there is one), or its name when there is no logo file */
       var vt = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
-      var mobileBrands = (typeof brands !== 'undefined' ? brands : []).filter(function (b) { return logos[b]; }).map(function (b) {
-        return { b: b, n: Catalog.all().filter(function (p) { return p.brand === b; }).length };
-      }).filter(function (x) { return x.n; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 10).map(function (x, i) {
-        var dark = logosDark[x.b];
-        return '<a class="mn-brand" href="shop.html?brand=' + encodeURIComponent(x.b) + '" aria-label="' + esc(x.b) + '" title="' + esc(x.b) + '" style="--i:' + (i + 8) + '">' +
+      var mobileBrands = Catalog.brandList().map(function (x, i) {
+        var dark = logosDark[x.b], late = Math.min(i, 14) + 8;
+        if (!logos[x.b]) {
+          return '<a class="mn-brand mn-brand--t" href="shop.html?brand=' + encodeURIComponent(x.b) + '" style="--i:' + late + '"><b>' + esc(x.b) + '</b></a>';
+        }
+        return '<a class="mn-brand" href="shop.html?brand=' + encodeURIComponent(x.b) + '" aria-label="' + esc(x.b) + '" title="' + esc(x.b) + '" style="--i:' + late + '">' +
           '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(vt(logos[x.b])) + '" alt="" loading="lazy">' +
           (dark ? '<img class="logo-d" src="' + esc(vt(dark)) + '" alt="" loading="lazy">' : '') + '</a>';
       }).join('');
@@ -1290,6 +1303,7 @@ var App = (function () {
               '<div class="mega" id="mega-panel">' + UI.megaMenu() + '</div>' +
             '</div>' +
             '<a class="nav-link" href="shop.html"' + (active === 'shop' ? ' aria-current="page"' : '') + '>Shop all</a>' +
+            '<a class="nav-link" href="gaming.html"' + (active === 'gaming' ? ' aria-current="page"' : '') + '>Gaming</a>' +
             '<a class="nav-link" href="shop.html?deals=1"' + (active === 'deals' ? ' aria-current="page"' : '') + '>Deals</a>' +
             '<a class="nav-link" href="shop.html?new=1">New arrivals</a>' +
             '<a class="nav-link" href="about.html"' + (active === 'about' ? ' aria-current="page"' : '') + '>About</a>' +
@@ -1371,7 +1385,7 @@ var App = (function () {
               '<p>' + esc(storeConfig.shortDescription) + '</p>' +
               '<div class="socials">' + socialLinks + '</div>' +
             '</div>' +
-            '<div><h3>SHOP</h3><ul>' + shopLinks + '<li><a href="shop.html">All products</a></li></ul></div>' +
+            '<div><h3>SHOP</h3><ul>' + shopLinks + '<li><a href="gaming.html">Gaming</a></li><li><a href="shop.html">All products</a></li></ul></div>' +
             '<div><h3>COMPANY</h3><ul>' +
               '<li><a href="about.html">About us</a></li>' +
               '<li><a href="contact.html">Contact</a></li>' +
@@ -1424,10 +1438,10 @@ var App = (function () {
           (count ? ', ' + count + ' products' : '') + '">' + inner +
           (count ? '<span class="brand-pill-n" aria-hidden="true">' + count + '</span>' : '') + '</a>';
       }).join('');
-      return '<section class="brand-band" aria-labelledby="brand-band-title"><div class="wrap">' +
+      return '<section class="brand-band" id="brand-band" aria-labelledby="brand-band-title" style="--brands:' + brands.length + '"><div class="wrap">' +
           '<div class="brand-band-head">' +
             '<div><span class="brand-band-k">GENUINE STOCK · OFFICIAL WARRANTY</span>' +
-              '<h2 id="brand-band-title">Brands we carry</h2></div>' +
+              '<h2 id="brand-band-title" tabindex="-1">Brands we carry</h2></div>' +
             '<p>Looking for something we don\'t list? We can usually source it. <a class="link-more" href="contact.html">Ask us</a></p>' +
           '</div>' +
           /* the list twice, the second copy hidden from screen readers and
@@ -1435,7 +1449,18 @@ var App = (function () {
           '<div class="brand-marquee"><div class="brand-strip">' + items +
             items.replace(/<a class="brand-pill"/g, '<a class="brand-pill" aria-hidden="true" tabindex="-1"') +
           '</div></div>' +
+          '<button class="btn btn-outline btn-sm brand-all" type="button" aria-expanded="false">Show all ' + brands.length + ' brands</button>' +
         '</div></section>';
+    },
+
+    /* the ribbon stops and lays every brand out, side by side */
+    showAllBrands: function (on) {
+      var band = document.getElementById('brand-band');
+      if (!band) { return; }
+      var btn = band.querySelector('.brand-all');
+      band.classList.toggle('is-all', on);
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      btn.textContent = on ? 'Back to the moving row' : 'Show all ' + brands.length + ' brands';
     },
 
     /* optical sizing: a square logo (HP, Dell) and a long wordmark (Gigabyte)
@@ -1993,6 +2018,15 @@ var App = (function () {
       if (cartFab) { cartFab.addEventListener('click', UI.openCart); }
 
       document.addEventListener('click', function (e) {
+        var all = e.target.closest('.brand-all');
+        if (all) { UI.showAllBrands(all.getAttribute('aria-expanded') !== 'true'); return; }
+        if (e.target.closest('[data-all-brands]')) {
+          e.preventDefault();
+          UI.showAllBrands(true);
+          var title = document.getElementById('brand-band-title');
+          if (title) { title.focus({ preventScroll: true }); document.getElementById('brand-band').scrollIntoView({ block: 'center' }); }
+          return;
+        }
         var add = e.target.closest('[data-add]');
         if (add && !add.disabled) {
           var id = add.getAttribute('data-add');

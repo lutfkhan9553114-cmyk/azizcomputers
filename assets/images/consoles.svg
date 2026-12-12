@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1B7A"/><stop offset=".55" stop-color="#5B2FC4"/><stop offset="1" stop-color="#E0497F"/></linearGradient>
+    <radialGradient id="sun" cx=".68" cy=".26" r=".6"><stop offset="0" stop-color="#FF9E6B" stop-opacity=".95"/><stop offset="1" stop-color="#FF9E6B" stop-opacity="0"/></radialGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15122E"/><stop offset="1" stop-color="#2C2757"/></linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFCBEA"/></linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CF2FF"/><stop offset="1" stop-color="#B670FF"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#sun)"/>
+  <ellipse cx="420" cy="520" rx="330" ry="42" fill="#120A3C" opacity=".5" filter="url(#soft)"/>
+  <!-- the console: a tall box with a strip of light -->
+  <g>
+    <rect x="470" y="92" width="176" height="420" rx="26" fill="url(#box)"/>
+    <rect x="470" y="92" width="176" height="420" rx="26" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+    <rect x="502" y="124" width="9" height="356" rx="4.5" fill="url(#led)"/><rect x="498" y="120" width="17" height="364" rx="8" fill="url(#led)" opacity=".55" filter="url(#soft)"/>
+    <rect x="540" y="150" width="78" height="7" rx="3.5" fill="#fff" opacity=".28"/>
+    <circle cx="610" cy="472" r="8" fill="#fff" opacity=".75"/>
+    <g fill="#fff" opacity=".13"><circle cx="546" cy="400" r="5"/><circle cx="566" cy="400" r="5"/><circle cx="586" cy="400" r="5"/><circle cx="606" cy="400" r="5"/><circle cx="546" cy="420" r="5"/><circle cx="566" cy="420" r="5"/><circle cx="586" cy="420" r="5"/><circle cx="606" cy="420" r="5"/></g>
+  </g>
+  <!-- the controller in front -->
+  <g transform="translate(118 248) rotate(-9 190 120)">
+    <path d="M104 12h176c52 0 82 34 92 86l20 104c8 42-14 74-50 74-24 0-40-12-56-34l-26-36H124l-26 36c-16 22-32 34-56 34-36 0-58-32-50-74l20-104C22 46 52 12 104 12z" fill="#120A3C" opacity=".45" filter="url(#soft)" transform="translate(10 18)"/>
+    <path d="M104 12h176c52 0 82 34 92 86l20 104c8 42-14 74-50 74-24 0-40-12-56-34l-26-36H124l-26 36c-16 22-32 34-56 34-36 0-58-32-50-74l20-104C22 46 52 12 104 12z" fill="url(#pad)"/>
+    <path d="M92 62h26v26h26v26h-26v26H92v-26H66V88h26z" fill="#2A2357"/>
+    <circle cx="282" cy="72" r="14" fill="#3DDC97"/><circle cx="314" cy="102" r="14" fill="#FF5C7A"/><circle cx="250" cy="102" r="14" fill="#38B6FF"/><circle cx="282" cy="132" r="14" fill="#FFC043"/>
+    <g><circle cx="150" cy="168" r="31" fill="#2A2357"/><circle cx="150" cy="165" r="21" fill="#4A4090"/><circle cx="234" cy="168" r="31" fill="#2A2357"/><circle cx="234" cy="165" r="21" fill="#4A4090"/></g>
+    <rect x="176" y="46" width="32" height="10" rx="5" fill="#2A2357" opacity=".7"/>
+  </g>
+</svg>

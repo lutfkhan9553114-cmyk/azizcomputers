@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaming laptops, graphics cards and gear | Aziz Computers</title>
+<meta name="description" content="Gaming laptops, graphics cards, keyboards and mice in stock in Dubai. Set your budget and see the strongest graphics it buys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=IBM+Plex+Mono:wght@500&family=Public+Sans:wght@400;500;600;700;800&family=Saira+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<script>
+/* Sets the theme before the page paints, so there is no flash of the wrong
+   colours. The full logic lives in assets/js/app.js. */
+(function () {
+  try {
+    var t = localStorage.getItem('aziz.theme');
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+})();
+</script>
+<script>
+/* Loads this site's own CSS and JS as e.g. app.js?v=t8k2m1. The tag is the
+   time of the last deploy (GitHub Pages stamps it on every file), so each
+   push gets new addresses and Cloudflare and browsers fetch the new files
+   at once instead of serving old cached copies for hours. Add a new
+   script to the loadAssets([...]) list near the end of the page. */
+window.assetV = (function () { var t = Date.parse(document.lastModified); return isNaN(t) ? '' : (t / 1000).toString(36); })();
+window.loadAssets = function (files) {
+  files.forEach(function (f) {
+    var url = f + (window.assetV ? '?v=' + window.assetV : '');
+    document.write(/\.css$/.test(f) ? '<link rel="stylesheet" href="' + url + '">' : '<script src="' + url + '"><\/script>');
+  });
+};
+loadAssets(['assets/css/styles.css', 'assets/css/gaming.css']);
+</script>
+<noscript><link rel="stylesheet" href="assets/css/styles.css"><link rel="stylesheet" href="assets/css/gaming.css"></noscript>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4334465398018586"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+
+  <!-- THE LIGHT RACK: every graphics chip in stock is a light tube (assets/js/gaming.js) -->
+  <section class="gx-stage" id="gx-stage" aria-labelledby="gx-title">
+    <div class="wrap gx-in">
+      <div class="gx-head">
+        <h1 id="gx-title">Gaming</h1>
+        <p id="gx-lead"></p>
+        <div class="gx-panel" id="gx-panel">
+          <div class="gx-switch" id="gx-switch" role="group" aria-label="What are you looking for?"></div>
+          <p class="gx-budget"><label for="gx-range">Your budget</label><output id="gx-budget" for="gx-range"></output></p>
+        </div>
+      </div>
+
+      <article class="gx-pick" id="gx-pick" aria-label="The strongest your budget buys">
+        <a class="gx-pick-img" href="shop.html" tabindex="-1" aria-hidden="true"></a>
+        <div class="gx-pick-body">
+          <p class="gx-pick-chip"></p>
+          <p class="gx-pick-plays"></p>
+          <h2 class="gx-pick-name"></h2>
+          <ul class="gx-pick-specs"></ul>
+          <p class="gx-pick-price"></p>
+          <div class="gx-pick-do"></div>
+        </div>
+      </article>
+
+      <div class="gx-rack" id="gx-rack">
+        <div class="gx-touch" id="gx-touch">
+          <div class="gx-tubes" id="gx-tubes" aria-hidden="true"></div>
+        </div>
+        <input class="gx-range" id="gx-range" type="range" min="0" max="100" step="5" value="0">
+        <div class="gx-names" id="gx-names" aria-hidden="true"></div>
+        <p class="gx-key">Each light is a graphics chip we have in stock. Taller is stronger.<span> The number is its lowest price in AED.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERY PRODUCT TICKED "GAMING" (products.js -> gaming: true) -->
+  <section class="section section--tight gx-gear" id="gx-gear">
+    <div class="wrap">
+      <h2 id="gx-gear-title" tabindex="-1">All our gaming gear</h2>
+      <div class="gx-types" id="gx-types" role="group" aria-label="Show"></div>
+      <div class="gx-bar">
+        <p class="gx-count" id="gx-count" role="status"></p>
+        <div class="gx-filters">
+          <label class="gx-fits" id="gx-fits"><input type="checkbox"><span></span></label>
+          <label><span class="sr-only">Graphics chip</span><select id="gx-chip"></select></label>
+          <label><span class="sr-only">Brand</span><select id="gx-brand"></select></label>
+          <label><span class="sr-only">Sort by</span><select id="gx-sort">
+            <option value="featured">Our picks first</option>
+            <option value="power">Strongest graphics</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="discount">Biggest discount</option>
+          </select></label>
+        </div>
+      </div>
+      <div class="grid-products cols-4" id="gx-grid"></div>
+      <button class="btn btn-outline gx-more" type="button" id="gx-more" hidden></button>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script>loadAssets(['assets/js/config.js', 'assets/js/products.js', 'assets/js/delivery.js', 'assets/js/app.js', 'assets/js/gaming.js', 'assets/js/fx.js']);</script>
+<script>Gaming.page();</script>
+</body>
+</html>

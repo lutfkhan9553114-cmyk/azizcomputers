@@ -73,6 +73,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | Big headline "Components you can hold…" and paragraph | `index.html` | **hero-eyebrow** (about line 44–46) |
 | Hero buttons | `index.html` | **hero-actions** |
 | The 3 small boxes (Urgent delivery / Payment / Warranty) | `index.html` | **hero-stats** |
+| The Gaming page (`gaming.html`) | `assets/js/products.js` + `assets/js/config.js` | Every product with **gaming: true** is on it (or tick **Gaming** in the Product Importer). The light tubes, prices and filters build themselves from those products. **gamingPage** → `startBudget` is the budget the slider starts on. The heading and text are in `gaming.html` |
 | Section titles ("Shop by category", "On offer now"…) | `index.html` | the `<h2>` tags |
 | The two big banners ("Custom gaming rigs", "Bulk pricing for offices") | `assets/js/config.js` | **banners** — `kicker`, `title` (wrap words in `*stars*` to light them up in colour), `text`, `cta`, `href`, `theme` (`violet` / `blue` / `emerald` / `red` / `gold`), `image` and optional `image2` (the two photos slowly take turns), and `card: { title, points }`: the 2 to 6 steps along the bottom that tick off one by one |
 | The numbers band (280+ products, 4+ years, 15,000+ sold…) | `assets/js/config.js` | **storeNumbers** — `yearsInMarket`, `piecesSold`, `happyCustomers` are yours to update; `brandPartner: true` shows the "Trusted partner" block with your 3 biggest brands. 0 (or `false`) hides a block. The first four numbers are counted from the catalogue |
@@ -117,6 +118,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **featured** | `true` shows it in "Picked by our counter staff" (8 shown) |
 | **newProduct** | `true` shows it in "Just landed" (keep to a few) |
 | **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. The white background is removed automatically |
+| **gaming** | `true` shows it on the Gaming page. Leave the line out for everything else |
 | **tags** | Search words |
 
 Daily jobs:
@@ -130,11 +132,11 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 
 ## 5. Categories and brands → `assets/js/config.js` (bottom)
 
-- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically.
-  In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products.
-- **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products.
+- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" (Consoles does this, so it is ready for your first console).
+  In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products, and a button that opens all of them.
+- **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products. Every brand in the list shows on the site, also with no products yet: its page then says "arriving soon" with a WhatsApp button.
 - **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.
-- **brandLogosDark**: a copy of the logo for the dark theme, with white lettering (for example `msi-dark.svg`). Add one when a logo's lettering is black or dark. Brands left out use the same logo in both themes.
+- **brandLogosDark**: a copy of the logo for the dark theme, with white lettering (for example `msi-dark.svg`). Add one when a logo's lettering is black or dark. Brands left out use the same logo in both themes. A brand with no logo file shows its name instead.
 
 ## 6. Pages with their own text
 

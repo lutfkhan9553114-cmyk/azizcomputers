@@ -258,7 +258,7 @@ const storeConfig = {
       title: 'Play at *full speed*, take it anywhere',
       text: '{count} gaming laptops by {brands}, starting at {from}.',
       points: ['RTX graphics', 'Urgent 24-hour delivery', 'Full warranty'],
-      cta: 'Shop gaming laptops', href: 'shop.html?category=laptops&q=gaming',
+      cta: 'Shop gaming laptops', href: 'gaming.html?type=laptops',
       background: 'assets/images/gaming-laptop-ad.jpg',
       products: { category: 'laptops', match: 'gaming', sort: 'featured', show: 3 } },
 
@@ -323,7 +323,7 @@ const storeConfig = {
       src: 'assets/images/ADs/left-add.jpg',
       kicker: 'Game ready', title: 'Gaming laptops from *{from}*', text: '{count} models in stock',
       points: ['Genuine stock, full warranty', 'Urgent 24-hour delivery option'],
-      cta: 'Shop gaming', href: 'shop.html?category=laptops&q=gaming',
+      cta: 'Shop gaming', href: 'gaming.html?type=laptops',
       products: { category: 'laptops', match: 'gaming', sort: 'discount', show: 3 } },
     { position: 'mid', type: 'image', theme: 'violet', alt: 'ASUS ROG Strix G16 with RTX 5060',
       src: 'assets/images/ADs/upper-add.jpg',
@@ -449,6 +449,14 @@ const storeConfig = {
     text: 'Walk along our laptop wall: {count} machines from {brands} brands, picked at the counter and in stock in Bur Dubai today.'
   },
 
+  /* ---- 14b. THE GAMING PAGE (gaming.html) ------------------------------
+     It shows every product with gaming: true in products.js (the "Gaming"
+     tick in the product importer). startBudget: where the budget slider
+     stands when the page opens, in AED, per category. */
+  gamingPage: {
+    startBudget: { 'laptops': 6000, 'graphics-cards': 3000 }
+  },
+
   /* ---- 15. ADS ON THE OTHER PAGES --------------------------------------
      Designed strips built from your products, like the ones on the homepage
      (same options as section 13: theme, kicker, title, subtitle, cta, href,
@@ -470,7 +478,7 @@ const storeConfig = {
   },
   pageAds: {
     about: {
-      type: 'deals', theme: 'red', kicker: 'GAMING LAPTOPS', href: 'shop.html?category=laptops&q=gaming',
+      type: 'deals', theme: 'red', kicker: 'GAMING LAPTOPS', href: 'gaming.html?type=laptops',
       title: 'Gaming laptops from *{from}*', subtitle: '{count} models by {brands}',
       cta: 'Shop gaming laptops', points: ['RTX graphics', 'Full warranty'],
       products: { category: 'laptops', match: 'gaming', sort: 'discount' }
@@ -493,6 +501,8 @@ const storeConfig = {
    Add, remove or reorder freely. "slug" must match the category slug used
    in assets/js/products.js. "icon" picks one of the inline SVGs in app.js.
    "group" controls which column it appears in inside the mega menu.
+   A category with no products yet hides itself; add showEmpty: true to show
+   it anyway, marked "Arriving soon", until its first product is added.
    ========================================================================== */
 const categories = [
   { slug: 'laptops',        name: 'Laptops',          group: 'Systems',     icon: 'laptop',   featured: true,
@@ -515,6 +525,8 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=500&q=70' },
   { slug: 'gaming-pc',      name: 'Gaming Setups',     group: 'Systems',     icon: 'cpu',      featured: true,
     image: 'https://images.unsplash.com/photo-1696710257827-75e2e5954059?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+  { slug: 'consoles',       name: 'Consoles',         group: 'Systems',     icon: 'gamepad',  featured: true,  showEmpty: true,
+    image: 'assets/images/consoles.svg' },
   { slug: 'monitors',       name: 'Monitors',         group: 'Peripherals', icon: 'monitor',  featured: true,
     image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=500&q=70' },
   { slug: 'keyboards',      name: 'Keyboards',        group: 'Peripherals', icon: 'keyboard', featured: false,
@@ -530,13 +542,16 @@ const categories = [
 ];
 
 /* ==========================================================================
-   BRANDS — used by the shop filters and the homepage brand strip.
+   BRANDS — used by the menus, the shop filters and the "Brands we carry" strip.
+   Every brand here shows on the site, also before it has any products.
    ========================================================================== */
 // Plain string array for product filtering logic — don't remove entries from
 // here without also removing them from brandLogos below.
 const brands = [
   'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA', 'ASRock', 'Palit', 'Sapphire',
-  'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer'
+  'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer', 'Epson',
+  'Canon', 'Brother', 'Cisco', 'Sony', 'Dyson', 'Realme', 'Xiaomi', 'Mi', 'SanDisk', 'Seagate',
+  'WD', 'Kaspersky', 'Google', 'Zebra', 'JBL', 'Huawei'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -572,6 +587,7 @@ const brandLogos = {
    uses its normal logo in both themes. */
 const brandLogosDark = {
   'HP': 'assets/images/brands/hp-dark.svg',
+  'Apple': 'assets/images/brands/apple-dark.svg',
   'Asus': 'assets/images/brands/asus-dark.svg',
   'MSI': 'assets/images/brands/msi-dark.svg',
   'NVIDIA': 'assets/images/brands/nvidia-dark.svg',

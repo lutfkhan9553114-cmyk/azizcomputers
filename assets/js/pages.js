@@ -107,7 +107,7 @@ var Pages = (function () {
 
      /* category tiles */
     set('#category-grid', categories.map(function (c) {
-      var n = C.countIn(c.slug), count = n + (n === 1 ? ' item' : ' items');
+      var n = C.countIn(c.slug), count = n ? n + (n === 1 ? ' item' : ' items') : 'Arriving soon';
       return '<a class="cat-tile" href="shop.html?category=' + encodeURIComponent(c.slug) +
         '" aria-label="' + esc(c.name) + ', ' + count + '">' +
         A.imgTag(c.image, c.name) +
@@ -199,9 +199,7 @@ var Pages = (function () {
       ];
       /* the shop's own milestones (config.js -> storeNumbers) */
       var mine = storeConfig.storeNumbers || {};
-      var big = brands.map(function (b) {
-        return { b: b, n: C.all().filter(function (p) { return p.brand === b; }).length };
-      }).sort(function (x, y) { return y.n - x.n; }).map(function (x) { return x.b; });
+      var big = C.brandList().map(function (x) { return x.b; });
       if (mine.yearsInMarket > 0) {
         stats.push({ n: mine.yearsInMarket, suffix: '+', label: 'Years in the market', sub: 'Trusted by buyers across the UAE', icon: 'award' });
       }
@@ -394,6 +392,10 @@ var Pages = (function () {
     else if (shopState.newOnly) { heading = 'New arrivals'; sub = 'Latest stock on the shelves.'; }
     else if (cat) { heading = C.categoryName(cat); sub = 'Browse our ' + C.categoryName(cat).toLowerCase() + ' range.'; }
     else if (shopState.q) { heading = 'Results for “' + shopState.q + '”'; sub = ''; }
+    else if (br) { heading = br; sub = 'Everything we have from ' + br + '.'; }
+    /* a brand or category from the menus with nothing listed yet */
+    if (cat && !C.countIn(cat)) { sub = C.categoryName(cat) + ' are on their way to the shop.'; }
+    else if (heading === br && !C.all().some(function (p) { return p.brand === br; })) { sub = br + ' products are on their way to the shop.'; }
 
     set('#shop-title', esc(heading));
     set('#shop-sub', esc(sub));
@@ -426,7 +428,7 @@ var Pages = (function () {
         '<input type="checkbox" data-filter="' + kind + '" value="' + esc(value) + '"' +
         ((kind === 'category' ? shopState.categories : shopState.brands).indexOf(value) !== -1 ? ' checked' : '') + '>' +
         '<span class="fo-ico" aria-hidden="true">' + ico + '</span>' +
-        '<span class="fo-name">' + esc(name) + '</span><span class="n">' + n + '</span></label>';
+        '<span class="fo-name">' + esc(name) + '</span>' + (n ? '<span class="n">' + n + '</span>' : '') + '</label>';
     }
 
     var catList = categories.map(function (c, i) {
@@ -434,9 +436,8 @@ var Pages = (function () {
       return chip('category', c.slug, c.name, C.countIn(c.slug), icons[c.icon] || icons.box, '--c:' + t[0] + ';--cl:' + t[1]);
     }).join('');
 
-    var brandList = brands.map(function (b) {
-      var n = C.all().filter(function (p) { return p.brand === b; }).length;
-      var dark = logosDark[b];
+    var brandList = C.brandList().map(function (x) {
+      var b = x.b, n = x.n, dark = logosDark[b];
       var ico = logos[b]
         ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(vt(logos[b])) + '" alt="" loading="lazy">' +
           (dark ? '<img class="logo-d" src="' + esc(vt(dark)) + '" alt="" loading="lazy">' : '')
@@ -649,16 +650,27 @@ var Pages = (function () {
 
     /* grid */
     if (!pageItems.length) {
+      /* "Consoles" or "Sony" chosen, and nothing of it is listed yet: say so,
+         rather than blaming the filters */
+      var soon = shopState.saved ? '' :
+        (shopState.categories.length === 1 && !C.countIn(shopState.categories[0]) ? C.categoryName(shopState.categories[0]) : '') ||
+        (shopState.brands.length === 1 && !C.all().some(function (p) { return p.brand === shopState.brands[0]; }) ? shopState.brands[0] + ' products' : '');
       var emptyMsg = shopState.saved
         ? '<h3>No saved items yet</h3><p>Tap the heart on any product to keep it here for later.</p>'
+        : soon
+        ? '<h3>' + esc(soon) + ' are arriving soon</h3><p>None are listed online yet. Tell us the model you want and we will check stock and price for you.</p>'
         : '<h3>No products match these filters</h3><p>Try removing a filter, or ask us — we can often order items that are not listed.</p>';
+      if (soon) { set('#result-count', 'Arriving soon'); }
       set('#shop-grid', '<div class="empty">' + emptyMsg +
         '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
-        '<button class="btn btn-outline btn-sm" type="button" id="empty-clear">Clear filters</button>' +
-        '<a class="btn btn-whatsapp btn-sm" href="' + A.WhatsApp.enquiry(shopState.q || 'a product') + '" target="_blank" rel="noopener">' + icons.whatsapp + ' Ask on WhatsApp</a>' +
+        '<button class="btn btn-outline btn-sm" type="button" id="empty-clear">' + (soon ? 'See what is in stock' : 'Clear filters') + '</button>' +
+        '<a class="btn btn-whatsapp btn-sm" href="' + A.WhatsApp.enquiry(soon || shopState.q || 'a product') + '" target="_blank" rel="noopener">' + icons.whatsapp + ' Ask on WhatsApp</a>' +
         '</div></div>');
       var ec = $('#empty-clear');
-      if (ec) { ec.addEventListener('click', clearAll); }
+      if (ec) { ec.addEventListener('click', function () {
+        clearAll();
+        if (soon) { set('#shop-title', 'All products'); set('#shop-sub', 'Every item we stock, ready to ship across the UAE.'); }
+      }); }
     } else {
       var cards = pageItems.map(A.productCard);
       /* an ad row across the grid after the second row of cards */
