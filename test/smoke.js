@@ -142,6 +142,20 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     const calls = (html.match(/loadAssets\(\[[^\]]*\]\)/g) || []).join(' ');
     ['assets/css/showroom.css', 'assets/js/showroom.js'].forEach((f) => assert(calls.includes("'" + f + "'"), f));
   });
+  await ok('the wall also moves with sideways scrolling, and leaves up-and-down swipes to the page', () => {
+    const js = fs.readFileSync(path.join(root, 'assets/js/showroom.js'), 'utf8');
+    const css = fs.readFileSync(path.join(root, 'assets/css/showroom.css'), 'utf8');
+    assert(/pin\.addEventListener\('wheel'[\s\S]*?\{ passive: false \}\)/.test(js), 'without passive: false a sideways trackpad swipe goes back a page');
+    assert(/\.sr-pin\{[^}]*touch-action:\s*pan-y/.test(css), 'without touch-action: pan-y the browser keeps sideways swipes to itself');
+  });
+  await ok('product names hang at the front edge of the shelves, not hidden behind it', () => {
+    const js = fs.readFileSync(path.join(root, 'assets/js/showroom.js'), 'utf8');
+    const css = fs.readFileSync(path.join(root, 'assets/css/showroom.css'), 'utf8');
+    assert(/\n\.sr-name\{[^}]*transform:\s*translateZ\(var\(--sr-depth\)\)/.test(css), '.sr-name');
+    const seen = (css.match(/perspective:(\d+)px/) || [])[1];
+    assert(js.includes('(' + seen + ' - depth / 2)'), 'showroom.js turn() must use the same perspective as .sr-pin (' + seen + ')');
+    ['sr-top', 'sr-under', 'sr-front', 'sr-end-l', 'sr-end-r'].forEach((f) => assert(js.includes(f) && css.includes('.' + f + '{'), 'a shelf has no ' + f));
+  });
   /* a test photo: white, with a dark laptop-like box that has a white key inside it */
   const photo = (w, h, paint) => {
     const px = new Uint8ClampedArray(w * h * 4);

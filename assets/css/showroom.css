@@ -2,18 +2,20 @@
    THE SHOWROOM — top of the homepage (assets/js/showroom.js)
    --------------------------------------------------------------------------
    The laptop wall: a matte black wall washed in red, one column per brand,
-   three floating brushed-aluminium shelves per column. The shelves are real
-   3D boxes (front edge, top and underside), so as the wall slides past,
-   the shelves above eye level show their underside and the ones below show
-   their top, as they would in the shop. The wall is dark in both themes.
+   three floating shelves per column: a smoked-black top in a brushed-metal
+   frame, with a red light strip let into its lower lip. The shelves are real
+   3D boxes (front, top, underside and both ends), so as the wall slides past,
+   the shelves above eye level show their underside, the ones below show
+   their top, and each shows the end that faces the visitor, as they would in
+   the shop. The wall is dark in both themes.
    The welcome screen's own styles are in index.html.
    ========================================================================== */
 
 .showroom{
   --sr-ink:#f1e9e4;
   --sr-red:#ff2b40;
-  --sr-depth:76px;       /* how far a shelf sticks out of the wall */
-  --sr-thick:11px;       /* shelf thickness */
+  --sr-depth:84px;       /* how far a shelf sticks out of the wall */
+  --sr-thick:16px;       /* shelf thickness */
   --sr-col:300px;        /* a brand column */
   --sr-gap:96px;         /* between brand columns */
   position:relative;
@@ -38,7 +40,10 @@
   height:100vh;height:100dvh;
   overflow:hidden;overflow:clip;
   perspective:1500px;perspective-origin:50% 42%;
+  touch-action:pan-y pinch-zoom;   /* sideways swipes move the wall (showroom.js) */
 }
+@media (hover:hover) and (pointer:fine){ .sr-pin{cursor:grab;} }
+.showroom.is-held .sr-pin,.showroom.is-held .sr-pin a{cursor:grabbing;-webkit-user-select:none;user-select:none;}
 .sr-track{
   position:absolute;top:0;left:0;height:100%;width:max-content;
   display:flex;align-items:stretch;
@@ -149,54 +154,93 @@
 .sr-lap.is-photo img{filter:none;}
 .sr-lap.is-photo::after{display:none;}
 
-/* the shelf: front edge, top and underside, in 3D */
-.sr-plank{position:relative;display:block;width:100%;height:var(--sr-thick);transform-style:preserve-3d;}
-.sr-plank i{position:absolute;left:0;right:0;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+/* the laptop's reflection in the smoked top. It sits inside the shelf's thickness, so it only shows
+   through the top, on the shelves below eye level. */
+.sr-lap::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:var(--img) 50% 100%/contain no-repeat;
+  transform:translateY(100%) scaleY(-1);
+  -webkit-clip-path:inset(calc(100% - var(--sr-thick) + 2px) 0 0);clip-path:inset(calc(100% - var(--sr-thick) + 2px) 0 0);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.sr-lap.is-photo::before{display:none;}
+
+/* the shelf, a real box in 3D: front, top, underside and both ends */
+.sr-plank{position:relative;display:block;width:100%;height:var(--sr-thick);transform-style:preserve-3d;
+  --sr-metal:#c3c9d0 0,#989fa7 34%,#646b73 72%,#3b4046 100%;}
+.sr-plank i{position:absolute;display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden;}
+/* brushed metal, its upper corner catching the ceiling light */
 .sr-front{
-  top:0;bottom:0;transform:translateZ(var(--sr-depth));border-radius:1.5px;
+  left:-.5px;right:-.5px;top:0;bottom:0;transform:translateZ(var(--sr-depth));overflow:hidden;
   background:
-    linear-gradient(180deg,rgba(255,255,255,.95) 0,rgba(255,255,255,.25) 9%,rgba(255,255,255,0) 22%),
-    linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.10) 30%,rgba(255,255,255,0) 55%,rgba(0,0,0,.22)),
-    linear-gradient(180deg,#d9dde2 0%,#a7adb4 38%,#757c84 70%,#4c5258 100%);
-  box-shadow:0 1px 0 rgba(0,0,0,.6);
+    linear-gradient(180deg,rgba(255,255,255,.9) 0,rgba(255,255,255,.9) 1px,rgba(255,255,255,.28) 1px,rgba(255,255,255,0) 4px),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.06) 1px 2px),
+    linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 74%,rgba(0,0,0,.42)),
+    linear-gradient(180deg,var(--sr-metal));
 }
+/* the ceiling light in the metal: slides along the edge as the wall goes past (turn() in showroom.js) */
+.sr-glint{
+  left:20%;right:20%;top:0;bottom:0;pointer-events:none;
+  background:radial-gradient(50% 130% at 50% 12%,rgba(255,250,246,.62),rgba(255,250,246,.16) 55%,rgba(255,250,246,0) 100%);
+  transform:translateZ(calc(var(--sr-depth) + .4px));transition:opacity 1.2s ease;
+}
+/* the red light strip in the lower lip, round the front and both ends */
+.sr-front::after,.sr-end::after{
+  content:'';position:absolute;left:0;right:0;bottom:0;height:6px;transition:opacity 1.2s ease;
+  background:linear-gradient(0deg,#ff5063 0,#ff3348 1.6px,rgba(255,43,64,.42) 2px,rgba(255,43,64,0) 6px);
+}
+/* the ends: the same metal, darker towards the wall */
+.sr-end{top:0;bottom:0;width:var(--sr-depth);--to-wall:270deg;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.55) 1px,rgba(255,255,255,0) 3px),
+    linear-gradient(var(--to-wall),rgba(6,3,4,.12),rgba(6,3,4,.5) 55%,rgba(6,3,4,.86)),
+    linear-gradient(180deg,var(--sr-metal));
+}
+.sr-end-l{left:0;transform-origin:0 50%;transform:rotateY(-90deg);}
+.sr-end-r{right:0;transform-origin:100% 50%;transform:rotateY(90deg);--to-wall:90deg;}
+/* the smoked top: a metal lip at the front, the room's light fading towards the wall, red from the
+   strip above, and the dark patch under the laptop */
 .sr-top{
-  top:0;height:var(--sr-depth);transform-origin:50% 0;transform:rotateX(90deg);
+  left:0;right:0;top:0;height:var(--sr-depth);transform-origin:50% 0;transform:rotateX(90deg);
   background:
-    radial-gradient(42% 30% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0) 72%),
-    linear-gradient(0deg,rgba(255,40,60,.18),rgba(255,40,60,0) 60%),
-    linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35)),
-    linear-gradient(0deg,#3a3f45 0%,#6e757d 70%,#8d949b 100%);
+    linear-gradient(0deg,rgba(226,231,236,.85) 0,rgba(226,231,236,.85) 2px,rgba(20,20,22,.6) 2px,rgba(20,20,22,0) 7px),
+    radial-gradient(34% 34% at 50% 52%,rgba(0,0,0,.72),rgba(0,0,0,0) 100%),
+    radial-gradient(44% 80% at 50% 100%,rgba(255,240,235,.2),rgba(255,240,235,0) 100%),
+    linear-gradient(0deg,rgba(255,60,78,0) 38%,rgba(255,60,78,.2) 62%,rgba(255,60,78,0) 84%),
+    linear-gradient(0deg,rgba(50,52,57,.88),rgba(22,21,24,.94) 46%,rgba(6,5,6,.98));
 }
+/* the underside: dark, with the light strip's glow coming off the front lip */
 .sr-under{
-  bottom:0;height:var(--sr-depth);transform-origin:50% 100%;transform:rotateX(-90deg);
+  left:0;right:0;bottom:0;height:var(--sr-depth);transform-origin:50% 100%;transform:rotateX(-90deg);
   background:
-    linear-gradient(0deg,rgba(255,58,80,.65),rgba(255,40,60,.05) 30%,rgba(0,0,0,0) 60%),
-    linear-gradient(0deg,#3a3e44,#1d2024);
+    linear-gradient(180deg,rgba(255,72,92,.95) 0,rgba(255,58,80,.5) 8%,rgba(255,40,60,.12) 34%,rgba(0,0,0,0) 60%),
+    linear-gradient(0deg,#141013,#2b2d31);
 }
 /* on the wall: the shelf's shadow, and its red LED strip washing the wall below */
 .sr-plank::before,.sr-plank::after{content:'';position:absolute;pointer-events:none;transform:translateZ(-1px);}
-.sr-plank::before{left:4%;right:4%;top:100%;height:36px;
-  background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0));filter:blur(4px);}
+.sr-plank::before{left:1%;right:1%;top:60%;height:52px;
+  background:radial-gradient(54% 100% at 50% 0%,rgba(0,0,0,.78),rgba(0,0,0,.5) 45%,rgba(0,0,0,0) 100%);filter:blur(5px);}
 .sr-plank::after{left:-12%;right:-12%;top:100%;height:120px;transition:opacity 1.2s ease;
   background:radial-gradient(56% 70% at 50% 0%,rgba(255,40,62,.34),rgba(255,40,62,.08) 55%,rgba(0,0,0,0) 80%);}
 
 .sr-name{
-  display:block;max-width:92%;margin-top:clamp(10px,1.6vh,16px);
+  display:block;max-width:92%;margin-top:clamp(9px,1.5vh,15px);
+  transform:translateZ(var(--sr-depth));   /* level with the shelf's front edge, or on the low shelves that edge hides it */
   font-size:13px;font-weight:600;line-height:1.3;letter-spacing:.01em;text-align:center;
-  color:rgba(241,233,228,.78);transition:color .3s ease;
+  color:rgba(241,233,228,.86);transition:color .3s ease;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .sr-item:hover .sr-lap,.sr-item:focus-visible .sr-lap{transform:translateZ(calc(var(--sr-depth) * .5)) translateY(-7px);}
+.sr-item:hover .sr-lap::before,.sr-item:focus-visible .sr-lap::before{transform:translateY(calc(100% + 14px)) scaleY(-1);}
 .sr-item:hover .sr-name,.sr-item:focus-visible .sr-name{color:#fff;}
 .sr-item:hover .sr-plank::after{filter:brightness(1.7);}
 
 /* lights off while the welcome screen is leaving, then on, column by column */
 .showroom.is-dark .sr-col::before,.showroom.is-dark .sr-col::after,
-.showroom.is-dark .sr-plank::after{opacity:0;}
+.showroom.is-dark .sr-plank::after,.showroom.is-dark .sr-glint,.showroom.is-dark .sr-front::after,.showroom.is-dark .sr-end::after{opacity:0;}
 .showroom.is-dark .sr-lap{filter:brightness(.25);}
 .showroom.is-dark .sr-head > *{opacity:0;transform:translateY(14px);}
-.sr-col::before,.sr-col::after,.sr-plank::after{transition-delay:calc(var(--c,0) * 110ms + 150ms);}
+.sr-col::before,.sr-col::after,.sr-plank::after,.sr-glint,.sr-front::after,.sr-end::after{transition-delay:calc(var(--c,0) * 110ms + 150ms);}
 .sr-lap{transition-delay:0s,calc(var(--c,0) * 110ms + 150ms);}
 .sr-head > *{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);}
 .sr-head > :nth-child(2){transition-delay:.1s;}
@@ -304,7 +348,7 @@ body.sr-bar-on .cart-fab{opacity:0;pointer-events:none;transform:scale(.85);}
 
 /* --- phones ----------------------------------------------------------------- */
 @media (max-width:760px){
-  .showroom{--sr-col:64vw;--sr-gap:42px;--sr-depth:52px;--sr-thick:9px;}
+  .showroom{--sr-col:64vw;--sr-gap:42px;--sr-depth:58px;--sr-thick:13px;}
   .sr-head{width:88vw;padding:0 9vw 0 7vw;gap:18px;}
   .sr-head h2{font-size:clamp(42px,12.5vw,64px);}
   .sr-col{padding-top:clamp(70px,11vh,96px);}
@@ -327,11 +371,11 @@ body.sr-bar-on .cart-fab{opacity:0;pointer-events:none;transform:scale(.85);}
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
 }
 .showroom.is-still .sr-track > *{scroll-snap-align:start;}
-.showroom.is-still .sr-top,.showroom.is-still .sr-under{display:none;}
-.showroom.is-still .sr-front{transform:none;}
-.showroom.is-still .sr-lap{transform:none;}
+.showroom.is-still .sr-top,.showroom.is-still .sr-under,.showroom.is-still .sr-end,.showroom.is-still .sr-lap::before{display:none;}
+.showroom.is-still .sr-front,.showroom.is-still .sr-glint,.showroom.is-still .sr-lap,.showroom.is-still .sr-name{transform:none;}
+.showroom.is-still .sr-pin{cursor:auto;touch-action:auto;}
 .showroom.is-still .sr-wall{width:var(--sr-track-w,100%);}
 @media (prefers-reduced-motion:reduce){
   .sr-hint i::after{animation:none;transform:none;}
-  .sr-head > *,.sr-lap,.sr-col::before,.sr-col::after,.sr-plank::after{transition:none !important;}
+  .sr-head > *,.sr-lap,.sr-col::before,.sr-col::after,.sr-plank::after,.sr-glint,.sr-front::after,.sr-end::after{transition:none !important;}
 }

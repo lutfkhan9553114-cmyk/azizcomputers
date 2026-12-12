@@ -423,9 +423,10 @@ const storeConfig = {
   /* ---- 14b. THE SHOWROOM AT THE TOP OF THE HOMEPAGE -------------------
      First visit in a browser session: a welcome screen with the crest and
      the name, then the view flies through the "A" onto the laptop wall.
-     The wall moves sideways as the visitor scrolls down: one column per
-     brand, three aluminium shelves each, then the 3D showcase where the
-     laptop below comes out of its box and comes apart.
+     The wall moves as the visitor scrolls down, or sideways: a swipe on a
+     phone or trackpad, dragging with the mouse, Shift + wheel, or the
+     arrow keys. One column per brand, three shelves each, then the 3D
+     showcase where the laptop below comes out of its box and comes apart.
 
      Which laptops stand on the wall: tick them in products.js with
        shelf: true,

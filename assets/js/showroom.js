@@ -9,7 +9,9 @@
                      then leaves through the triangle inside the "A"
      The wall        one column per brand, three aluminium shelves each;
                      the section stays put while scrolling down moves the
-                     wall right to left
+                     wall right to left. Moving sideways does the same: a
+                     sideways swipe (trackpad or finger), Shift + wheel,
+                     dragging with the mouse, or the arrow keys
      The showcase    the wall's last panel: the 3D laptop coming out of its
                      box (showroom-3d.js, fetched only when the visitor
                      gets close to it, with three.js)
@@ -128,7 +130,8 @@ var Showroom = (function () {
         return '<div class="sr-shelf"><a class="sr-item" href="product.html?p=' + encodeURIComponent(p.slug) + '">' +
           '<span class="sr-lap" style="--img:url(&quot;' + esc(abs) + '&quot;)">' +
             '<img src="' + src + '" alt="" decoding="async" data-photo="' + esc((p.images || [])[0] || '') + '"></span>' +
-          '<span class="sr-plank" aria-hidden="true"><i class="sr-top"></i><i class="sr-front"></i><i class="sr-under"></i></span>' +
+          '<span class="sr-plank" aria-hidden="true"><i class="sr-under"></i><i class="sr-top"></i>' +
+            '<i class="sr-end sr-end-l"></i><i class="sr-end sr-end-r"></i><i class="sr-front"></i><i class="sr-glint"></i></span>' +
           '<span class="sr-name">' + esc(shortName(p)) + '</span>' +
         '</a></div>';
       }).join('') +
@@ -273,6 +276,8 @@ var Showroom = (function () {
   /* --------------------------------------------- scroll: wall and showcase */
   var st = { y0: 0, wd: 0, sd: 0, vw: 0, vh: 0, x: 0, last: 0, show: 0, snap: true, showLeft: 0 };
   var raf = 0, inView = false;
+  var held = false;      /* the wall is being dragged: it follows the hand closely */
+  var views = [], depth = 0;   /* each column, and how far its shelves stick out: see turn() */
 
   function measure() {
     st.vw = pin.clientWidth;
@@ -287,7 +292,33 @@ var Showroom = (function () {
     section.style.height = (st.vh + st.wd + st.sd) + 'px';
     st.y0 = section.getBoundingClientRect().top + scrollY();
     st.showLeft = showEl ? showEl.offsetLeft : 0;
+    views = [];
+    each(track.querySelectorAll('.sr-col'), function (el) {
+      views.push({ left: el.offsetLeft, w: el.offsetWidth, off: null,
+        names: el.querySelectorAll('.sr-name'), glints: el.querySelectorAll('.sr-glint') });
+    });
+    depth = parseFloat(getComputedStyle(section).getPropertyValue('--sr-depth')) || 0;
     st.snap = true;
+  }
+
+  /* What changes with the angle a column is seen from, as the wall goes past:
+     - the ceiling light in the shelves' metal edge stays where the visitor stands, so it slides along
+     - a name hangs at the shelf's front edge while its laptop stands in the middle: without a nudge the
+       two drift apart towards the sides of the screen (1500 is the perspective of .sr-pin)
+     Only columns on screen, and only transforms set on the elements themselves: going through CSS
+     variables here made the browser repaint every shelf and halved the frame rate. */
+  function turn() {
+    var lean = depth / 2 / (1500 - depth / 2);
+    for (var i = 0; i < views.length; i++) {
+      var v = views[i], x = v.left + st.x;
+      if (x > st.vw + 60 || x + v.w < -60) { continue; }
+      var off = st.vw / 2 - (x + v.w / 2);   /* how far the column is from the middle of the screen */
+      if (v.off !== null && Math.abs(off - v.off) < 0.5) { continue; }
+      v.off = off;
+      var name = 'translate3d(' + (off * lean).toFixed(2) + 'px,0,' + depth + 'px)';
+      var glint = 'translate3d(' + (clamp(off / (st.vw / 2), -1, 1) * v.w * 0.2).toFixed(2) + 'px,0,' + (depth + 0.4) + 'px)';
+      for (var k = 0; k < v.names.length; k++) { v.names[k].style.transform = name; v.glints[k].style.transform = glint; }
+    }
   }
 
   function frame(now) {
@@ -300,10 +331,11 @@ var Showroom = (function () {
     st.last = now;
     if (st.snap) { st.x = tx; st.snap = false; }
     else {
-      st.x += (tx - st.x) * (1 - Math.pow(0.8, dt / 16.7));
+      st.x += (tx - st.x) * (1 - Math.pow(held ? 0.45 : 0.8, dt / 16.7));
       if (Math.abs(tx - st.x) < 0.25) { st.x = tx; }
     }
     track.style.transform = 'translate3d(' + st.x.toFixed(2) + 'px,0,0)';
+    turn();
     if (showEl) {
       if (!loading && (wt > 0.2 || st.show > 0)) { load3d(); }
       var seen = st.showLeft + st.x < st.vw;
@@ -314,8 +346,116 @@ var Showroom = (function () {
   }
   function kick() { if (!raf && !still) { raf = requestAnimationFrame(frame); } }
 
+  /* --------------------------------------------- moving the wall sideways */
+  /* Everything sideways turns into page scroll, the one thing that moves the wall, so a visitor can mix
+     scrolling down and swiping sideways as they like. */
+  function sideways() {
+    var want = null;       /* where we asked the page to be: the browser rounds it, so small steps would get lost */
+    var fling = 0, down = null, justDragged = 0;
+
+    function goTo(y) {
+      try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, y); }
+    }
+    /* is the wall the thing on screen? (false once the page below has come up) */
+    function standing() {
+      var y = scrollY() - st.y0;
+      return y > -2 && y < st.wd + st.sd + 2;
+    }
+    function walk(dx) {
+      var y = scrollY(), end = st.y0 + st.wd + st.sd;
+      if (want === null || Math.abs(want - y) > 2) { want = y; }
+      var to = clamp(want + dx, st.y0, end);
+      if (to === want) { return false; }
+      want = to;
+      goTo(to);
+      kick();
+      return true;
+    }
+    function stop() { if (fling) { cancelAnimationFrame(fling); fling = 0; } }
+
+    /* trackpads, tilting wheels and Shift + wheel */
+    pin.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) { return; }   /* zooming */
+      var dx = e.deltaX, dy = e.deltaY;
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      stop();
+      if (Math.abs(dx) <= Math.abs(dy) || !standing()) { return; }
+      /* also at either end of the wall: there the browser would go back a page */
+      e.preventDefault();
+      walk(dx * (e.deltaMode === 1 ? 32 : (e.deltaMode === 2 ? st.vw : 1)));
+    }, { passive: false });
+
+    /* a finger, or the mouse button held down. The page keeps up-and-down swipes for itself
+       (touch-action in showroom.css) and hands us the sideways ones. */
+    pin.addEventListener('pointerdown', function (e) {
+      stop();
+      if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) { return; }
+      down = { id: e.pointerId, x: e.clientX, y: e.clientY, last: e.clientX, t: e.timeStamp, v: 0, on: false };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down || e.pointerId !== down.id) { return; }
+      if (!down.on) {
+        var mx = Math.abs(e.clientX - down.x), my = Math.abs(e.clientY - down.y);
+        if (Math.max(mx, my) < 7) { return; }
+        if (mx <= my || !standing()) { down = null; return; }
+        down.on = held = true;
+        down.last = e.clientX;
+        down.t = e.timeStamp;
+        section.classList.add('is-held');
+        try { pin.setPointerCapture(down.id); } catch (x) { /* it has just been let go */ }
+        return;
+      }
+      var dx = down.last - e.clientX, dt = Math.max(1, e.timeStamp - down.t);
+      down.last = e.clientX;
+      down.t = e.timeStamp;
+      down.v = down.v * 0.6 + (dx / dt) * 0.4;
+      /* the showcase is a long scene: one swipe carries it further than the wall */
+      walk(dx * (scrollY() - st.y0 >= st.wd ? 2 : 1));
+    });
+    function release(e) {
+      if (!down || e.pointerId !== down.id) { return; }
+      var d = down;
+      down = null;
+      if (!d.on) { return; }
+      held = false;
+      section.classList.remove('is-held');
+      justDragged = Date.now();
+      if (e.type === 'pointercancel' || e.timeStamp - d.t > 90 || Math.abs(d.v) < 0.08) { return; }
+      /* it keeps rolling for a moment, as a phone's own scrolling does */
+      var v = clamp(d.v, -4, 4), last = performance.now();
+      fling = requestAnimationFrame(function roll(now) {
+        var dt = clamp(now - last, 0, 50);
+        last = now;
+        /* the first frame can come with no time passed yet: that is not the end of the wall */
+        var go = !dt || walk(v * dt * (scrollY() - st.y0 >= st.wd ? 2 : 1));
+        v *= Math.exp(-dt / 340);
+        fling = go && Math.abs(v) > 0.02 ? requestAnimationFrame(roll) : 0;
+      });
+    }
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+    /* letting go over a laptop is the end of a drag, not a click on it */
+    pin.addEventListener('click', function (e) {
+      if (Date.now() - justDragged < 80) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    pin.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    /* left and right arrows: one column at a time */
+    document.addEventListener('keydown', function (e) {
+      var dir = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+      if (!dir || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !standing()) { return; }
+      var t = e.target;
+      if (t !== document.body && t !== document.documentElement && !section.contains(t)) { return; }
+      stop();
+      e.preventDefault();
+      walk(dir * (views.length > 1 ? views[1].left - views[0].left : st.vw * 0.5));
+    });
+  }
+
   if (still) {
     section.classList.add('is-still');
+    var hint = section.querySelector('.sr-hint');
+    if (hint) { hint.lastChild.textContent = 'Scroll sideways'; }
     measure();
     if (showEl) {
       var lazy = function () { load3d(); };
@@ -346,8 +486,15 @@ var Showroom = (function () {
     window.addEventListener('load', function () { measure(); kick(); });
     window.addEventListener('scroll', kick, { passive: true });
 
-    /* keyboard: tabbing to a laptop brings it into view */
+    sideways();
+
+    /* keyboard: tabbing to a laptop brings it into view. Not when it was pressed with the mouse or a finger:
+       the wall would jump away from under the pointer before the click lands. */
+    var pressed = false;
+    document.addEventListener('pointerdown', function () { pressed = true; }, true);
+    document.addEventListener('keydown', function () { pressed = false; }, true);
     track.addEventListener('focusin', function (e) {
+      if (pressed) { return; }
       var el = e.target.closest('.sr-col, .sr-head, .sr-show');
       if (!el || !st.wd) { return; }
       var want = el === showEl ? 1 : clamp((el.offsetLeft + el.offsetWidth / 2 - st.vw / 2) / st.wd, 0, 1);
