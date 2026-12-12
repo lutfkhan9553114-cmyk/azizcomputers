@@ -583,8 +583,8 @@ function createApp(options) {
   /* ---------------------------------------------- every other order */
 
   /* Cash on delivery, bank transfer, pay at the shop, card on delivery. The
-     checkout opens WhatsApp with the order AND sends it here, so the shop
-     hears about it even if the customer never presses Send in WhatsApp.
+     checkout sends the order here first, gets its number back and offers it on
+     WhatsApp, so the shop hears about it even if the customer never does that.
      The browser sends it as text/plain: that needs no CORS pre-check, so it
      still arrives if the customer closes the tab while Render wakes up. */
   app.post('/api/order', limit(8, 10 * 60 * 1000), express.text({ type: 'text/plain', limit: '20kb' }), async (req, res) => {

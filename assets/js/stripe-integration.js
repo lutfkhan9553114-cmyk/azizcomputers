@@ -129,9 +129,9 @@
     var btn = $('place-order');
     if (!btn) { return; }
     btn.disabled = false;
-    btn.classList.toggle('btn-gold', card);
-    btn.classList.toggle('btn-whatsapp', !card);
-    label(btn, card ? 'Pay securely now' : 'Place order on WhatsApp', card);
+    btn.classList.add('btn-gold');
+    btn.classList.remove('btn-whatsapp');
+    label(btn, card ? 'Pay securely now' : 'Place order', card);
   }
 
   function onPaymentChoice(e) {
@@ -289,7 +289,7 @@
     var options = $('payment-options');
     if (options) { options.addEventListener('change', onPaymentChoice); }
 
-    /* catch the click BEFORE the site's own handler opens WhatsApp */
+    /* catch the click BEFORE the site's own handler (pages.js), which places the other orders */
     var btn = $('place-order');
     if (btn) {
       btn.addEventListener('click', function (e) {

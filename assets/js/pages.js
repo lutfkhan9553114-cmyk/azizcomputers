@@ -1392,7 +1392,7 @@ var Pages = (function () {
           '</div>' +
         '</div>');
       Cart.clear();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('order-done').scrollIntoView({ block: 'start', behavior: 'smooth' });   // the number, not the page banner
 
       var done = false;
       function offerWhatsApp(ref, note) {

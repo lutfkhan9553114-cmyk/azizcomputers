@@ -61,7 +61,7 @@ Edit `assets/js/products.js`. Copy an existing block and change it:
 - `stock: 0` shows "Out of stock" and blocks buying. **Stock is not reduced automatically when someone buys** — update the number yourself.
 - Categories and brands with no products are hidden automatically.
 - After changing products, run `npm run sitemap` and commit `sitemap.xml`.
-- `shelf: true` puts a laptop on the laptop wall at the top of the homepage (laptops only, 3 per brand). Then run `npm run shelf-photos`: it downloads the laptop's first photo, removes the white background and saves `assets/images/shelf/<id>.webp`. It needs Python with Pillow and numpy (`pip install pillow numpy`). Until the cut-out exists, the wall shows the normal photo.
+- `shelf: true` puts a laptop on the laptop wall at the top of the homepage (laptops only, 3 per brand). The wall removes the photo's white background by itself, in the visitor's browser (`assets/js/cutout.js`); the first photo needs a plain white background. For a sharper picture that also loads faster, run `npm run shelf-photos`: it saves the cut-out as `assets/images/shelf/<id>.webp`. It needs Python with Pillow and numpy (`pip install pillow numpy`).
 
 `npm test` will tell you if something is wrong (duplicate ids, sale price higher than price, unknown brand, missing image...).
 
@@ -91,10 +91,11 @@ plan removes the delay.
 Every order now reaches the server (`apiBase` in `config.js`), whatever the payment method:
 
 - **Card online:** from Stripe (webhook above) and when the customer lands on the receipt page.
-- **Cash on delivery, bank transfer, pay at the shop, card on delivery:** the checkout still opens
-  WhatsApp with the order written out, and also sends the order to the server. So you hear about
-  it even if the customer never presses Send in WhatsApp. The customer sees "The shop has your
-  order" once it arrives.
+- **Cash on delivery, bank transfer, pay at the shop, card on delivery:** "Place order"
+  sends the order to the server, which gives it its number. The customer then sees the number, a
+  tracking button and **Send on WhatsApp**, with the order written out. So you hear about it even
+  if they never press Send. If the server is slow to wake up (about 15 seconds), they can send the
+  WhatsApp message without waiting for the number.
 
 The server then tells you through every channel you switch on below, emails the customer, and
 puts the order on the **orders desk**. Add each setting in Render → your service → Environment.
@@ -138,6 +139,12 @@ Without this, the desk only lists orders since the server last started (Render r
 every deploy, and the free plan after it sleeps). The alerts are not affected. Sign up at
 upstash.com → Create database (Redis, free, region near you) → in its REST API section copy
 `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` into Render.
+
+This also turns on **counted order numbers**: AZ-AX001, AZ-AX002 … AZ-AX999, AZ-AX1000. The count is
+kept in the database, so without it the server would start again at 001 after every restart; until
+it is on, order numbers are random (as before). Card orders get their number when the payment goes
+through, so declined cards use none. Older orders keep their numbers. The cart's quick "Order on
+WhatsApp" button never reaches the server, so those messages carry no number.
 
 **6. The customer's tracking page** — `https://www.azizcomputers.com/track.html`
 Every order gets a private link to it, in the confirmation email, on the checkout and receipt

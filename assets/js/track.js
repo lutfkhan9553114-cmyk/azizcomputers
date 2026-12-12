@@ -80,9 +80,10 @@
       t.remove();
     });
   }
-  /* "az 1a2b3c", "1A2B3C" and "AZ1A2B3C" all mean AZ-1A2B3C */
+  /* "ax001", "AX1", "az ax001" and "AZAX001" all mean AZ-AX001 (older orders: AZ-1A2B3C) */
   function normRef(v) {
     v = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    v = v.replace(/^(?:AZ)?AX(\d{1,2})$/, function (all, n) { return 'AX' + ('00' + n).slice(-3); });
     if (/^AZ[A-Z0-9]{4,10}$/.test(v)) { return 'AZ-' + v.slice(2); }
     if (/^[A-Z0-9]{4,10}$/.test(v)) { return 'AZ-' + v; }
     return '';
@@ -337,7 +338,7 @@
           '<p class="sub">Your order number is in your confirmation email and WhatsApp message.</p>' +
           (last && last.ref !== prefill ? '<p class="find-recent"><span>Your last order on this device</span><a href="' + esc(linkOf(last.ref, last.key)) + '">' + esc(last.ref) + '</a></p>' : '') +
           '<div class="field f-ref"><label for="f-ref">Order number</label>' +
-            '<input id="f-ref" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="AZ-1A2B3C" value="' + esc(prefill || '') + '"></div>' +
+            '<input id="f-ref" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="AZ-AX001" value="' + esc(prefill || '') + '"></div>' +
           '<div class="field f-pin"><label for="f-pin">Last 4 digits of your phone</label>' +
             '<input id="f-pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000"></div>' +
           '<button class="btn btn-gold" type="submit" id="f-go">' + ICON.search + '<span>Find my order</span></button>' +
@@ -361,7 +362,7 @@
     var ref = normRef($('#f-ref').value);
     var pin = $('#f-pin').value.replace(/\D/g, '');
     var err = $('#f-err');
-    if (!ref) { err.textContent = 'Check the order number. It looks like AZ-1A2B3C.'; $('#f-ref').focus(); return; }
+    if (!ref) { err.textContent = 'Check the order number. It looks like AZ-AX001.'; $('#f-ref').focus(); return; }
     if (pin.length !== 4) { err.textContent = 'Enter the last 4 digits of the phone number you ordered with.'; $('#f-pin').focus(); return; }
     err.textContent = '';
     $('#f-ref').value = ref;

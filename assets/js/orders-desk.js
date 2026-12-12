@@ -510,7 +510,8 @@
       [c.email, 'Email to you', 'An email for every order.', '<code>RESEND_API_KEY</code> and <code>NOTIFY_EMAIL</code>'],
       [c.whatsapp, 'WhatsApp to you', 'A WhatsApp message to your phone.', '<code>CALLMEBOT_PHONE</code> and <code>CALLMEBOT_APIKEY</code>'],
       [c.customer, 'Email to the customer', 'A confirmation with their order.', '<code>NOTIFY_FROM</code> on your verified domain'],
-      [s.saved, 'Orders kept after a restart', 'Saved in your free database.', '<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>']
+      [s.saved, 'Orders kept after a restart', 'Saved in your free database.', '<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>'],
+      [s.counting, 'Order numbers count up', 'New orders are AZ-AX001, AZ-AX002 and so on.', 'the two database settings above. Until then numbers are random, so none is used twice']
     ];
     var on = rows.filter(function (r) { return r[0]; }).length;
     var dot = $('#t-setup .dot');

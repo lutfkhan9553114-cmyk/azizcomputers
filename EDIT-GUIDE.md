@@ -69,7 +69,7 @@ Always edit **text between quote marks** only. Don't delete commas, quotes or br
 | The welcome screen, the laptop wall and the 3D box at the very top | `assets/js/config.js` | **showroom** — `enabled: false` removes all three; `intro: false` skips only the welcome screen (it shows once per visit and never to visitors who turned on "reduce motion"); `brands` is the column order on the wall; `showcase` is the product id of the laptop that comes out of the box; `title` and `text` are the words on the left of the wall (`{count}` and `{brands}` are filled in) |
 | The header on the homepage | `assets/css/showroom.css` | The homepage has no delivery strip or big header: the small glass bar (logo, search, cart, menu) does their job, sliding in near the top or when the visitor scrolls up. Its menu holds the light/dark switch and every link. Turning the showroom off (`enabled: false` above) brings the normal header back |
 | The coloured light in the header on the other pages | `assets/css/styles.css` | Section **05b HEADER LIGHT**: `--hdr-c1/2/3` are the light's colours, `--hdr-a` its strength, `--ib-saved/cart/menu` the button glows, `--grad-live` the delivery text. Each has a light-theme and a dark-theme value |
-| Which laptops stand on the wall | `assets/js/products.js` | **shelf: true** on a laptop (or tick **Wall** in the Product Importer). Up to 3 per brand; a brand with none ticked has no column. Then run `npm run shelf-photos` to make the cut-out pictures |
+| Which laptops stand on the wall | `assets/js/products.js` | **shelf: true** on a laptop (or tick **Wall** in the Product Importer). Up to 3 per brand; a brand with none ticked has no column. The white background is removed automatically; `npm run shelf-photos` makes sharper cut-outs that load faster |
 | Big headline "Components you can hold…" and paragraph | `index.html` | **hero-eyebrow** (about line 44–46) |
 | Hero buttons | `index.html` | **hero-actions** |
 | The 3 small boxes (Urgent delivery / Payment / Warranty) | `index.html` | **hero-stats** |
@@ -116,7 +116,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **sku** | Your stock code, unique |
 | **featured** | `true` shows it in "Picked by our counter staff" (8 shown) |
 | **newProduct** | `true` shows it in "Just landed" (keep to a few) |
-| **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. After ticking, run `npm run shelf-photos` |
+| **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. The white background is removed automatically |
 | **tags** | Search words |
 
 Daily jobs:
@@ -175,7 +175,7 @@ Not sure where a sentence lives? Search the whole folder for a few of its words 
 | Confirmation email to customers | Render → Environment → `NOTIFY_FROM` (`Aziz Computers <orders@azizcomputers.com>`) | Verify your domain in Resend first. `CUSTOMER_EMAILS` = `off` stops them |
 | WhatsApp to your phone for each order | Render → Environment → `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` | Free key from callmebot.com |
 | **Orders desk** password | Render → Environment → `ADMIN_KEY` | Then open `/orders.html` on the site |
-| Keep orders after a restart | Render → Environment → `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free database at upstash.com |
+| Keep orders after a restart, and count order numbers from AZ-AX001 | Render → Environment → `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free database at upstash.com. Without it order numbers are random |
 | Slack/Discord alert | Render → Environment → `NOTIFY_WEBHOOK_URL` | |
 | Extra website addresses allowed | Render → Environment → `ALLOWED_ORIGINS` | Comma separated |
 

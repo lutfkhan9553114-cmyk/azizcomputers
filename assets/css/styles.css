@@ -3154,7 +3154,8 @@ main > .section:nth-of-type(even){
    Placing (a turning ring) -> placed (the order number, WhatsApp, tracking)
    or failed (send it on WhatsApp instead).
    ========================================================================== */
-.order-done{text-align:center;max-width:620px;margin:40px auto;}
+.order-done{text-align:center;max-width:620px;margin:40px auto;scroll-margin-top:calc(var(--header-h) + 16px);}
+.order-done-mark svg{width:28px;height:28px;}
 .order-done-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 14px;border-radius:50%;
   color:var(--success);background:rgba(16,185,129,.12);}
 .order-done.is-placing .order-done-mark{color:transparent;background:none;border:3px solid rgba(var(--glow),.2);

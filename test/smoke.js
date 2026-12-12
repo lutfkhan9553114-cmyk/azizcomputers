@@ -756,6 +756,12 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     const broken = createOrderStore({ env: UPSTASH, fetch: fakeUpstash({ down: ['INCR', 'GET'] }), log: quiet });
     assert.strictEqual(await broken.refFor('rid:a', () => 'AZ-RAND03'), 'AZ-RAND03', 'the order is still taken');
   });
+  await ok('a database that never answers does not hold up an order', async () => {
+    const stuck = createOrderStore({ env: UPSTASH, fetch: () => new Promise(() => {}), log: quiet, timeout: 40 });
+    const late = new Promise((r) => setTimeout(r, 1500, 'still waiting'));
+    assert.strictEqual(await Promise.race([stuck.refFor('rid:a', () => 'AZ-RAND04'), late]), 'AZ-RAND04');
+    assert.strictEqual(await Promise.race([stuck.add({ ref: 'AZ-RAND04', at: 1 }).then((x) => x.added), late]), true);
+  });
   await ok('private files are not served', async () => {
     for (const p of ['/server.js', '/package.json', '/package-lock.json', '/README.md', '/.env', '/.git/config', '/test/smoke.js', '/tools/generate-sitemap.js', '/lib/notify.js', '/lib/order-store.js']) {
       assert.strictEqual((await fetch(base + p)).status, 404, p);
