@@ -1912,7 +1912,7 @@ const products = [
       'Weight': '4.5 kg',
       'Warranty': '1 year'
     },
-    stock: 0,
+    stock: 10,
     sku: 'AIO-A100-001',
     featured: false,
     newProduct: false,
