@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B0D33"/><stop offset=".55" stop-color="#B4284A"/><stop offset="1" stop-color="#FF9D4D"/></linearGradient>
+    <radialGradient id="sun" cx=".74" cy=".2" r=".6"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4458"/><stop offset="1" stop-color="#262132"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37304A"/><stop offset="1" stop-color="#15111F"/></linearGradient>
+    <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E4F2"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B62D9"/><stop offset=".6" stop-color="#9B6BEB"/><stop offset="1" stop-color="#FFB27A"/></linearGradient>
+    <clipPath id="photo"><path d="M276 424h208l22 76H254z"/></clipPath>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#sun)"/>
+  <ellipse cx="400" cy="528" rx="330" ry="34" fill="#24061F" opacity=".6" filter="url(#soft)"/>
+  <!-- paper waiting in the rear tray -->
+  <path d="M268 84h232l14 150H254z" fill="#24061F" opacity=".4" filter="url(#soft)" transform="translate(8 8)"/>
+  <path d="M262 96h236l12 140H250z" fill="#D9D2E6"/><path d="M272 78h216l14 158H258z" fill="url(#sheet)"/>
+  <!-- the printer -->
+  <rect x="140" y="214" width="520" height="216" rx="30" fill="#24061F" opacity=".55" filter="url(#soft)" transform="translate(4 18)"/>
+  <rect x="140" y="226" width="520" height="204" rx="28" fill="url(#body)"/>
+  <path d="M170 204h460a30 30 0 0 1 30 30v34H140v-34a30 30 0 0 1 30-30z" fill="url(#lid)"/>
+  <path d="M172 206h456" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="M140 268h520" stroke="#0C0913" stroke-width="4"/>
+  <!-- screen and buttons -->
+  <rect x="168" y="290" width="92" height="56" rx="9" fill="#0C0913"/><rect x="174" y="296" width="80" height="44" rx="5" fill="#1B6FE0"/>
+  <path d="M203 322a16 16 0 0 1 22 0M197 315a25 25 0 0 1 34 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="214" cy="329" r="3.600" fill="#fff"/>
+  <circle cx="182" cy="374" r="10" fill="#3DDC97"/><circle cx="214" cy="374" r="10" fill="#5A5270"/><circle cx="246" cy="374" r="10" fill="#5A5270"/>
+  <!-- four ink tanks -->
+  <rect x="518" y="288" width="120" height="112" rx="13" fill="#0C0913"/>
+  <g><rect x="528" y="298" width="20" height="92" rx="6" fill="#fff" opacity=".14"/><rect x="555" y="298" width="20" height="92" rx="6" fill="#fff" opacity=".14"/><rect x="582" y="298" width="20" height="92" rx="6" fill="#fff" opacity=".14"/><rect x="609" y="298" width="20" height="92" rx="6" fill="#fff" opacity=".14"/></g>
+  <path d="M528 320h20v64a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#8A84A0"/><path d="M555 334h20v50a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#16C5F2"/><path d="M582 312h20v72a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#FF3D8B"/><path d="M609 328h20v56a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="#FFD234"/>
+  <!-- a photo coming out of the front -->
+  <rect x="270" y="390" width="232" height="26" rx="13" fill="#07050C"/>
+  <path d="M276 404h220l30 106H246z" fill="#24061F" opacity=".5" filter="url(#soft)" transform="translate(0 10)"/>
+  <path d="M276 402h208l34 110H242z" fill="#fff"/>
+  <g clip-path="url(#photo)">
+    <rect x="240" y="420" width="280" height="84" fill="url(#sky)"/><circle cx="428" cy="450" r="15" fill="#FFF1B8"/>
+    <path d="M240 486c40-44 74-40 108-10s78 18 172-26v60H240z" fill="#1E3F8F"/><path d="M240 500c60-26 108-12 150-4s78-2 130-22v36H240z" fill="#12285F"/>
+  </g>
+  <path d="M276 402h208l3 10H273z" fill="#07050C" opacity=".35"/>
+</svg>

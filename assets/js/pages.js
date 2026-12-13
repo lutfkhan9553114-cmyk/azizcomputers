@@ -914,7 +914,10 @@ var Pages = (function () {
         ((p.tags || []).length ? '<div class="pcard-meta">' + p.tags.map(function (t) {
           return '<a class="chip" href="shop.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
         }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tabpanel" id="tab-specs" hidden><table class="spec-table"><tbody>' + specRows + '</tbody></table></div>' +
+      '<div class="tabpanel" id="tab-specs" hidden><table class="spec-table"><tbody>' + specRows + '</tbody></table>' +
+        /* Icecat's free product data asks for this mention and link on every product that uses it */
+        (p.specsFrom === 'Icecat' ? '<p class="spec-credit"><a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Specs Icecat</a>. ' +
+          'Product details are supplied as they are and may contain mistakes. Ask us about anything important before you order.</p>' : '') + '</div>' +
       '<div class="tabpanel" id="tab-delivery" hidden>' +
         deliveryTerms() +
         '<p>You can also collect from our shop in ' + esc(storeConfig.address.city) + ' during opening hours.</p>' +

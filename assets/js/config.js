@@ -537,6 +537,8 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=70' },
   { slug: 'mice',           name: 'Mice',             group: 'Peripherals', icon: 'mouse',    featured: false,
     image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=500&q=70' },
+  { slug: 'printers',       name: 'Printers',         group: 'Peripherals', icon: 'printer',  featured: true,  showEmpty: true,
+    image: 'assets/images/printers.svg' },
   { slug: 'towers',        name: 'Desktop Towers',    group: 'Systems',    icon: 'case',     featured: false,
     image: 'https://images.unsplash.com/photo-1755182528946-1dad8a79f44d?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
   { slug: 'mobile-workstation', name: 'Mobile Workstation', group: 'Systems', icon: 'laptop',  featured: false,

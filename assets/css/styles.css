@@ -1080,6 +1080,8 @@ p{margin:0;}
   font-weight:600;color:var(--ink-3);background:var(--surface-2);
 }
 .spec-table td{padding:11px 14px;}
+.tabpanel .spec-credit{margin:12px 0 0;font-size:13px;color:var(--ink-3);}
+.spec-credit a{color:inherit;text-decoration:underline;}
 
 
 /* ==========================================================================

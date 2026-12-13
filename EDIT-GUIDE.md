@@ -120,6 +120,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. The white background is removed automatically |
 | **gaming** | `true` shows it on the Gaming page. Leave the line out for everything else |
 | **whitePhoto** | `true` for a wide photo that already has a white background (most keyboards): the card stays clean white instead of showing a blurred copy behind it. Leave the line out for everything else |
+| **specsFrom** | `'Icecat'` when the product was added from part numbers in the Product Importer. The product page then shows a small "Specs Icecat" link under the specifications, which Icecat's free rules ask for. Leave the line out for everything else |
 | **tags** | Search words |
 
 Daily jobs:
@@ -133,7 +134,7 @@ After any product change: run `npm test` (checks mistakes) and `npm run sitemap`
 
 ## 5. Categories and brands → `assets/js/config.js` (bottom)
 
-- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" until its first product is added (Consoles, Smartphones and Pads do this).
+- **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" until its first product is added (Consoles, Smartphones, Pads and Printers do this).
   In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products, and a button that opens all of them.
 - **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products. Every brand in the list shows on the site, also with no products yet: its page then says "arriving soon" with a WhatsApp button.
 - **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.

@@ -106,8 +106,8 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     assert.deepStrictEqual(page.categories.map((c) => c.slug), ['laptops', 'nothing-yet']);
     assert.strictEqual(page.brands.length, 2);
   });
-  await ok('Consoles, Smartphones and Pads are there, and every category has its picture and icon', () => {
-    ['consoles', 'smartphones', 'pads'].forEach((slug) => {
+  await ok('Consoles, Smartphones, Pads and Printers are there, and every category has its picture and icon', () => {
+    ['consoles', 'smartphones', 'pads', 'printers'].forEach((slug) => {
       const c = categories.find((x) => x.slug === slug);
       assert(c && (c.showEmpty || products.some((p) => p.category === slug)), slug + ' would be hidden');
     });
