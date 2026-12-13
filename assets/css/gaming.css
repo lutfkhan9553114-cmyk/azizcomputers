@@ -146,7 +146,7 @@
 
 /* ---- every ticked product ---- */
 .gx-gear h2{font-family:var(--display);font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.015em;scroll-margin-top:150px;outline:none;}
-.gx-types{display:flex;gap:8px;margin:18px -20px 0;padding:3px 20px 5px;overflow-x:auto;scrollbar-width:none;}
+.gx-types{display:flex;gap:8px;margin:18px -16px 0;padding:3px 16px 5px;overflow-x:auto;scrollbar-width:none;}
 .gx-types::-webkit-scrollbar{display:none;}
 .gx-types button{
   flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;
