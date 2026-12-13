@@ -555,7 +555,9 @@ const brands = [
   'HP', 'Lenovo', 'Acer', 'Dell', 'Asus', 'MSI', 'NVIDIA', 'ASRock', 'Palit', 'Sapphire',
   'Microsoft', 'Apple', 'Samsung', 'Zotac', 'Gigabyte', 'PNY', 'LogiTech', 'Razer', 'Epson',
   'Canon', 'Brother', 'Cisco', 'Sony', 'Dyson', 'Realme', 'XIAOMI', 'SanDisk', 'Seagate',
-  'WD', 'Kaspersky', 'Google', 'Zebra', 'JBL', 'Huawei'
+  'WD', 'Kaspersky', 'Google', 'Zebra', 'JBL', 'Huawei', 'AULA', 'Keychron', 'GravaStar',
+  'Royal Kludge', 'Ajazz', 'Epomaker', 'NuPhy', 'SteelSeries', 'Wooting', 'Corsair',
+  'Attack Shark', 'Rapoo'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -599,7 +601,19 @@ const brandLogos = {
   'Google': 'assets/images/brands/google.svg',
   'Zebra': 'assets/images/brands/zebra.svg',
   'JBL': 'assets/images/brands/jbl.svg',
-  'Huawei': 'assets/images/brands/huawei.svg'
+  'Huawei': 'assets/images/brands/huawei.svg',
+  'AULA': 'assets/images/brands/aula.svg',
+  'Keychron': 'assets/images/brands/keychron.svg',
+  'GravaStar': 'assets/images/brands/gravastar.svg',
+  'Royal Kludge': 'assets/images/brands/royalkludge.svg',
+  'Ajazz': 'assets/images/brands/ajazz.svg',
+  'Epomaker': 'assets/images/brands/epomaker.svg',
+  'NuPhy': 'assets/images/brands/nuphy.svg',
+  'SteelSeries': 'assets/images/brands/steelseries.svg',
+  'Wooting': 'assets/images/brands/wooting.svg',
+  'Corsair': 'assets/images/brands/corsair.svg',
+  'Attack Shark': 'assets/images/brands/attackshark.svg',
+  'Rapoo': 'assets/images/brands/rapoo.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -631,5 +645,15 @@ const brandLogosDark = {
   'WD': 'assets/images/brands/wd-dark.svg',
   'Kaspersky': 'assets/images/brands/kaspersky-dark.svg',
   'Zebra': 'assets/images/brands/zebra-dark.svg',
-  'Huawei': 'assets/images/brands/huawei-dark.svg'
+  'Huawei': 'assets/images/brands/huawei-dark.svg',
+  'Keychron': 'assets/images/brands/keychron-dark.svg',
+  'GravaStar': 'assets/images/brands/gravastar-dark.svg',
+  'Royal Kludge': 'assets/images/brands/royalkludge-dark.svg',
+  'Epomaker': 'assets/images/brands/epomaker-dark.svg',
+  'NuPhy': 'assets/images/brands/nuphy-dark.svg',
+  'SteelSeries': 'assets/images/brands/steelseries-dark.svg',
+  'Wooting': 'assets/images/brands/wooting-dark.svg',
+  'Corsair': 'assets/images/brands/corsair-dark.svg',
+  'Attack Shark': 'assets/images/brands/attackshark-dark.svg',
+  'Rapoo': 'assets/images/brands/rapoo-dark.svg'
 };

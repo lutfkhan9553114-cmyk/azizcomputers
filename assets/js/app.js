@@ -955,7 +955,7 @@ var App = (function () {
 
     return '' +
       '<article class="pcard" data-id="' + esc(p.id) + '">' +
-        '<a class="pcard-media" href="' + href + '" aria-label="' + esc(p.name) + '">' +
+        '<a class="pcard-media' + (p.whitePhoto ? ' is-plain' : '') + '" href="' + href + '" aria-label="' + esc(p.name) + '">' +
           imgTag(p.images && p.images[0], p.name) +
           (specs.length ? '<span class="pcard-specs" aria-hidden="true">' + specs.map(function (t) {
             return '<span>' + esc(t) + '</span>';

@@ -101,11 +101,13 @@ var Fx = (function () {
   }
 
   /* a photo that isn't roughly square sits on a soft, blurred copy of
-     itself instead of plain white bars (product cards) */
+     itself instead of plain white bars (product cards). Products with
+     whitePhoto: true keep clean white: their photo already has a white
+     background, so a blurred copy would only look like a dark smudge */
   function fitPhoto(img) {
     function fit() {
       var r = img.naturalWidth / img.naturalHeight, box = img.parentNode;
-      if (!r || !box || /^data:/.test(img.currentSrc || img.src)) { return; }
+      if (!r || !box || box.classList.contains('is-plain') || /^data:/.test(img.currentSrc || img.src)) { return; }
       if (r > 1.22 || r < 0.82) {
         box.style.setProperty('--img', 'url("' + String(img.currentSrc || img.src).replace(/"/g, '%22') + '")');
         box.classList.add('is-odd');

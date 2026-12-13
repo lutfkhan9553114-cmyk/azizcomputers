@@ -119,6 +119,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **newProduct** | `true` shows it in "Just landed" (keep to a few) |
 | **shelf** | Laptops only: `true` puts it on the laptop wall at the top of the homepage (3 per brand). Leave the line out for every other product. The white background is removed automatically |
 | **gaming** | `true` shows it on the Gaming page. Leave the line out for everything else |
+| **whitePhoto** | `true` for a wide photo that already has a white background (most keyboards): the card stays clean white instead of showing a blurred copy behind it. Leave the line out for everything else |
 | **tags** | Search words |
 
 Daily jobs:

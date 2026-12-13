@@ -832,6 +832,7 @@ p{margin:0;}
   background:var(--img) center / cover no-repeat;filter:blur(22px) saturate(1.3);opacity:.9;
 }
 .pcard-media.is-odd img{padding:3%;}
+.pcard-media.is-plain img{padding:4%;} /* whitePhoto: true in products.js: wide photo on clean white, no blur */
 .pcard-media::after{ /* a sweep of light across the photo on hover */
   content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
@@ -2386,6 +2387,7 @@ main > .section:nth-of-type(even){
 
 /* ---- ads on the other pages --------------------------------------------- */
 .grid-ad{grid-column:1 / -1;}
+#shop-grid{grid-auto-flow:row dense;} /* three cards to a row: the next card fills the gap before the banner */
 .page-ads .wrap{display:grid;gap:18px;}
 .pstrip{border-radius:22px;}
 
@@ -3138,9 +3140,11 @@ main > .section:nth-of-type(even){
 .filters .filter-opt:has(input:focus-visible){outline:2px solid rgb(var(--k));outline-offset:2px;}
 
 /* brands: logos (or initials) in white circles, two to a row, the count in a bubble on the corner */
-.filters .filter-list.is-brands{grid-template-columns:1fr 1fr;padding-top:9px;margin-top:-9px;}
-.filters .is-brands .filter-opt{gap:6px;padding:3px 8px 3px 3px;font-size:12.5px;}
-.filters .is-brands .fo-ico{width:30px;height:30px;background:var(--fo-chip);box-shadow:inset 0 0 0 1px rgba(var(--k),.28);}
+.filters .filter-list.is-brands{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;padding-top:9px;margin-top:-9px;scrollbar-width:thin;}
+.filters .is-brands .filter-opt{gap:5px;padding:3px 4px 3px 3px;font-size:12px;}
+/* two-word names (Royal Kludge) use two lines, so the list never grows wider than the panel */
+.filters .is-brands .fo-name{white-space:normal;line-height:1.15;letter-spacing:-.01em;}
+.filters .is-brands .fo-ico{width:28px;height:28px;background:var(--fo-chip);box-shadow:inset 0 0 0 1px rgba(var(--k),.28);}
 .filters .is-brands .fo-ico img{display:block;max-width:21px;max-height:14px;object-fit:contain;}
 .filters .is-brands .fo-ico b{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:rgb(var(--k));}
 .filters .is-brands .fo-ico .logo-d{display:none;}
