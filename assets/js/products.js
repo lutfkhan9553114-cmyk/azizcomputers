@@ -4482,7 +4482,7 @@ const products = [
       'Adaptive Sync': 'FreeSync Premium',
       'Model': 'S2725QS'
     },
-    stock: 10,
+    stock: 0,
     sku: 'S2725QS',
     featured: false,
     newProduct: false,
@@ -11261,7 +11261,7 @@ const products = [
       'Graphics Ram Type': 'Shared',
       'Model': '21WN002JGR'
     },
-    stock: 10,
+    stock: 0,
     sku: '21WN002JGR',
     featured: false,
     newProduct: true,
