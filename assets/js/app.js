@@ -18,7 +18,8 @@ var App = (function () {
   var STORAGE = {
     cart: 'aziz.cart.v1',
     wishlist: 'aziz.wishlist.v1',
-    recent: 'aziz.recent.v1'
+    recent: 'aziz.recent.v1',
+    restock: 'aziz.restock.v1'
   };
 
   /* localStorage with an in-memory fallback (private mode / sandboxes) */
@@ -116,6 +117,7 @@ var App = (function () {
     pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
     clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.3 2"/></svg>',
     whatsapp: '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.03c-.25.69-1.44 1.32-1.99 1.37-.53.05-1.02.24-3.44-.72-2.9-1.14-4.73-4.1-4.87-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.09 1-2.38c.26-.29.57-.36.76-.36l.55.01c.18.01.41-.07.64.49.25.6.83 2.07.9 2.22.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.26 1.63 2.04 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.15.19-.29.39-.24.65-.14.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.7-.18 1.39z"/></svg>',
+    bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10.2a6 6 0 0 1 12 0c0 4.6 1.8 6 1.8 6H4.2S6 14.8 6 10.2z"/><path d="M10 19.4a2.1 2.1 0 0 0 4 0"/></svg>',
     truck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h10v9H3zM13 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></svg>',
     shield: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.2 5 6v5.5c0 4.3 3 7.6 7 9.3 4-1.7 7-5 7-9.3V6z"/><path d="m9 12 2.2 2.2L15.4 10"/></svg>',
     award: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="5.8"/><path d="m8.6 13.7-1.6 7 5-2.6 5 2.6-1.6-7"/><path d="m12 6.2.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 8.3l2-.3z"/></svg>',
@@ -166,8 +168,50 @@ var App = (function () {
     }, []).map(function (u) { return u.trim(); }).filter(Boolean);
   });
 
+  /* Products that are the same model in another size, memory or colour
+     (group / groupName / options in products.js, rules in variants.js):
+     { group: [its versions, cheapest first] } */
+  var families = Variants.families(products);
+  var modelList = null;
+
   var Catalog = {
+    /* every version of every product */
     all: function () { return products.slice(); },
+
+    /* every product once: one of its versions stands for a group */
+    models: function () { return (modelList = modelList || Catalog.collapse(products)).slice(); },
+
+    /* the versions a customer can choose from, cheapest first ([p] when there is only one) */
+    family: function (p) { return (p.group && families[p.group]) || [p]; },
+
+    /* one per group, in the order given. By default the cheapest version in
+       stock of those in the list; keepFirst: the one that comes first. */
+    collapse: function (list, keepFirst) {
+      var by = {};
+      list.forEach(function (p) { if (families[p.group]) { (by[p.group] = by[p.group] || []).push(p); } });
+      return list.filter(function (p) { return !families[p.group] || by[p.group][0] === p; }).map(function (p) {
+        return !families[p.group] || keepFirst ? p : Variants.lead(by[p.group]);
+      });
+    },
+
+    /* "iPhone 18 Pro Max — 512GB, Burgundy" */
+    title: function (p) { return Variants.fullName(p); },
+
+    /* How a product reads on a card or in a list. When p is the version its
+       group starts from: the group's name and "from"; any other version says
+       which one it is. more: the versions to choose from, 0 for none. */
+    face: function (p) {
+      var all = Catalog.family(p), start = all.length > 1 && Variants.lead(all) === p;
+      var prices = all.map(Catalog.price);
+      return {
+        name: start ? p.groupName : Catalog.title(p),
+        more: start ? all.length : 0,
+        others: start ? 0 : all.length - 1,
+        from: start && Math.max.apply(null, prices) > Math.min.apply(null, prices),
+        chips: start ? Variants.summary(all) : [],
+        href: 'product.html?p=' + encodeURIComponent(p.slug)
+      };
+    },
 
     byId: function (id) {
       for (var i = 0; i < products.length; i++) { if (products[i].id === id) { return products[i]; } }
@@ -190,14 +234,14 @@ var App = (function () {
     },
 
     countIn: function (slug) {
-      return products.filter(function (p) { return p.category === slug; }).length;
+      return Catalog.models().filter(function (p) { return p.category === slug; }).length;
     },
 
     /* every brand in config.js with its number of products: most products
        first, then those with none yet, A to Z -> [{ b, n }] */
     brandList: function () {
       return (typeof brands !== 'undefined' ? brands : []).map(function (b) {
-        return { b: b, n: products.filter(function (p) { return p.brand === b; }).length };
+        return { b: b, n: Catalog.models().filter(function (p) { return p.brand === b; }).length };
       }).sort(function (x, y) { return (y.n - x.n) || x.b.localeCompare(y.b); });
     },
 
@@ -220,17 +264,20 @@ var App = (function () {
           p.name, p.brand, p.sku, p.subcategory || '',
           Catalog.categoryName(p.category),
           (p.tags || []).join(' '),
-          p.shortDescription || ''
+          p.shortDescription || '',
+          Variants.has(p) ? Catalog.title(p) : ''
         ].join(' ').toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
     },
 
     related: function (p, limit) {
-      var same = products.filter(function (x) { return x.id !== p.id && x.category === p.category; });
+      var own = Catalog.family(p);
+      var others = Catalog.models().filter(function (x) { return own.indexOf(x) === -1; });
+      var same = others.filter(function (x) { return x.category === p.category; });
       if (same.length < (limit || 4)) {
-        var brandMatch = products.filter(function (x) {
-          return x.id !== p.id && x.brand === p.brand && x.category !== p.category;
+        var brandMatch = others.filter(function (x) {
+          return x.brand === p.brand && x.category !== p.category;
         });
         same = same.concat(brandMatch);
       }
@@ -314,6 +361,12 @@ var App = (function () {
       if (list.length < 3 && x.ssd) { list.push(x.ssd.replace(/ (PCIe Gen \d |NVMe )?SSD$/, ' SSD')); }
       if (list.length < 3 && x.display) { list.push(x.display.split(' · ').slice(0, 2).join(' ')); }
       return list.slice(0, 3);
+    },
+
+    /* the same, but only what every version of it has in common */
+    sharedSpecs: function (p) {
+      var all = Catalog.family(p).map(Catalog.keySpecs);
+      return all[0].filter(function (t) { return all.every(function (l) { return l.indexOf(t) !== -1; }); });
     }
   };
 
@@ -324,9 +377,170 @@ var App = (function () {
       return readJSON(STORAGE.recent, []).filter(function (id) { return !!Catalog.byId(id); });
     },
     push: function (id) {
-      var list = Recent.list().filter(function (x) { return x !== id; });
+      /* another version of the same product takes its place in the list */
+      var own = Catalog.family(Catalog.byId(id) || {}).map(function (p) { return p.id; });
+      var list = Recent.list().filter(function (x) { return x !== id && own.indexOf(x) === -1; });
       list.unshift(id);
       writeJSON(STORAGE.recent, list.slice(0, 8));
+    }
+  };
+
+  /* --------------------------------------------------------- "Notify me" */
+
+  /* For a product that is out of stock: the customer leaves a WhatsApp number
+     or an email address, and hears from us once when it is back. The request
+     goes to server.js (POST /api/restock), which watches the stock numbers in
+     products.js, emails the customer by itself and lists the WhatsApp numbers
+     on the orders desk. If the server cannot be reached, the same request is
+     offered as a WhatsApp message to the shop.
+     The form sits on the product page; cards open it in a small window. */
+  var Notify = {
+    asked: function (id) {
+      var a = readJSON(STORAGE.restock, {})[id];
+      return a && Date.now() - a.at < 180 * 24 * 3600 * 1000 ? a : null;
+    },
+
+    doneHtml: function (p, a) {
+      return '<div class="nt-done" role="status" tabindex="-1">' + icons.check +
+        '<div><b>You are on the list</b><p>We will ' + (a.via === 'email' ? 'email ' : 'message you on WhatsApp at ') + '<span class="nt-to">' + esc(a.to) +
+        '</span> when ' + esc(Variants.has(p) ? Variants.fullName(p) : 'it') + ' is back.</p>' +
+        '<button type="button" class="nt-again" data-nt-again="' + esc(p.id) + '">Use another number or email</button></div></div>';
+    },
+
+    /* again: show the form even when this browser has already asked */
+    html: function (p, again) {
+      var a = Notify.asked(p.id);
+      if (a && !again) { return Notify.doneHtml(p, a); }
+      var email = a && a.via === 'email', id = 'nt-' + esc(p.id);
+      function way(value, icon, text, on) {
+        return '<label><input type="radio" name="via" value="' + value + '"' + (on ? ' checked' : '') + '><span>' + icon + text + '</span></label>';
+      }
+      return '<form class="nt" data-restock="' + esc(p.id) + '" novalidate>' +
+        '<p class="nt-t">' + icons.bell + 'Tell me when it is back</p>' +
+        '<p class="nt-p">' + esc(Variants.has(p) ? Variants.fullName(p) + ' is sold out' : 'It is sold out') + ' right now. We will message you once, as soon as you can buy it.</p>' +
+        '<div class="nt-ways" role="radiogroup" aria-label="How should we tell you?">' +
+          way('whatsapp', icons.whatsapp, 'WhatsApp', !email) + way('email', icons.mail, 'Email', email) + '</div>' +
+        '<div class="field"><label for="' + id + '">' + (email ? 'Your email' : 'Your WhatsApp number') + '</label>' +
+          '<input id="' + id + '" name="to" required aria-describedby="' + id + '-e" ' + Notify.field(email) + '>' +
+          '<span class="error" id="' + id + '-e"></span></div>' +
+        '<button class="btn btn-gold btn-block" type="submit">Notify me</button>' +
+        '<div class="nt-msg" role="status"></div>' +
+        '<p class="nt-s">We use it for this one message only.</p>' +
+      '</form>';
+    },
+    field: function (email) {
+      return email ? 'type="email" autocomplete="email" placeholder="you@example.com"'
+        : 'type="tel" inputmode="tel" autocomplete="tel" placeholder="050 123 4567"';
+    },
+
+    /* in a small window, from a product card */
+    open: function (p) {
+      var d = document.getElementById('nt-dialog');
+      if (!d) {
+        d = document.createElement('dialog');
+        d.id = 'nt-dialog';
+        d.className = 'nt-dialog';
+        d.setAttribute('aria-label', 'Tell me when it is back in stock');
+        document.body.appendChild(d);
+        d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-nt-close]')) { d.close(); } });
+      }
+      if (!d.showModal) { window.location.href = 'product.html?p=' + encodeURIComponent(p.slug) + '#notify'; return; }
+      d.innerHTML = '<div class="nt-box"><button class="nt-x" type="button" data-nt-close aria-label="Close">' + icons.close + '</button>' +
+        '<div class="nt-pic">' + imgTag(p.images && p.images[0], '') + '</div><div data-nt-host>' + Notify.html(p) + '</div></div>';
+      d.showModal();
+      var input = d.querySelector('input[name="to"]');
+      if (input) { input.focus(); }
+    },
+
+    /* what is wrong with it, or '' */
+    check: function (via, to) {
+      if (via === 'email') { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to) ? '' : 'Enter an email address like you@example.com.'; }
+      var n = to.replace(/\D/g, '').length;
+      return n >= 9 && n <= 15 ? '' : 'Enter your full number, for example 050 123 4567.';
+    },
+
+    send: function (form) {
+      var p = Catalog.byId(form.getAttribute('data-restock'));
+      var input = form.elements.to, via = form.elements.via.value, to = input.value.trim();
+      var field = input.closest('.field'), bad = Notify.check(via, to);
+      var btn = form.querySelector('[type="submit"]'), msg = form.querySelector('.nt-msg');
+      field.classList.toggle('invalid', !!bad);
+      field.querySelector('.error').textContent = bad;
+      input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad || !p) { input.focus(); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
+      msg.textContent = '';
+      /* the server sleeps when nobody used it for a while and needs up to a minute to wake */
+      var slow = window.setTimeout(function () { msg.textContent = 'Still saving. This can take up to a minute.'; }, 6000);
+      var stop = window.AbortController ? new AbortController() : null;
+      var late = window.setTimeout(function () { if (stop) { stop.abort(); } }, 75000);
+      function over() { window.clearTimeout(slow); window.clearTimeout(late); btn.disabled = false; btn.textContent = 'Notify me'; }
+
+      var body = { product: p.id };
+      body[via === 'email' ? 'email' : 'phone'] = to;
+      /* sent as plain text: no CORS pre-check, like the checkout's orders */
+      fetch(String(storeConfig.apiBase || '').replace(/\/+$/, '') + '/api/restock',
+        { method: 'POST', body: JSON.stringify(body), keepalive: true, signal: stop ? stop.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); })
+        .then(function (r) {
+          over();
+          if (r.ok && r.d.inStock) { msg.innerHTML = 'Good news: it is back in stock. <a href="product.html?p=' + encodeURIComponent(p.slug) + '">Reload the page</a> to buy it.'; return; }
+          if (r.ok && r.d.ok) {
+            var all = readJSON(STORAGE.restock, {}), a = all[p.id] = { via: via, to: to, at: Date.now() };
+            writeJSON(STORAGE.restock, all);
+            var host = form.parentNode;
+            host.innerHTML = Notify.doneHtml(p, a);
+            host.firstChild.focus({ preventScroll: true });
+            return;
+          }
+          if ((r.status === 400 || r.status === 429) && r.d.error) { msg.textContent = r.d.error; return; }
+          Notify.fallback(p, via, to, msg);
+        })
+        .catch(function () { over(); Notify.fallback(p, via, to, msg); });
+    },
+
+    fallback: function (p, via, to, msg) {
+      msg.innerHTML = '<p>We could not save that just now. Send us the same request on WhatsApp and we will tell you when it is back.</p>' +
+        '<a class="btn btn-whatsapp btn-block" target="_blank" rel="noopener" href="' + esc(WhatsApp.link('Hello, please tell me when this is back in stock:\n' +
+          Catalog.title(p) + '\nSKU: ' + p.sku + (via === 'email' ? '\nMy email: ' + to : ''))) + '">' + icons.whatsapp + ' Ask on WhatsApp</a>';
+    },
+
+    wire: function () {
+      document.addEventListener('submit', function (e) {
+        if (e.target.matches && e.target.matches('form[data-restock]')) { e.preventDefault(); Notify.send(e.target); }
+      });
+      document.addEventListener('change', function (e) {
+        var form = e.target.name === 'via' && e.target.closest('form[data-restock]');
+        if (!form) { return; }
+        /* WhatsApp or email: the same box, with the right label and keyboard */
+        var email = e.target.value === 'email', input = form.elements.to, field = input.closest('.field');
+        field.classList.remove('invalid');
+        field.querySelector('label').textContent = email ? 'Your email' : 'Your WhatsApp number';
+        input.type = email ? 'email' : 'tel';
+        input.setAttribute('inputmode', email ? 'email' : 'tel');
+        input.setAttribute('autocomplete', email ? 'email' : 'tel');
+        input.placeholder = email ? 'you@example.com' : '050 123 4567';
+        input.value = '';
+      });
+      /* wake the server while the customer types */
+      var woken = false;
+      document.addEventListener('focusin', function (e) {
+        if (woken || !e.target.closest || !e.target.closest('form[data-restock]')) { return; }
+        woken = true;
+        try { fetch(String(storeConfig.apiBase || '').replace(/\/+$/, '') + '/healthz', { mode: 'no-cors' }).catch(function () {}); } catch (err) { /* ignore */ }
+      });
+      document.addEventListener('click', function (e) {
+        var ask = e.target.closest('[data-notify]');
+        if (ask) { Notify.open(Catalog.byId(ask.getAttribute('data-notify'))); return; }
+        var again = e.target.closest('[data-nt-again]');
+        if (again) {
+          var host = again.closest('.nt-done').parentNode;
+          host.innerHTML = Notify.html(Catalog.byId(again.getAttribute('data-nt-again')), true);
+          host.querySelector('input[name="to"]').focus();
+        }
+      });
     }
   };
 
@@ -452,14 +666,14 @@ var App = (function () {
     add: function (id, qty) {
       var p = Catalog.byId(id);
       if (!p) { return false; }
-      if (!Catalog.inStock(p)) { UI.toast('That item is out of stock — ask us on WhatsApp for arrival dates'); return false; }
+      if (!Catalog.inStock(p)) { UI.toast('That one is out of stock. We can tell you when it is back.'); return false; }
       var line = Cart.find(id);
       var want = (line ? line.qty : 0) + (qty || 1);
       if (line) { line.qty = Cart.clamp(id, want); } else { Cart.lines.push({ id: id, qty: Cart.clamp(id, want) }); }
       Cart.save();
       UI.renderCart();
       UI.bump();
-      UI.toast(p.name + ' added to cart');
+      UI.toast(Catalog.title(p) + ' added to cart');
       return true;
     },
 
@@ -479,7 +693,7 @@ var App = (function () {
       Cart.lines = Cart.lines.filter(function (l) { return l.id !== id; });
       Cart.save();
       UI.renderCart();
-      if (p) { UI.toast(p.name + ' removed'); }
+      if (p) { UI.toast(Catalog.title(p) + ' removed'); }
     },
 
     clear: function () {
@@ -594,7 +808,7 @@ var App = (function () {
       if (spec.match) {
         var words = String(spec.match).toLowerCase().split(/\s*,\s*/).filter(Boolean);
         list = list.filter(function (p) {
-          var hay = (p.name + ' ' + (p.tags || []).join(' ') + ' ' + (p.subcategory || '')).toLowerCase();
+          var hay = (p.name + ' ' + (p.groupName || '') + ' ' + (p.tags || []).join(' ') + ' ' + (p.subcategory || '')).toLowerCase();
           return words.some(function (w) { return hay.indexOf(w) !== -1; });
         });
       }
@@ -606,16 +820,19 @@ var App = (function () {
         featured: function (a, b) { return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || Catalog.discountPct(b) - Catalog.discountPct(a); }
       }[sort];
       if (by) { list.sort(by); }
-      /* the products to show: skip ones already on screen nearby, if possible */
-      var shown = list.filter(function (p) { return !exclude || exclude.indexOf(p.id) === -1; });
-      return { all: list, show: (shown.length ? shown : list).slice(0, spec.show || 3) };
+      /* the products to show, each model once: skip ones already on screen nearby, if possible */
+      var once = Catalog.collapse(list, true);
+      var near = (exclude || []).map(Catalog.byId).filter(Boolean);
+      var shown = once.filter(function (p) { return !near.some(function (x) { return x === p || (x.group && x.group === p.group); }); });
+      return { all: list, show: (shown.length ? shown : once).slice(0, spec.show || 3) };
     },
 
     stats: function (list) {
-      var s = { count: list.length, deals: 0, maxOff: 0, from: Infinity, brands: [] };
+      /* versions of one model count as one product */
+      var s = { count: Catalog.collapse(list).length, maxOff: 0, from: Infinity, brands: [],
+        deals: Catalog.collapse(list.filter(function (p) { return Catalog.discountPct(p) > 0; })).length };
       list.forEach(function (p) {
-        var off = Catalog.discountPct(p);
-        if (off > 0) { s.deals++; s.maxOff = Math.max(s.maxOff, off); }
+        s.maxOff = Math.max(s.maxOff, Catalog.discountPct(p));
         s.from = Math.min(s.from, Catalog.price(p));
         if (s.brands.indexOf(p.brand) === -1) { s.brands.push(p.brand); }
       });
@@ -645,7 +862,7 @@ var App = (function () {
 
     /* "Lenovo Legion 5 15IRX10 – 15.1in OLED ..." -> "Lenovo Legion 5 15IRX10" */
     shortName: function (p) {
-      var n = String(p.name).replace(/\([^)]*\)/g, ' ').split(/\s[|–—-]\s|[,:|]/)[0].replace(/\s+/g, ' ').trim();
+      var n = String(Variants.has(p) ? p.groupName : p.name).replace(/\([^)]*\)/g, ' ').split(/\s[|–—-]\s|[,:|]/)[0].replace(/\s+/g, ' ').trim();
       return n.length > 48 ? n.slice(0, 47).replace(/\s+\S*$/, '') + '…' : n;
     },
 
@@ -864,7 +1081,7 @@ var App = (function () {
       var lines = [
         'Hello ' + storeConfig.businessName + ', I am interested in ordering:',
         '',
-        'Product: ' + p.name,
+        'Product: ' + Catalog.title(p),
         'SKU: ' + p.sku,
         'Quantity: ' + (qty || 1),
         'Price: ' + storeConfig.currency + ' ' + Catalog.price(p).toLocaleString('en-US'),
@@ -886,7 +1103,7 @@ var App = (function () {
       lines.push('');
       lines.push('*Items*');
       Cart.detailed().forEach(function (item, i) {
-        lines.push((i + 1) + '. ' + item.product.name);
+        lines.push((i + 1) + '. ' + Catalog.title(item.product));
         lines.push('   SKU: ' + item.product.sku);
         lines.push('   ' + item.qty + ' × ' + money(Catalog.price(item.product)) + ' = ' + money(item.lineTotal));
       });
@@ -928,11 +1145,13 @@ var App = (function () {
 
   /* One product tile (every grid on the site). The title is held to two
      lines and the key specs slide over the photo on hover, so the card
-     invites a click through to the product page for the rest. */
+     invites a click through to the product page for the rest. A product that
+     comes in several versions (variants.js) gets one card: what there is to
+     choose, "From AED ..." and "Choose options". Out of stock: "Notify me". */
   function productCard(p) {
     var onSale = Catalog.discountPct(p) > 0;
     var out = !Catalog.inStock(p);
-    var href = 'product.html?p=' + encodeURIComponent(p.slug);
+    var face = Catalog.face(p), name = face.name, href = face.href;
 
     var flags = '';
     /* the red "-X%" chip only for a real saving; 1-4% still shows as the
@@ -940,42 +1159,60 @@ var App = (function () {
     if (Catalog.discountPct(p) >= 5) { flags += '<span class="chip chip-sale">-' + Catalog.discountPct(p) + '%</span>'; }
     if (p.newProduct) { flags += '<span class="chip chip-new">New</span>'; }
 
+    var left = face.more ? Catalog.family(p).reduce(function (n, v) { return n + (Number(v.stock) || 0); }, 0) : p.stock;
     var stockChip = out
       ? '<span class="chip chip-out">Out of stock</span>'
-      : (p.stock <= 5
-        ? '<span class="chip chip-low">Only ' + p.stock + ' left</span>'
+      : (left <= 5
+        ? '<span class="chip chip-low">Only ' + left + ' left</span>'
         : '<span class="chip chip-stock">In stock</span>');
 
     var save = onSale ? p.price - Catalog.price(p) : 0;
-    var priceBlock = '<div class="price"><span class="now">' + money(Catalog.price(p)) + '</span>' +
+    var priceBlock = '<div class="price">' + (face.from ? '<span class="from">From</span>' : '') + '<span class="now">' + money(Catalog.price(p)) + '</span>' +
       (onSale ? '<span class="was">' + money(p.price) + '</span>' : '') + '</div>' +
       (save >= 10 ? '<span class="pcard-save">Save ' + money(save) + '</span>' : '');
 
     var saved = Wishlist.has(p.id);
-    var specs = Catalog.keySpecs(p);
+    var specs = face.more ? Catalog.sharedSpecs(p) : Catalog.keySpecs(p);
+
+    var buy;
+    if (face.more) {
+      buy = '<a class="btn btn-primary btn-sm pcard-add" href="' + href + (out ? '#notify' : '') + '" aria-label="' +
+        (out ? 'Out of stock. Ask to be told when ' + esc(name) + ' is back' : 'Choose options for ' + esc(name)) + '">' +
+        (out ? icons.bell + '<span class="pcard-l">Notify me</span><span class="pcard-s">Notify</span>'
+             : '<span class="pcard-l">Choose options</span><span class="pcard-s">Choose</span>') + '</a>';
+    } else if (out) {
+      buy = '<button class="btn btn-primary btn-sm pcard-add" type="button" data-notify="' + esc(p.id) +
+        '" aria-label="Out of stock. Tell me when ' + esc(name) + ' is back">' +
+        icons.bell + '<span class="pcard-l">Notify me</span><span class="pcard-s">Notify</span></button>';
+    } else {
+      buy = '<button class="btn btn-primary btn-sm pcard-add" type="button" data-add="' + esc(p.id) +
+        '" aria-label="Add ' + esc(name) + ' to cart">' +
+        icons.cart + '<span class="pcard-l">Add to cart</span><span class="pcard-s">Add</span></button>';
+    }
 
     return '' +
-      '<article class="pcard" data-id="' + esc(p.id) + '">' +
-        '<a class="pcard-media' + (p.whitePhoto ? ' is-plain' : '') + '" href="' + href + '" aria-label="' + esc(p.name) + '">' +
-          imgTag(p.images && p.images[0], p.name) +
+      '<article class="pcard' + (face.more ? ' has-options' : '') + '" data-id="' + esc(p.id) + '">' +
+        '<a class="pcard-media' + (p.whitePhoto ? ' is-plain' : '') + '" href="' + href + '" aria-label="' + esc(name) + '">' +
+          imgTag(p.images && p.images[0], name) +
           (specs.length ? '<span class="pcard-specs" aria-hidden="true">' + specs.map(function (t) {
             return '<span>' + esc(t) + '</span>';
           }).join('') + '</span>' : '') +
         '</a>' +
         '<div class="pcard-flags">' + flags + '</div>' +
         '<button class="pcard-wish" type="button" data-wish="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') +
-          '" aria-label="Save ' + esc(p.name) + ' to wishlist">' + (saved ? icons.heartFill : icons.heart) + '</button>' +
+          '" aria-label="Save ' + esc(name) + ' to wishlist">' + (saved ? icons.heartFill : icons.heart) + '</button>' +
         '<div class="pcard-body">' +
           '<span class="pcard-brand">' + esc(p.brand) + '</span>' +
-          '<h3><a href="' + href + '">' + esc(p.name) + '</a></h3>' +
-          '<div class="pcard-meta">' + stockChip + '<span class="chip">' + esc(Catalog.categoryName(p.category)) + '</span></div>' +
+          '<h3><a href="' + href + '">' + esc(name) + '</a></h3>' +
+          '<div class="pcard-meta">' + stockChip + (face.more
+            ? face.chips.map(function (t) { return '<span class="chip chip-opt">' + esc(t) + '</span>'; }).join('')
+            : '<span class="chip">' + esc(Catalog.categoryName(p.category)) + '</span>' +
+              (face.others ? '<span class="chip chip-opt">+' + face.others + ' more version' + (face.others === 1 ? '' : 's') + '</span>' : '')) + '</div>' +
         '</div>' +
         '<div class="pcard-foot">' +
           priceBlock +
           '<div class="pcard-actions">' +
-            '<button class="btn btn-primary btn-sm pcard-add" type="button" data-add="' + esc(p.id) + '"' + (out ? ' disabled' : '') +
-              ' aria-label="' + (out ? 'Out of stock' : 'Add ' + esc(p.name) + ' to cart') + '">' +
-              (out ? 'Out of stock' : icons.cart + '<span class="pcard-l">Add to cart</span><span class="pcard-s">Add</span>') + '</button>' +
+            buy +
             '<a class="btn btn-ghost btn-sm pcard-more" href="' + href + '" tabindex="-1">' +
               '<span class="pcard-l">Details</span><span class="pcard-s">View</span><span class="pcard-arrow" aria-hidden="true">→</span></a>' +
           '</div>' +
@@ -1043,8 +1280,14 @@ var App = (function () {
     },
 
     /* structured data (JSON-LD) */
-    jsonLd: function (obj) {
+    /* id: replaces the one added under the same id before */
+    jsonLd: function (obj, id) {
       var s = document.createElement('script');
+      if (id) {
+        var old = document.getElementById(id);
+        if (old) { old.remove(); }
+        s.id = id;
+      }
       s.type = 'application/ld+json';
       s.textContent = JSON.stringify(obj);
       document.head.appendChild(s);
@@ -1117,7 +1360,7 @@ var App = (function () {
       function vtag(u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; }
 
       var info = categories.map(function (c, i) {
-        var all = products.filter(function (p) { return p.category === c.slug; });
+        var all = Catalog.models().filter(function (p) { return p.category === c.slug; });
         var live = all.filter(function (p) { return Catalog.inStock(p) && p.images && p.images.length; });
         return {
           c: c, i: i, n: all.length, tone: tones[i % tones.length],
@@ -1179,13 +1422,14 @@ var App = (function () {
         ? '<a class="mega-brand mega-brand--all" href="#all-brands" data-all-brands style="--i:' + (k + top.length) + '"><span>All ' + every.length + ' brands</span></a>' : '');
 
       /* quick links under the tiles: gaming, deals, new arrivals, delivery */
-      var play = products.filter(function (p) { return p.gaming; }).length;
+      var play = Catalog.collapse(products.filter(function (p) { return p.gaming; })).length;
       var onSale = products.filter(function (p) { return Catalog.discountPct(p) > 0; });
+      var deals = Catalog.collapse(onSale).length;
       var maxOff = onSale.reduce(function (m, p) { return Math.max(m, Catalog.discountPct(p)); }, 0);
-      var fresh = products.filter(function (p) { return p.newProduct; }).length;
+      var fresh = Catalog.collapse(products.filter(function (p) { return p.newProduct; })).length;
       var quick = [
         play ? { href: 'gaming.html', tone: '124,92,255', g: '#B670FF,#5B43E8', t: 'Gaming', s: count(play) + ', by budget', ico: icons.gamepad } : null,
-        onSale.length ? { href: 'shop.html?deals=1', tone: '244,63,94', g: '#FB7185,#F59E0B', t: 'Up to ' + maxOff + '% off', s: count(onSale.length) + ' on offer',
+        onSale.length ? { href: 'shop.html?deals=1', tone: '244,63,94', g: '#FB7185,#F59E0B', t: 'Up to ' + maxOff + '% off', s: count(deals) + ' on offer',
           ico: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="17" r="2.4"/></svg>' } : null,
         fresh ? { href: 'shop.html?new=1', tone: '139,92,246', g: '#A78BFA,#3B7BFF', t: 'New arrivals', s: fresh + ' just landed',
           ico: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.5 13.9 9 19.5 11 13.9 13 12 18.5 10.1 13 4.5 11 10.1 9z"/><path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3"/></svg>' } : null,
@@ -1201,7 +1445,7 @@ var App = (function () {
         '<div class="mega-main">' +
           '<div class="mega-head">' +
             '<div><span class="mega-k">Shop by category</span>' +
-              '<p class="mega-title">Explore <em>' + products.length + ' products</em> in ' + info.length + (info.length === 1 ? ' category' : ' categories') + '</p></div>' +
+              '<p class="mega-title">Explore <em>' + Catalog.models().length + ' products</em> in ' + info.length + (info.length === 1 ? ' category' : ' categories') + '</p></div>' +
             '<a class="mega-all" href="shop.html">Shop all ' + icons.chevronRight + '</a>' +
           '</div>' +
           '<div class="mega-groups">' + cols + '</div>' +
@@ -1429,7 +1673,7 @@ var App = (function () {
       var items = brands.map(function (b) {
         var logo = tag((typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '');
         var dark = tag((typeof brandLogosDark !== 'undefined' && brandLogosDark[b]) ? brandLogosDark[b] : '');
-        var count = products.filter(function (p) { return p.brand === b; }).length;
+        var count = Catalog.models().filter(function (p) { return p.brand === b; }).length;
         var fallback = ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
         /* with a dark-theme copy, both are listed and CSS shows the right one
            (a hidden lazy image is never downloaded) */
@@ -1828,17 +2072,18 @@ var App = (function () {
       function render() {
         var q = input.value.trim();
         if (q.length < 2) { close(); return; }
-        var results = Catalog.search(q).slice(0, 6);
+        var results = Catalog.collapse(Catalog.search(q)).slice(0, 6);
         if (!results.length) {
           panel.innerHTML = '<div class="s-empty">No products match “' + esc(q) + '”. Try a brand, category or SKU — or ' +
             '<a href="' + WhatsApp.enquiry(q) + '" target="_blank" rel="noopener" style="color:var(--gold-deep);font-weight:600">ask us on WhatsApp</a>.</div>';
         } else {
           panel.innerHTML = results.map(function (p) {
-            return '<a href="product.html?p=' + encodeURIComponent(p.slug) + '" role="option">' +
-              imgTag(p.images && p.images[0], p.name) +
-              '<span><span class="s-name">' + esc(p.name) + '</span><br>' +
-              '<span class="s-meta">' + esc(p.brand) + ' · ' + esc(p.sku) + '</span></span>' +
-              '<span class="s-price">' + money(Catalog.price(p)) + '</span></a>';
+            var f = Catalog.face(p);
+            return '<a href="' + f.href + '" role="option">' +
+              imgTag(p.images && p.images[0], f.name) +
+              '<span><span class="s-name">' + esc(f.name) + '</span><br>' +
+              '<span class="s-meta">' + esc(p.brand) + ' · ' + esc(f.more ? f.chips.join(' · ') : p.sku) + '</span></span>' +
+              '<span class="s-price">' + (f.from ? '<small>From</small> ' : '') + money(Catalog.price(p)) + '</span></a>';
           }).join('') +
           '<a href="shop.html?q=' + encodeURIComponent(q) + '" style="justify-content:center;font-weight:600;color:var(--gold-deep)">' +
             'See all results for “' + esc(q) + '”</a>';
@@ -1935,13 +2180,13 @@ var App = (function () {
           '<p style="margin-top:18px"><a class="btn btn-outline btn-sm" href="shop.html">Start shopping</a></p></div>';
       } else {
         body.innerHTML = items.map(function (it) {
-          var p = it.product;
+          var p = it.product, name = Catalog.title(p);
           return '<div class="cline">' +
-            '<div class="cline-media">' + imgTag(p.images && p.images[0], p.name) + '</div>' +
+            '<div class="cline-media">' + imgTag(p.images && p.images[0], name) + '</div>' +
             '<div>' +
               '<div class="cline-top">' +
-                '<h3><a href="product.html?p=' + encodeURIComponent(p.slug) + '">' + esc(p.name) + '</a></h3>' +
-                '<button class="cline-remove" type="button" data-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(p.name) + '">' + icons.close + '</button>' +
+                '<h3><a href="product.html?p=' + encodeURIComponent(p.slug) + '">' + esc(name) + '</a></h3>' +
+                '<button class="cline-remove" type="button" data-remove="' + esc(p.id) + '" aria-label="Remove ' + esc(name) + '">' + icons.close + '</button>' +
               '</div>' +
               '<span class="sku">' + esc(p.sku) + ' · ' + money(Catalog.price(p)) + ' each</span>' +
               '<div class="cline-foot">' +
@@ -2016,6 +2261,7 @@ var App = (function () {
     /* global delegated clicks: add-to-cart and wishlist buttons anywhere */
     wireGlobalActions: function () {
       UI.wireStickyHeader();
+      Notify.wire();
 
       var cartFab = document.getElementById('cart-fab');
       if (cartFab) { cartFab.addEventListener('click', UI.openCart); }
@@ -2115,6 +2361,7 @@ var App = (function () {
     Wishlist: Wishlist,
     Recent: Recent,
     WhatsApp: WhatsApp,
+    Notify: Notify,
     Promo: Promo,
     UI: UI,
     Theme: Theme,

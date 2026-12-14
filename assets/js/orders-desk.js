@@ -36,7 +36,8 @@
     key: '', orders: [], reviews: [], version: '', channels: null, storage: null,
     tab: 'new', find: '', openRef: '', lastOk: 0, failing: 0, slow: false,
     unseen: {}, rings: 0, first: true,
-    editCourier: '', drafts: {}, revFilter: 'pending'
+    editCourier: '', drafts: {}, revFilter: 'pending',
+    alerts: [], waitFilter: ''
   };
   var prefs = read(PREFS) || { sound: true, desktop: false, screen: false };
   var timer = null;
@@ -158,6 +159,8 @@
     truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 9h4.5l3.5 3.5V16h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
     link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+    box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
   };
   var LOGO = esc(storeConfig.logo || 'assets/images/logo.png');
@@ -281,6 +284,7 @@
             '<button class="tool" id="t-sound" type="button" aria-pressed="false">' + ICON.bell + 'Sound</button>' +
             '<button class="tool" id="t-desktop" type="button" aria-pressed="false">' + ICON.monitor + 'Desktop alerts</button>' +
             '<button class="tool" id="t-screen" type="button" aria-pressed="false">' + ICON.screen + 'Keep screen on</button>' +
+            '<button class="tool" id="t-wait" type="button" aria-expanded="false" aria-controls="waits">' + ICON.box + 'Waiting for stock<b class="badge" id="wait-badge" hidden></b></button>' +
             '<button class="tool" id="t-revs" type="button" aria-expanded="false" aria-controls="revs">' + ICON.star + 'Reviews<b class="badge" id="rev-badge" hidden></b></button>' +
             '<button class="tool" id="t-setup" type="button" aria-expanded="false" aria-controls="setup"><i class="dot"></i>Alerts</button>' +
             '<button class="tool" id="t-out" type="button">' + ICON.lock + 'Sign out</button>' +
@@ -289,6 +293,7 @@
         '<p class="today" id="today"></p>' +
         '<button class="unlock" id="unlock" type="button" hidden>' + ICON.bell + 'Click here once so new orders can ring</button>' +
         '<section class="setup" id="setup" hidden></section>' +
+        '<section class="revs" id="waits" hidden></section>' +
         '<section class="revs" id="revs" hidden></section>' +
         '<div class="bar">' +
           '<label class="find">' + ICON.search + '<span class="sr-only">Find an order</span>' +
@@ -344,6 +349,11 @@
     if (!state.first && pending().length > pendingBefore) {
       var r = pending()[0];
       toast('New ' + r.stars + '-star review for ' + r.productName + '. Open Reviews to approve it.');
+    }
+    var readyBefore = waitingIn('ready').length;
+    state.alerts = d.alerts || [];
+    if (!state.first && waitingIn('ready').length > readyBefore) {
+      toast(waitingIn('ready')[0].name + ' is back in stock. Open Waiting for stock to tell the customers.');
     }
     var seen = read(SEEN);
     var known = {};
@@ -423,6 +433,7 @@
     renderPast(L.past);
     renderToday();
     renderSetup();
+    renderWaits();
     renderReviews();
     updateTitle();
     wireDockets();
@@ -509,8 +520,8 @@
     var rows = [
       [c.email, 'Email to you', 'An email for every order.', '<code>RESEND_API_KEY</code> and <code>NOTIFY_EMAIL</code>'],
       [c.whatsapp, 'WhatsApp to you', 'A WhatsApp message to your phone.', '<code>CALLMEBOT_PHONE</code> and <code>CALLMEBOT_APIKEY</code>'],
-      [c.customer, 'Email to the customer', 'A confirmation with their order.', '<code>NOTIFY_FROM</code> on your verified domain'],
-      [s.saved, 'Orders kept after a restart', 'Saved in your free database.', '<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>'],
+      [c.customer, 'Email to the customer', 'Order updates, and "Back in stock" when they asked for it.', '<code>NOTIFY_FROM</code> on your verified domain'],
+      [s.saved, 'Orders and waiting lists kept after a restart', 'Saved in your free database.', '<code>UPSTASH_REDIS_REST_URL</code> and <code>UPSTASH_REDIS_REST_TOKEN</code>'],
       [s.counting, 'Order numbers count up', 'New orders are AZ-AX001, AZ-AX002 and so on.', 'the two database settings above. Until then numbers are random, so none is used twice']
     ];
     var on = rows.filter(function (r) { return r[0]; }).length;
@@ -528,6 +539,99 @@
       '<button class="btn btn-brass" type="button" id="test-alert">Send a test alert</button>' +
       '<p class="test-out" id="test-out" role="status"></p>';
     $('#test-alert').addEventListener('click', testAlert);
+  }
+
+  /* -------------------------------------------------- waiting for stock */
+
+  /* Customers who pressed "Notify me" on a sold-out product. The server
+     emails the ones who left an email; WhatsApp numbers turn up under "Back
+     in stock" with the message written: press WhatsApp, then send. */
+  function waitingIn(status) { return state.alerts.filter(function (a) { return a.status === status; }); }
+
+  function renderWaits() {
+    var box = $('#waits');
+    if (!box) { return; }
+    var ready = waitingIn('ready').length;
+    var badge = $('#wait-badge');
+    badge.hidden = !ready;
+    badge.textContent = ready;
+    var groups = { ready: 'Back in stock', waiting: 'Still sold out', told: 'Told' };
+    var tab = state.waitFilter || (ready || !waitingIn('waiting').length ? 'ready' : 'waiting');
+
+    /* one card per product, the most wanted first */
+    var by = {}, cards = [];
+    waitingIn(tab).forEach(function (a) {
+      if (!by[a.product]) { by[a.product] = { a: a, people: [] }; cards.push(by[a.product]); }
+      by[a.product].people.push(a);
+    });
+    cards.forEach(function (c) { c.people.sort(function (a, b) { return tab === 'told' ? b.toldAt - a.toldAt : a.at - b.at; }); });
+    cards.sort(function (a, b) { return tab === 'told' ? b.people[0].toldAt - a.people[0].toldAt : b.people.length - a.people.length || a.people[0].at - b.people[0].at; });
+
+    box.innerHTML =
+      '<div class="revs-head"><div><h2>Waiting for stock</h2>' +
+        '<p>Customers who pressed Notify me on a sold-out product. Set its stock above 0 in products.js when it arrives: ' +
+        ((state.channels || {}).customer ? 'emails go out by themselves, and WhatsApp numbers appear here with the message written.'
+          : 'they appear here with the message written. Emails go out by themselves once NOTIFY_FROM is set on Render.') + '</p>' +
+        ((state.storage || {}).saved ? '' : '<p class="wait-warn">This list is empty again after every restart of the server until the free database is set up (Alerts, above).</p>') + '</div>' +
+        '<div class="rev-tabs" role="tablist">' + Object.keys(groups).map(function (g) {
+          return '<button type="button" role="tab" data-wf="' + g + '" aria-selected="' + (tab === g) + '">' + groups[g] + '<em>' + waitingIn(g).length + '</em></button>';
+        }).join('') + '</div></div>' +
+      (cards.length
+        ? '<ul class="rev-list">' + cards.map(function (c) {
+            var a = c.a, n = c.people.length;
+            return '<li class="rev wait">' +
+              '<div class="wait-top">' + (a.image ? '<img src="' + esc(imgSrc(a.image)) + '" alt="" loading="lazy">' : '') +
+                '<div><a class="rev-prod" href="product.html?p=' + encodeURIComponent(a.slug) + '" target="_blank" rel="noopener">' + esc(a.name) + '</a>' +
+                '<span class="wait-n">' + (tab === 'told' ? n + ' told' : n + (n === 1 ? ' person' : ' people') + ' waiting') +
+                  (a.stock === null ? ', no longer on the website' : tab === 'ready' ? ', ' + a.stock + ' in stock' : '') + '</span></div></div>' +
+              '<ul class="wait-who">' + c.people.map(function (p) { return waitRow(p, tab); }).join('') + '</ul></li>';
+          }).join('') + '</ul>'
+        : '<p class="rev-empty">' + (tab === 'ready' ? 'Nobody to message right now. When something sold out comes back, the customers who asked for it appear here.' :
+            tab === 'waiting' ? 'Nobody is waiting. When a customer presses Notify me on a sold-out product, they appear here.' : 'Nobody has been told yet.') + '</p>');
+
+    $$('[data-wf]', box).forEach(function (b) {
+      b.addEventListener('click', function () { state.waitFilter = b.getAttribute('data-wf'); renderWaits(); });
+    });
+    $$('[data-ws]', box).forEach(function (b) {
+      /* WhatsApp and Email are links: they open by themselves, and the customer moves to "Told" */
+      b.addEventListener('click', function () { setWait(b.closest('[data-wait]').getAttribute('data-wait'), b.getAttribute('data-ws')); });
+    });
+  }
+
+  function waitRow(a, tab) {
+    var to = a.via === 'email' ? a.email : a.phone;
+    var acts = '';
+    if (tab === 'ready') {
+      acts = a.via === 'email'
+        ? '<a class="btn-line is-go" data-ws="told" href="mailto:' + esc(a.email) + '?subject=' + encodeURIComponent('Back in stock: ' + a.name) + '&body=' + encodeURIComponent(a.text) + '">' + ICON.mail + 'Email</a>'
+        : '<a class="btn-line is-go" data-ws="told" href="https://wa.me/' + esc(a.wa) + '?text=' + encodeURIComponent(a.text) + '" target="_blank" rel="noopener">' + ICON.wa + 'WhatsApp</a>';
+    }
+    acts += tab === 'told' ? '<button class="btn-line" type="button" data-ws="waiting">Put back</button>'
+      : '<button class="btn-line wait-x" type="button" data-ws="closed" aria-label="Remove ' + esc(to) + ' from the list">' + ICON.close + '</button>';
+    var failed = tab === 'ready' && a.via === 'email' && /^error/.test(a.mail || '');
+    return '<li data-wait="' + esc(a.id) + '"><span><b>' + esc(to) + '</b><small>' +
+      (tab === 'told' ? (a.mail === 'sent' ? 'Emailed ' : 'Told ') + esc(when(a.toldAt)) : 'Asked ' + esc(when(a.at))) +
+      (failed ? '. The email could not be sent' : '') + '</small></span><span class="wait-acts">' + acts + '</span></li>';
+  }
+
+  function setWait(id, status) {
+    var a = state.alerts.filter(function (x) { return x.id === id; })[0];
+    if (!a) { return; }
+    var before = a.status;
+    a.status = status;
+    if (status === 'told') { a.toldAt = Date.now(); }
+    /* redraw after the click, so a link that was pressed still opens */
+    setTimeout(renderWaits, 0);
+    call('/api/admin/alerts/' + encodeURIComponent(id), { method: 'POST', body: { status: status } }).then(function (d) {
+      state.alerts = d.alerts || state.alerts;
+      state.version = '';
+      renderWaits();
+      toast(status === 'told' ? 'Moved to Told.' : status === 'closed' ? 'Taken off the list.' : 'Back on the list.');
+    }).catch(function (e) {
+      a.status = before;
+      renderWaits();
+      toast('Could not save that: ' + e.message);
+    });
   }
 
   /* ------------------------------------------------------------ reviews */
@@ -689,11 +793,13 @@
       box.hidden = !box.hidden;
       this.setAttribute('aria-expanded', String(!box.hidden));
     });
-    $('#t-revs').addEventListener('click', function () {
-      var box = $('#revs');
-      box.hidden = !box.hidden;
-      this.setAttribute('aria-expanded', String(!box.hidden));
-      if (!box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    [['#t-revs', '#revs'], ['#t-wait', '#waits']].forEach(function (pair) {
+      $(pair[0]).addEventListener('click', function () {
+        var box = $(pair[1]);
+        box.hidden = !box.hidden;
+        this.setAttribute('aria-expanded', String(!box.hidden));
+        if (!box.hidden) { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      });
     });
     $('#t-out').addEventListener('click', signOut);
     $('#tabs').addEventListener('click', function (e) {

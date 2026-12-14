@@ -59,6 +59,12 @@ Edit `assets/js/products.js`. Copy an existing block and change it:
 - `price` is the normal price; `salePrice` is a lower price or `null` (it must be **lower** than `price`, otherwise leave it `null`).
 - `brand` must match an entry in the `brands` list in `config.js`; `category` must match a category `slug`.
 - `stock: 0` shows "Out of stock" and blocks buying. **Stock is not reduced automatically when someone buys** — update the number yourself.
+- `group`, `groupName`, `options` tie the versions of one product together (the same phone in other storage sizes or colours): the shop then shows one card, and the customer picks the version on the product page. Every version stays its own block with its own price, stock, SKU and photos. All versions of a family need the same `group`, the same `groupName` and the same choices in `options`, and no two may be equal (`npm test` checks this). Leave the three lines out for a product with no versions. The Product Importer writes them for you.
+  ```js
+  group: 'iphone-18-pro-max',
+  groupName: 'iPhone 18 Pro Max',
+  options: { 'Storage': '512GB', 'Colour': 'Burgundy' },
+  ```
 - Categories with no products are hidden automatically, unless the category has `showEmpty: true` in `config.js` (Consoles, Smartphones, Pads). Brands always show.
 - `gaming: true` puts a product on the Gaming page (`gaming.html`). Leave the line out for everything else.
 - After changing products, run `npm run sitemap` and commit `sitemap.xml`.
@@ -171,6 +177,21 @@ phone, email or street address.
   about reviews.
 
 Reviews are kept the same way as orders: with Upstash (point 5) they survive restarts.
+
+**7. "Notify me" on sold-out products**
+A product with `stock: 0` shows a **Notify me** button instead of Add to cart. The customer leaves
+a WhatsApp number or an email address, and you get an alert that somebody wants it. When the stock
+in `products.js` goes above 0 again and you publish:
+
+- **Email:** the customer gets a "Back in stock" email by itself, with the photo, the price and a
+  link to the product (needs points 1 and 2: a verified domain and `NOTIFY_FROM`).
+- **WhatsApp:** WhatsApp does not let a website write to people by itself without a paid WhatsApp
+  Business API account. So the number appears on the desk under **Waiting for stock → Back in
+  stock** with the message already written: one tap on WhatsApp, then Send.
+
+Everyone is told once. **Set up Upstash (point 5) first:** publishing a new `products.js` restarts
+the server, and without the database the waiting list is empty after that. At most 30 of these
+emails go out per hour (`RESTOCK_EMAILS_PER_HOUR` changes it); the rest follow in the next hour.
 
 **Check it all:** on the orders desk press **Alerts → Send a test alert**. You get a sample order
 through every channel that is on (the customer email of the test comes to you), and the desk says

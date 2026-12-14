@@ -108,12 +108,13 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **slug** | Unique web address word, lowercase with dashes |
 | **brand** | Must exist in the `brands` list in `config.js` |
 | **category** | Must match a `slug` in the `categories` list in `config.js` |
+| **group, groupName, options** | Ties the versions of one product together, so the shop shows one card and the customer picks storage, colour, RAM and so on. See "Versions" below. Leave the lines out for a product with no versions |
 | **price** | Normal price in AED, **without VAT** (5% is added in the cart) |
 | **salePrice** | A **lower** price, or `null` for no sale. Never equal or higher than price |
 | **images** | `['assets/images/products/photo.jpg']` — first one is the main picture |
 | **shortDescription / description** | Text on the product page. Descriptions use backticks `` ` `` — keep them |
 | **specifications** | The spec table on the product page |
-| **stock** | How many you have. `0` = "Out of stock", can't be bought. **Does not go down automatically** — change it yourself |
+| **stock** | How many you have. `0` = "Out of stock", can't be bought; customers see **Notify me** instead. **Does not go down automatically** — change it yourself |
 | **sku** | Your stock code, unique |
 | **featured** | `true` shows it in "Picked by our counter staff" (8 shown) |
 | **newProduct** | `true` shows it in "Just landed" (keep to a few) |
@@ -126,9 +127,20 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 Daily jobs:
 - **Change a price:** find the product (Ctrl+F the name or sku) → edit `price`.
 - **Put on sale:** set `salePrice` lower than `price`. Remove sale: `salePrice: null`.
-- **Mark sold out:** `stock: 0`.
+- **Mark sold out:** `stock: 0`. Customers can then press **Notify me**.
+- **Back in stock:** set `stock` above 0 and publish. Waiting customers with an email are told by themselves; WhatsApp numbers appear on the orders desk under **Waiting for stock**, with the message written (README section 5, point 7).
 - **Remove a product:** delete its whole `{ ... },` block.
 - **Product `aio-001`:** still needs its real price and stock (it's set to 0 stock).
+
+**Versions (same product, other storage, RAM or colour).** Each version is its own block, with its own price, stock, SKU and photos. Three lines tie them together:
+
+```js
+group: 'iphone-18-pro-max',          // the same in every version
+groupName: 'iPhone 18 Pro Max',      // the same in every version: the name on the card
+options: { 'Storage': '512GB', 'Colour': 'Burgundy' },   // what is different
+```
+
+Every version of a family needs the same choices (all with Storage and Colour, for example), and no two versions may be equal. To take a product out of its family, delete its three lines. The Product Importer fills these in when you add products, and its Excel file has them as **variantGroup** and **variantOptions**.
 
 After any product change: run `npm test` (checks mistakes) and `npm run sitemap` (updates Google's list of pages), then publish.
 
@@ -179,7 +191,7 @@ Not sure where a sentence lives? Search the whole folder for a few of its words 
 | Confirmation email to customers | Render → Environment → `NOTIFY_FROM` (`Aziz Computers <orders@azizcomputers.com>`) | Verify your domain in Resend first. `CUSTOMER_EMAILS` = `off` stops them |
 | WhatsApp to your phone for each order | Render → Environment → `CALLMEBOT_PHONE`, `CALLMEBOT_APIKEY` | Free key from callmebot.com |
 | **Orders desk** password | Render → Environment → `ADMIN_KEY` | Then open `/orders.html` on the site |
-| Keep orders after a restart, and count order numbers from AZ-AX001 | Render → Environment → `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free database at upstash.com. Without it order numbers are random |
+| Keep orders, reviews and the "Notify me" list after a restart, and count order numbers from AZ-AX001 | Render → Environment → `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Free database at upstash.com. Without it order numbers are random |
 | Slack/Discord alert | Render → Environment → `NOTIFY_WEBHOOK_URL` | |
 | Extra website addresses allowed | Render → Environment → `ALLOWED_ORIGINS` | Comma separated |
 
@@ -206,6 +218,7 @@ To copy all product pictures that load from other websites into your own folder,
 | Card payment says "could not start" | Render → Logs. Check `STRIPE_SECRET_KEY` is set; the first request after idle can take ~60 s |
 | An order came but no alert | Orders desk → **Alerts**: is that channel on? Press **Send a test alert** and read what it says. Then Render → Logs |
 | Orders desk says "not switched on" | `ADMIN_KEY` is missing in Render → Environment (10 characters or more) |
+| The "Waiting for stock" list is empty | Add the free Upstash database (section 8): without it the list is lost each time you publish |
 | Orders desk lost older orders | Add the free Upstash database (section 8) so orders survive restarts |
 | Product missing from shop | Its `category` or `brand` name has a typo; `stock` is 0; or a missing comma |
 | Total looks different from server | Delivery fees / free-delivery limit / VAT are only in `config.js` (rules in `delivery.js`) — don't write them in other JavaScript files. After changing them, push so Render gets the same files |

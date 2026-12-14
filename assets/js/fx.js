@@ -589,8 +589,10 @@ var Fx = (function () {
     /* the scroll position drives the explosion: closed as it comes into
        view, fully apart a little before its middle reaches the middle of the window */
     var raf = 0;
+    function queue() { if (!raf) { raf = requestAnimationFrame(onScroll); } }
     function onScroll() {
       raf = 0;
+      if (!box.isConnected) { window.removeEventListener('scroll', queue); window.removeEventListener('resize', onScroll); return; }
       if (tween || still) { return; }
       var r = stage.getBoundingClientRect(), vh = window.innerHeight || 800;
       var k = Math.min(1, Math.max(0, (vh * 0.96 - (r.top + r.height * 0.5)) / (vh * 0.38)));
@@ -599,7 +601,7 @@ var Fx = (function () {
 
     render(0);
     if (!still) {
-      window.addEventListener('scroll', function () { if (!raf) { raf = requestAnimationFrame(onScroll); } }, { passive: true });
+      window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', onScroll);
       onScroll();
     } else {

@@ -4,7 +4,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { createApp, readConst, readDelivery } = require('../server.js');
+const { createApp, readConst, readDelivery, readVariants } = require('../server.js');
 const { createOrderStore } = require('../lib/order-store.js');
 const { waNumber } = require('../lib/notify.js');
 
@@ -126,6 +126,57 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
       });
     });
     assert.strictEqual(new Set(brands.map((b) => b.toLowerCase())).size, brands.length, 'a brand is listed twice');
+  });
+
+  console.log('Versions of one product (group, groupName, options in products.js)');
+  const Variants = readVariants(fs.readFileSync(path.join(root, 'assets/js/variants.js'), 'utf8'));
+  const families = Variants.families(products);
+  await ok('every version has all three lines, the same brand, category and choices as the others, and none is there twice', () => {
+    products.forEach((p) => {
+      const n = [p.group, p.groupName, p.options].filter((x) => x !== undefined).length;
+      assert(n === 0 || n === 3, p.id + ': group, groupName and options go together');
+      if (n) { assert(/^[a-z0-9-]+$/.test(p.group) && Object.keys(p.options).length && Object.values(p.options).every((v) => typeof v === 'string' && v.trim()), p.id + ': odd group or options'); }
+    });
+    Object.keys(families).forEach((g) => {
+      const list = families[g], a = list[0];
+      list.forEach((p) => {
+        assert(p.groupName === a.groupName && p.brand === a.brand && p.category === a.category, g + ': ' + p.id + ' does not belong');
+        assert.deepStrictEqual(Object.keys(p.options).sort(), Object.keys(a.options).sort(), g + ': ' + p.id + ' has other choices');
+      });
+      assert.strictEqual(new Set(list.map((p) => Variants.label(p))).size, list.length, g + ': two versions cannot be told apart');
+    });
+  });
+  await ok('every version can be reached by choosing, and choosing keeps as much as possible', () => {
+    Object.values(families).forEach((list) => {
+      Variants.rows(list).forEach((r) => r.values.forEach((v) => {
+        const got = Variants.choose(list, list[0], r.name, v);
+        assert(got && got.product.options[r.name] === v, list[0].group + ': ' + r.name + ' ' + v);
+      }));
+      list.forEach((p) => {                                   // change one choice after another until it is this one
+        let at = list[0];
+        for (let i = 0; i < 4 && at !== p; i++) { Object.keys(p.options).forEach((k) => { if (at.options[k] !== p.options[k]) { at = Variants.choose(list, at, k, p.options[k]).product; } }); }
+        assert.strictEqual(at.id, p.id, 'cannot reach ' + p.id);
+      });
+    });
+  });
+  await ok('names, order of sizes, card words and the version a card starts from', () => {
+    const v = (storage, colour, price, stock) => ({ id: storage + colour, name: 'x', group: 'g', groupName: 'Phone 1', options: { Storage: storage, Colour: colour }, price, stock: stock === undefined ? 5 : stock });
+    const list = [v('1TB', 'Silver', 300), v('256GB', 'Burgundy', 100, 0), v('512GB', 'Burgundy', 200), v('512GB', 'Silver', 210)];
+    assert.strictEqual(Variants.fullName(list[2]), 'Phone 1 — 512GB, Burgundy');
+    assert.strictEqual(Variants.fullName({ name: 'Plain' }), 'Plain');
+    assert.strictEqual(Variants.label({ group: 'l', groupName: 'L', options: { RAM: '16GB', SSD: '512GB (8-core GPU)' } }), '16GB RAM, 512GB SSD (8-core GPU)');
+    assert.deepStrictEqual([...Variants.rows(list)[0].values], ['256GB', '512GB', '1TB']);
+    assert.deepStrictEqual([...Variants.summary(list)], ['256GB – 1TB', 'Silver or Burgundy']);
+    assert.strictEqual(Variants.lead(list).id, '512GBBurgundy', 'the cheapest one in stock');
+    const got = Variants.choose(list, list[0], 'Colour', 'Burgundy');
+    assert.deepStrictEqual([got.product.id, got.same], ['512GBBurgundy', false], 'the closest one, in stock first');
+  });
+  await ok('every page of the shop loads variants.js before app.js', () => {
+    fs.readdirSync(root).filter((f) => f.endsWith('.html')).forEach((f) => {
+      const html = fs.readFileSync(path.join(root, f), 'utf8');
+      if (!html.includes("'assets/js/app.js'")) { return; }
+      assert(html.indexOf("'assets/js/variants.js'") !== -1 && html.indexOf("'assets/js/variants.js'") < html.indexOf("'assets/js/app.js'"), f);
+    });
   });
 
   console.log('Gaming page');
@@ -536,10 +587,10 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     retrieveMeta = created[created.length - 1].metadata;
     try {
       let d = await (await fetch(base + '/api/verify-payment?payment_intent=pi_abc123&client_secret=pi_abc123_secret_ok')).json();
-      assert.deepStrictEqual(d.items.map((i) => i.name), pick.map((p) => p.name));
+      assert.deepStrictEqual(d.items.map((i) => i.name), pick.map((p) => Variants.fullName(p)));
       retrieveMeta = { ref: 'AZ-OLD001', name: 'Old', city: 'Dubai', items: (pick[0].sku || pick[0].id) + ' x3; UNKNOWN-SKU x1' };
       d = await (await fetch(base + '/api/verify-payment?payment_intent=pi_abc123&client_secret=pi_abc123_secret_ok')).json();
-      assert.strictEqual(d.items[0].name, pick[0].name);
+      assert.strictEqual(d.items[0].name, Variants.fullName(pick[0]));
       assert.strictEqual(d.items[0].qty, 3);
       assert.strictEqual(d.items[0].unit, null);
       assert.strictEqual(d.items[1].name, 'UNKNOWN-SKU');
@@ -864,6 +915,108 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
   });
 
   server.close();
+  console.log('"Notify me" on a sold-out product');
+  await (async () => {
+    /* a small shop of its own, so the stock can change during the test */
+    const os = require('os');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aziz-restock-'));
+    fs.mkdirSync(path.join(dir, 'assets/js'), { recursive: true });
+    ['config.js', 'delivery.js', 'variants.js'].forEach((f) => fs.copyFileSync(path.join(root, 'assets/js', f), path.join(dir, 'assets/js', f)));
+    const item = (id, storage, stock) => ({ id, sku: 'SKU-' + id, slug: 'phone-' + id, name: 'Long shop name ' + id, brand: 'Apple', category: 'smartphones',
+      group: 'phone-1', groupName: 'Phone 1', options: { Storage: storage }, price: 1000, salePrice: 900, stock, images: ['https://x.test/a.jpg'] });
+    let tick = 1;
+    const setStock = (a, b) => {
+      const f = path.join(dir, 'assets/js/products.js');
+      fs.writeFileSync(f, 'const categories = []; const brands = [];\nconst products = ' + JSON.stringify([item('p1', '256GB', a), item('p2', '512GB', b)]) + ';');
+      fs.utimesSync(f, new Date(), new Date(Date.now() + 1000 * tick++));
+    };
+    setStock(5, 0);
+
+    const sent = [], up = fakeUpstash();
+    const net = async (url, opts) => {
+      if (/upstash/.test(url)) { return up(url, opts); }
+      sent.push({ url: String(url), body: opts && opts.body ? JSON.parse(opts.body) : null });
+      return { ok: true, status: 200, json: async () => ({}), text: async () => 'ok' };
+    };
+    const env = Object.assign({ NODE_ENV: 'test', ADMIN_KEY: ADMIN, RESEND_API_KEY: 're_x', NOTIFY_EMAIL: 'shop@example.com', NOTIFY_FROM: 'Shop <orders@shop.example>' }, UPSTASH);
+    const open = async (extra) => {
+      const a = createApp({ stripe: fakeStripe, rootDir: dir, log: quiet, fetch: net, env: Object.assign({}, env, extra) });
+      const srv = await new Promise((r) => { const s = a.listen(0, () => r(s)); });
+      const at = 'http://127.0.0.1:' + srv.address().port;
+      let from = 1;
+      return { app: a, at, close: () => srv.close(),
+        ask: (body) => fetch(at + '/api/restock', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'X-Forwarded-For': '10.9.0.' + (from++) }, body: JSON.stringify(body) }),
+        desk: (p, body) => fetch(at + p, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + ADMIN, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }).then((r) => r.json()) };
+    };
+    const mails = (to, re) => sent.filter((m) => m.url === 'https://api.resend.com/emails' && m.body.to[0] === to && re.test(m.body.subject));
+    let shop = await open();
+
+    await ok('the request is checked, saved once, and the shop hears what is wanted', async () => {
+      assert.strictEqual((await shop.ask({ product: 'nope', email: 'a@example.com' })).status, 400);
+      assert.strictEqual((await shop.ask({ product: 'p2', email: 'not-an-email' })).status, 400);
+      assert.strictEqual((await shop.ask({ product: 'p2', phone: '123' })).status, 400);
+      assert.strictEqual((await shop.ask({ product: 'p2' })).status, 400);
+      assert.strictEqual((await (await shop.ask({ product: 'p1', email: 'a@example.com' })).json()).inStock, true, 'nothing to wait for');
+      assert.deepStrictEqual(await (await shop.ask({ product: 'p2', email: 'A@Example.com' })).json(), { ok: true });
+      assert.strictEqual((await (await shop.ask({ product: 'p2', email: 'a@example.com' })).json()).already, true, 'the same person twice');
+      assert.strictEqual((await (await shop.ask({ product: 'p2', phone: '050 123 4567' })).json()).ok, true);
+      assert.strictEqual((await (await shop.ask({ product: 'p2', phone: '+971 50 123 4567' })).json()).already, true, 'the same number written differently');
+      await settle();
+      const told = mails('shop@example.com', /sold out/);
+      assert.strictEqual(told.length, 2);
+      assert(/2 customers want Phone 1 — 512GB/.test(told[1].body.subject) && /050 123 4567/.test(told[1].body.text), told[1].body.subject);
+    });
+    await ok('nobody is written to while it is sold out; the desk lists who waits', async () => {
+      await shop.app.checkRestock();
+      assert.strictEqual(mails('a@example.com', /./).length, 0);
+      const d = await shop.desk('/api/admin/orders');
+      assert.deepStrictEqual(d.alerts.map((a) => [a.via, a.status, a.name, a.stock]).sort(), [['email', 'waiting', 'Phone 1 — 512GB', 0], ['whatsapp', 'waiting', 'Phone 1 — 512GB', 0]]);
+      assert.strictEqual((await fetch(shop.at + '/api/admin/alerts/x', { method: 'POST' })).status, 401, 'needs the key');
+    });
+    await ok('back in stock after a restart: one email by itself, WhatsApp ready on the desk, the shop is told', async () => {
+      shop.close();
+      setStock(5, 3);
+      shop = await open();                                    // a new products.js restarts the server
+      await shop.app.checkRestock();
+      await shop.app.checkRestock();
+      const mail = mails('a@example.com', /^Back in stock: Phone 1 — 512GB$/);
+      assert.strictEqual(mail.length, 1, 'exactly one email');
+      assert(/product\.html\?p=phone-p2/.test(mail[0].body.html) && /AED 900/.test(mail[0].body.html) && /AED 1,000/.test(mail[0].body.html));
+      assert.strictEqual(mails('shop@example.com', /Back in stock: 1 customer to message/).length, 1);
+      let d = await shop.desk('/api/admin/orders');
+      const wa = d.alerts.find((a) => a.via === 'whatsapp');
+      assert.deepStrictEqual([wa.status, wa.wa], ['ready', '971501234567']);
+      assert(/Phone 1 — 512GB is back in stock at AED 900/.test(wa.text) && /phone-p2/.test(wa.text), wa.text);
+      assert.strictEqual(d.alerts.find((a) => a.via === 'email').status, 'told');
+      d = await shop.desk('/api/admin/alerts/' + encodeURIComponent(wa.id), { status: 'told' });
+      assert.strictEqual(d.alerts.find((a) => a.id === wa.id).status, 'told');
+      assert.strictEqual((await shop.desk('/api/admin/alerts/' + encodeURIComponent(wa.id), { status: 'nonsense' })).error, 'Unknown status.');
+    });
+    await ok('sold out again before the shop wrote: back to waiting; asking again after being told works', async () => {
+      setStock(5, 0);
+      assert.strictEqual((await (await shop.ask({ product: 'p2', phone: '0501234567' })).json()).already, undefined);
+      setStock(5, 2);
+      await shop.app.checkRestock();
+      const status = async () => (await shop.desk('/api/admin/orders')).alerts.find((a) => a.via === 'whatsapp').status;
+      assert.strictEqual(await status(), 'ready');
+      setStock(5, 0);
+      assert.strictEqual(await status(), 'waiting');
+    });
+    await ok('without customer emails set up, email addresses are listed on the desk instead', async () => {
+      const plain = await open({ NOTIFY_FROM: '', UPSTASH_REDIS_REST_URL: '', UPSTASH_REDIS_REST_TOKEN: '' });
+      await plain.ask({ product: 'p2', email: 'b@example.com' });
+      await settle();
+      assert(/Keep this message/.test(mails('shop@example.com', /sold out/).pop().body.text), 'the shop is warned that nothing is saved');
+      setStock(5, 4);
+      const d = await plain.desk('/api/admin/orders');
+      assert.deepStrictEqual(d.alerts.map((a) => [a.email, a.status, a.mail]), [['b@example.com', 'ready', 'off']]);
+      assert.strictEqual(mails('b@example.com', /./).length, 0);
+      plain.close();
+    });
+    shop.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  })();
+
   const noSecret = createApp({ stripe: fakeStripe, rootDir: root, log: quiet, env: {} });
   const s2 = await new Promise((r) => { const s = noSecret.listen(0, () => r(s)); });
   await ok('webhook without STRIPE_WEBHOOK_SECRET answers 503', async () => {

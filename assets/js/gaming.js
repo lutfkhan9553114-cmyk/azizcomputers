@@ -129,8 +129,10 @@ var Gaming = (function () {
     var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var gear = C.all().filter(function (p) { return p.gaming; });
 
+    /* versions of one product (variants.js) count once */
+    var models = C.collapse(gear);
     var counts = {};
-    gear.forEach(function (p) { counts[p.category] = (counts[p.category] || 0) + 1; });
+    models.forEach(function (p) { counts[p.category] = (counts[p.category] || 0) + 1; });
     var types = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
     var list = function (words) {
       return words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1] : words.join('');
@@ -141,7 +143,7 @@ var Gaming = (function () {
       active: 'gaming',
       meta: {
         title: 'Gaming laptops, graphics cards and gear',
-        description: gear.length + ' gaming products in stock in Dubai: ' + list(typeWords) +
+        description: models.length + ' gaming products in stock in Dubai: ' + list(typeWords) +
           '. Set your budget and see the strongest graphics it buys.'
       }
     });
@@ -313,14 +315,14 @@ var Gaming = (function () {
       var href = 'product.html?p=' + encodeURIComponent(p.slug);
       var specs = now.type === 'graphics-cards' ? cardSpecs(p)
         : C.keySpecs(p).filter(function (s) { return s.indexOf(got.tube.name) === -1; });
-      var many = got.tube.items.length, noun = C.categoryName(now.type).toLowerCase();
+      var many = C.collapse(got.tube.items).length, noun = C.categoryName(now.type).toLowerCase();
       $('.gx-pick-chip', host).textContent = got.tube.name;
       $('.gx-pick-plays', host).textContent = tr.plays;
       $('.gx-pick-name', host).innerHTML = '<a href="' + href + '">' + esc(A.Promo.shortName(p)) + '</a>';
       $('.gx-pick-specs', host).innerHTML = specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
       $('.gx-pick-price', host).innerHTML = '<b>' + esc(money(C.price(p))) + '</b>' + (off ? '<s>' + esc(money(p.price)) + '</s>' : '');
       $('.gx-pick-do', host).innerHTML =
-        '<button class="btn gx-add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(p.name) + ' to cart">' + icons.cart + ' Add to cart</button>' +
+        '<button class="btn gx-add" type="button" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(C.title(p)) + ' to cart">' + icons.cart + ' Add to cart</button>' +
         (many > 1 ? '<button class="gx-see" type="button" data-see>See all ' + many + '<span>&nbsp;' + esc(got.tube.name) + ' ' + esc(noun) + '</span></button>'
                   : '<a class="gx-see" href="' + href + '">See the details</a>');
       clearTimeout(photo);
@@ -347,7 +349,7 @@ var Gaming = (function () {
         'price-asc': function (a, b) { return C.price(a) - C.price(b); },
         'price-desc': function (a, b) { return C.price(b) - C.price(a); },
         discount: function (a, b) { return C.discountPct(b) - C.discountPct(a); } };
-      return out.sort(function (a, b) {
+      return C.collapse(out).sort(function (a, b) {
         return (C.inStock(b) ? 1 : 0) - (C.inStock(a) ? 1 : 0) || (first[state.sort] || first.featured)(a, b);
       });
     }
@@ -360,8 +362,8 @@ var Gaming = (function () {
     }
     function tally(items, of) {
       var by = {};
-      items.forEach(function (p) { var v = of(p); if (v) { by[v] = (by[v] || 0) + 1; } });
-      return Object.keys(by).map(function (v) { return { v: v, n: by[v] }; });
+      items.forEach(function (p) { var v = of(p); if (v) { (by[v] = by[v] || []).push(p); } });
+      return Object.keys(by).map(function (v) { return { v: v, n: C.collapse(by[v]).length }; });
     }
 
     function fitsLabel() {
@@ -380,7 +382,7 @@ var Gaming = (function () {
       $('#gx-types').innerHTML = [''].concat(types).map(function (t) {
         return '<button type="button" data-type="' + esc(t) + '" aria-pressed="' + (t === state.type) + '">' +
           (t ? (icons[(C.category(t) || {}).icon] || icons.box) : '') +
-          '<span>' + esc(t ? C.categoryName(t) : 'Everything') + '</span><b>' + (t ? counts[t] : gear.length) + '</b></button>';
+          '<span>' + esc(t ? C.categoryName(t) : 'Everything') + '</span><b>' + (t ? counts[t] : models.length) + '</b></button>';
       }).join('');
 
       var power = {};

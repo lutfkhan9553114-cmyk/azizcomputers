@@ -56,7 +56,7 @@ var Showroom = (function () {
   /* "ASUS ROG Strix G18 G815LW Gaming Laptop, 18" 2.5K..." -> "ROG Strix G18":
      the brand's logo is already above the column. */
   function shortName(p) {
-    var n = String(p.name || '').replace(/[®™]/g, '').replace(/\s+/g, ' ').trim();
+    var n = String((Variants.has(p) && p.groupName) || p.name || '').replace(/[®™]/g, '').replace(/\s+/g, ' ').trim();
     var brand = String(p.brand || '');
     n = n.replace(/^(?:\((?:Upgraded|Renewed)\)|Newest|New|Latest)\s+/i, '');
     if (brand && lower(n).indexOf(lower(brand) + ' ') === 0) { n = n.slice(brand.length + 1); }

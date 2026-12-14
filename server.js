@@ -23,6 +23,11 @@
    the courier and tracking number once it is out, and after delivery they
    rate what they bought. Reviews show on the product page once the shop
    approves them on the orders desk.
+
+   "Notify me" on a sold-out product: POST /api/restock keeps the customer's
+   email or WhatsApp number. When that product's stock in products.js is above
+   0 again, customers who left an email are emailed by this server; WhatsApp
+   numbers appear on the orders desk with the message ready to send.
    ========================================================================== */
 
 require('dotenv').config();
@@ -32,8 +37,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const crypto = require('crypto');
-const { createOrderStore, createReviewStore } = require('./lib/order-store');
-const { createNotifier } = require('./lib/notify');
+const { createOrderStore, createReviewStore, createAlertStore } = require('./lib/order-store');
+const { createNotifier, waNumber } = require('./lib/notify');
 
 /* ---------------------------------------------- reading products / config */
 
@@ -69,6 +74,16 @@ function readDelivery(src) {
   return D;
 }
 
+/* The names of products that come in several versions (assets/js/variants.js),
+   also shared with the website: "iPhone 18 Pro Max — 512GB, Burgundy" */
+function readVariants(src) {
+  const ctx = vm.createContext({});
+  vm.runInContext(src + '\n;this.__value = Variants;', ctx, { timeout: 3000 });
+  const V = ctx.__value;
+  if (!V || typeof V.fullName !== 'function') { throw new Error('variants.js has no Variants.fullName'); }
+  return V;
+}
+
 /* ---------------------------------------------------------------- the app */
 
 function createApp(options) {
@@ -79,13 +94,15 @@ function createApp(options) {
   const log = options.log || console;
   const now = options.now || Date.now;
 
-  const cache = { products: null, config: null, delivery: null, mtime: '' };
+  const cache = { products: null, config: null, delivery: null, variants: null, mtime: '' };
   function siteData() {
     const pFile = path.join(rootDir, 'assets/js/products.js');
     const cFile = path.join(rootDir, 'assets/js/config.js');
     const dFile = path.join(rootDir, 'assets/js/delivery.js');
     const dTime = fs.existsSync(dFile) ? fs.statSync(dFile).mtimeMs : 0;
-    const stamp = fs.statSync(pFile).mtimeMs + ':' + fs.statSync(cFile).mtimeMs + ':' + dTime;
+    const vFile = path.join(rootDir, 'assets/js/variants.js');
+    const vTime = fs.existsSync(vFile) ? fs.statSync(vFile).mtimeMs : 0;
+    const stamp = fs.statSync(pFile).mtimeMs + ':' + fs.statSync(cFile).mtimeMs + ':' + dTime + ':' + vTime;
     if (stamp !== cache.mtime) {
       const list = readConst(fs.readFileSync(pFile, 'utf8'), 'products');
       const byId = {};
@@ -95,10 +112,18 @@ function createApp(options) {
       cache.bySku = bySku;
       cache.config = readConst(fs.readFileSync(cFile, 'utf8'), 'storeConfig');
       cache.delivery = dTime ? readDelivery(fs.readFileSync(dFile, 'utf8')) : null;
+      cache.variants = vTime ? readVariants(fs.readFileSync(vFile, 'utf8')) : null;
       cache.mtime = stamp;
     }
     return cache;
   }
+
+  /* the name of exactly this version, as the customer saw it */
+  function titleOf(p) {
+    const { variants } = siteData();
+    return String((variants && variants.fullName(p)) || p.name || '');
+  }
+  const priceOf = (p) => ((p.salePrice != null && p.salePrice < p.price) ? p.salePrice : p.price);
 
   /* Prices in products.js EXCLUDE VAT. VAT (vatRate in config.js) is added on
      top of goods + delivery, in whole fils — the browser (app.js) does the same.
@@ -122,20 +147,20 @@ function createApp(options) {
       const qty = merged[id];
       if (!p) { throw clientError('An item in your cart is no longer sold. Please refresh the page.'); }
       const stock = Number(p.stock) || 0;
-      const short = stock <= 0 ? p.name + ' is out of stock.'
-        : (qty > stock || qty > 99) ? 'Only ' + Math.min(stock, 99) + ' of "' + String(p.name).slice(0, 60) + '" available.' : '';
+      const name = titleOf(p);
+      const short = stock <= 0 ? name + ' is out of stock.'
+        : (qty > stock || qty > 99) ? 'Only ' + Math.min(stock, 99) + ' of "' + clip(name, 80) + '" available.' : '';
       /* lenient: an order already sent on WhatsApp is recorded anyway, with a
          warning for the shop, instead of being lost */
       if (short && (!lenient || qty > 99)) { throw clientError(short); }
       if (short) { warnings.push(short.replace(/\.$/, '') + ' — ' + qty + ' ordered'); }
-      const price = (p.salePrice != null && p.salePrice < p.price) ? p.salePrice : p.price;
-      const unitFils = Math.round(price * 100);
+      const unitFils = Math.round(priceOf(p) * 100);
       subtotalFils += unitFils * qty;
       /* "SKU x2 @ 1299.00": the unit price (excl. VAT) at the time of the order,
          so the receipt stays right even if the catalogue price changes later */
       lines.push((p.sku || p.id) + ' x' + qty + ' @ ' + (unitFils / 100).toFixed(2));
       detail.push({
-        id: p.id, sku: String(p.sku || p.id), name: String(p.name), slug: String(p.slug || ''),
+        id: p.id, sku: String(p.sku || p.id), name, slug: String(p.slug || ''),
         image: Array.isArray(p.images) && p.images[0] ? String(p.images[0]) : '',
         qty, unit: unitFils / 100, total: unitFils * qty / 100
       });
@@ -212,7 +237,7 @@ function createApp(options) {
       return {
         id: p ? String(p.id) : '',
         sku: x[1],
-        name: p ? String(p.name) : x[1],
+        name: p ? titleOf(p) : x[1],
         slug: p ? String(p.slug || '') : '',
         image: p && Array.isArray(p.images) && p.images[0] ? String(p.images[0]) : '',
         qty,
@@ -258,6 +283,7 @@ function createApp(options) {
 
   const store = options.store || createOrderStore({ env, fetch: fetchImpl, log });
   const reviews = options.reviews || createReviewStore({ env, fetch: fetchImpl, log });
+  const alerts = options.alerts || createAlertStore({ env, fetch: fetchImpl, log });
   const notifier = createNotifier({ env, fetch: fetchImpl, log, site: () => siteData().config });
   const digits = (s) => String(s || '').replace(/\D/g, '');
 
@@ -730,11 +756,122 @@ function createApp(options) {
     }
   });
 
-  /* approved reviews of one product, for its product page */
+  /* ------------------------------------------------ "Notify me" (restock) */
+
+  /* a product as it is written to people: name, price, link, photo */
+  function restockItem(p) {
+    const { config } = siteData();
+    const money = (n) => String(config.currency || 'AED') + ' ' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    return {
+      name: titleOf(p), price: money(priceOf(p)), was: priceOf(p) < p.price ? money(p.price) : '',
+      link: String(config.siteUrl || '').replace(/\/+$/, '') + '/product.html?p=' + encodeURIComponent(p.slug || ''),
+      image: Array.isArray(p.images) && p.images[0] ? String(p.images[0]) : ''
+    };
+  }
+
+  /* { product, email } or { product, phone }: tell this customer when it is back */
+  app.post('/api/restock', limit(12, 10 * 60 * 1000), express.text({ type: 'text/plain', limit: '2kb' }), async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const body = bodyOf(req);
+      const p = siteData().products[String(body.product || '')];
+      if (!p) { throw clientError('We could not find that product. Please reload the page.'); }
+      const email = String(body.email || '').trim().toLowerCase();
+      const phone = String(body.phone || '').trim();
+      if (email) {
+        if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { throw clientError('That email address does not look right.'); }
+      } else if (phone.length > 40 || digits(phone).length < 9 || digits(phone).length > 15) {
+        throw clientError('Enter your full number, for example 050 123 4567.');
+      }
+      if (Number(p.stock) > 0) { return res.json({ ok: true, inStock: true }); }
+
+      const contact = email || waNumber(phone);
+      const id = p.id + '~' + crypto.createHash('sha256').update(contact).digest('hex').slice(0, 12);
+      const before = await alerts.get(id);
+      if (before && before.status === 'waiting') { return res.json({ ok: true, already: true }); }
+      const all = await alerts.list();
+      if (all.filter((a) => a.status === 'waiting' && (a.email || waNumber(a.phone)) === contact).length >= 25) {
+        throw clientError('You are already waiting for many products. Please message us on WhatsApp instead.');
+      }
+      const item = restockItem(p);
+      const record = {
+        id, product: p.id, sku: String(p.sku || p.id), name: item.name, slug: String(p.slug || ''), image: item.image,
+        via: email ? 'email' : 'whatsapp', email, phone: email ? '' : phone,
+        at: now(), status: 'waiting', readyAt: 0, toldAt: 0, mail: ''
+      };
+      if (before) { await alerts.update(id, record); } else { await alerts.add(record); }
+      res.json({ ok: true });
+      const waiting = all.filter((a) => a.product === p.id && a.status === 'waiting' && a.id !== id).length + 1;
+      notifier.notifyWaiting(record, item, waiting, alerts.remote).catch(() => {});
+    } catch (err) {
+      if (err.client) { return res.status(400).json({ error: err.message }); }
+      log.error('restock request failed:', err && err.message);
+      res.status(500).json({ error: 'We could not save that. Please try again.' });
+    }
+  });
+
+  /* Who is waiting for something that is in stock again? Emails go out by
+     themselves; WhatsApp numbers (and emails while customer emails are not set
+     up) become "ready": the orders desk shows them with the message written.
+     Runs when the server starts (a new products.js restarts it), every ten
+     minutes, and when the orders desk is open. */
+  let checking = null;
+  function checkRestock() {
+    if (!checking) { checking = sweepAlerts().finally(() => { checking = null; }); }
+    return checking;
+  }
+  async function sweepAlerts() {
+    const { products } = siteData();
+    const news = {};
+    const note = (a, p, what) => {
+      const n = news[p.id] = news[p.id] || { name: titleOf(p), emailed: 0, toTell: 0 };
+      n[what]++;
+    };
+    for (const a of (await alerts.list()).slice().reverse()) {          // first come, first served
+      if (a.status !== 'waiting' && a.status !== 'ready') { continue; }
+      const p = products[a.product];
+      const back = !!p && Number(p.stock) > 0;
+      if (a.status === 'ready') {
+        if (!back) { await alerts.update(a.id, { status: 'waiting', readyAt: 0 }); }   // sold out again before they were told
+        continue;
+      }
+      if (!back) { continue; }
+      if (a.via === 'email') {
+        const mail = await notifier.emailRestock(a, restockItem(p), now());
+        if (mail === 'later') { continue; }
+        if (mail === 'sent') { await alerts.update(a.id, { status: 'told', toldAt: now(), mail }); note(a, p, 'emailed'); continue; }
+        await alerts.update(a.id, { status: 'ready', readyAt: now(), mail });
+      } else {
+        await alerts.update(a.id, { status: 'ready', readyAt: now() });
+      }
+      note(a, p, 'toTell');
+    }
+    const list = Object.keys(news).map((k) => news[k]);
+    if (list.length) { await notifier.notifyRestocked(list); }
+    return list;
+  }
+  app.checkRestock = checkRestock;
+
+  /* for the orders desk: everyone waiting or ready, and the last 60 who were told */
+  async function deskAlerts() {
+    const { products } = siteData();
+    let told = 0;
+    return (await alerts.list()).filter((a) => a.status !== 'closed' && (a.status !== 'told' || ++told <= 60)).map((a) => {
+      const p = products[a.product];
+      return Object.assign({}, a, {
+        name: p ? titleOf(p) : a.name, stock: p ? Number(p.stock) || 0 : null,
+        wa: a.via === 'whatsapp' ? waNumber(a.phone) : '', text: p ? notifier.restockText(restockItem(p)) : ''
+      });
+    });
+  }
+
+  /* approved reviews for a product page. "id,id,id": a product that comes in
+     several versions shows the reviews of all of them */
   app.get('/api/reviews', limit(120, 10 * 60 * 1000), async (req, res) => {
     try {
-      const product = String(req.query.product || '');
-      const list = (await reviews.list()).filter((r) => r.product === product && r.status === 'approved')
+      const product = String(req.query.product || '').slice(0, 2000);
+      const ids = product.split(',');
+      const list = (await reviews.list()).filter((r) => ids.indexOf(r.product) !== -1 && r.status === 'approved')
         .sort((a, b) => b.at - a.at);
       const count = list.length;
       const sum = list.reduce((s, r) => s + r.stars, 0);
@@ -776,15 +913,17 @@ function createApp(options) {
   }
 
   /* ?v=<version>: "anything new since?" — answered without the list when not */
-  const deskVersion = () => store.version() + '|' + reviews.version();
+  const deskVersion = () => store.version() + '|' + reviews.version() + '|' + alerts.version();
   app.get('/api/admin/orders', admin, async (req, res) => {
     try {
       await store.list(1);
       await reviews.list(1);
+      await alerts.list(1);
+      await checkRestock().catch((e) => log.error('Stock check failed:', e && e.message));
       const version = deskVersion();
       if (req.query.v && String(req.query.v) === version) { return res.json({ same: true, version }); }
       res.json({
-        version, orders: await store.list(300), reviews: await reviews.list(500),
+        version, orders: await store.list(300), reviews: await reviews.list(500), alerts: await deskAlerts(),
         channels: notifier.channels(), storage: store.status(), now: now()
       });
     } catch (err) {
@@ -836,6 +975,19 @@ function createApp(options) {
     res.json({ review, version: deskVersion() });
   });
 
+  /* a waiting customer: told (you messaged them), closed (take them off the
+     list) or waiting (put them back) */
+  app.post('/api/admin/alerts/:id', admin, async (req, res) => {
+    const status = String((req.body && req.body.status) || '');
+    if (['told', 'closed', 'waiting'].indexOf(status) === -1) { return res.status(400).json({ error: 'Unknown status.' }); }
+    const a = await alerts.get(String(req.params.id));
+    if (!a) { return res.status(404).json({ error: 'No such request.' }); }
+    const p = siteData().products[a.product];
+    const back = status === 'waiting' && p && Number(p.stock) > 0;
+    await alerts.update(a.id, { status: back ? 'ready' : status, toldAt: status === 'told' ? now() : 0, readyAt: back ? now() : a.readyAt || 0 });
+    res.json({ alerts: await deskAlerts(), version: deskVersion() });
+  });
+
   /* "Send a test alert" on the orders desk: a sample order through every
      channel that is set up (nothing is saved), and the customer email to
      your own NOTIFY_EMAIL so you see what customers get */
@@ -884,7 +1036,7 @@ function createApp(options) {
   return app;
 }
 
-module.exports = { createApp, readConst, readDelivery };
+module.exports = { createApp, readConst, readDelivery, readVariants };
 
 if (require.main === module) {
   if (!process.env.STRIPE_SECRET_KEY) {
@@ -898,7 +1050,14 @@ if (require.main === module) {
   if (!process.env.UPSTASH_REDIS_REST_URL) { console.warn('UPSTASH_REDIS_REST_URL is not set: orders are kept in memory only and are lost on a restart. See README section 5.'); }
   const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
   const PORT = process.env.PORT || 4242;
-  createApp({ stripe }).listen(PORT, () => {
+  const app = createApp({ stripe });
+  app.listen(PORT, () => {
     console.log('Aziz Computers backend running at http://localhost:' + PORT);
   });
+  /* "Notify me": a new products.js restarts this server, so look right after
+     the start (a minute later, when the website has the new stock too) and
+     then every ten minutes */
+  const look = () => app.checkRestock().catch((e) => console.error('Stock check failed:', e && e.message));
+  setTimeout(look, 60 * 1000);
+  setInterval(look, 10 * 60 * 1000);
 }

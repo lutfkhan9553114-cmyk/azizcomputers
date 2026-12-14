@@ -121,7 +121,7 @@ var Pages = (function () {
 
     /* featured products, with an optional video ad taking one card's place */
     var featuredAd = storeConfig.featuredVideoAd;
-    var featured = C.all().filter(function (p) { return p.featured; }).slice(0, featuredAd ? 7 : 8);
+    var featured = C.collapse(C.all().filter(function (p) { return p.featured; })).slice(0, featuredAd ? 7 : 8);
     var featuredCards = featured.map(A.productCard);
     if (featuredAd) {
       var adHref = featuredAd.href || A.WhatsApp.enquiry(featuredAd.title || 'this product');
@@ -142,14 +142,14 @@ var Pages = (function () {
     set('#featured-grid', featuredCards.join(''));
 
     /* deals */
-    var deals = C.all().filter(function (p) { return C.discountPct(p) > 0; })
-      .sort(function (a, b) { return C.discountPct(b) - C.discountPct(a); }).slice(0, 4);
+    var deals = C.collapse(C.all().filter(function (p) { return C.discountPct(p) > 0; })
+      .sort(function (a, b) { return C.discountPct(b) - C.discountPct(a); }), true).slice(0, 4);
     set('#deals-grid', deals.map(A.productCard).join(''));
     A.UI.adStrip && A.UI.adStrip('#deals-ad', storeConfig.dealsAd, deals.map(function (p) { return p.id; }));
 
     /* new arrivals */
-    var fresh = C.all().filter(function (p) { return p.newProduct; }).slice(0, 4);
-    if (fresh.length < 4) { fresh = fresh.concat(C.all().slice(0, 4 - fresh.length)); }
+    var fresh = C.collapse(C.all().filter(function (p) { return p.newProduct; })).slice(0, 4);
+    if (fresh.length < 4) { fresh = fresh.concat(C.models().slice(0, 4 - fresh.length)); }
     set('#new-grid', fresh.map(A.productCard).join(''));
     A.UI.adStrip && A.UI.adStrip('#new-ad', storeConfig.newArrivalsAd, fresh.map(function (p) { return p.id; }));
 
@@ -193,7 +193,7 @@ var Pages = (function () {
     (function () {
       var host = document.getElementById('stats-band');
       if (!host) { return; }
-      var inStock = C.all().filter(C.inStock).length;
+      var inStock = C.models().filter(C.inStock).length;
       var shown = inStock > 50 ? Math.floor(inStock / 10) * 10 : inStock;
       var stats = [
         { n: shown, suffix: inStock > shown ? '+' : '', label: 'Products in stock', sub: 'On the shelf in Bur Dubai', icon: 'laptop' },
@@ -262,8 +262,8 @@ var Pages = (function () {
   function heroCard() {
     var host = $('#hero-card');
     if (!host) { return; }
-    var list = C.all().filter(function (p) { return p.featured && C.inStock(p) && p.images && p.images.length; });
-    if (!list.length) { list = C.all().slice(0, 1); }
+    var list = C.collapse(C.all().filter(function (p) { return p.featured && C.inStock(p) && p.images && p.images.length; }));
+    if (!list.length) { list = C.models().slice(0, 1); }
     if (!list.length) { return; }
     var lead = list.filter(function (p) { return C.discountPct(p) > 0; })[0];
     if (lead) { list.splice(list.indexOf(lead), 1); list.unshift(lead); }
@@ -273,17 +273,18 @@ var Pages = (function () {
     var hold = { point: false, focus: false, away: false, hidden: false };
 
     function slide(p, cls) {
-      var href = 'product.html?p=' + encodeURIComponent(p.slug);
+      var f = C.face(p), href = f.href;
       return '<div class="hero-card-slide' + (cls ? ' ' + cls : '') + '">' +
-        '<a class="hero-card-media" href="' + href + '">' + A.imgTag(p.images[0], p.name) + '</a>' +
+        '<a class="hero-card-media" href="' + href + '">' + A.imgTag(p.images[0], f.name) + '</a>' +
         '<div class="hero-card-body">' +
           '<span class="k">FEATURED THIS WEEK</span>' +
-          '<h2><a href="' + href + '">' + esc(p.name) + '</a></h2>' +
+          '<h2><a href="' + href + '">' + esc(f.name) + '</a></h2>' +
           '<p>' + esc(p.shortDescription || '') + '</p>' +
-          '<div class="hero-card-price"><span class="now">' + money(C.price(p)) + '</span>' +
+          '<div class="hero-card-price">' + (f.from ? '<span class="from">From</span>' : '') + '<span class="now">' + money(C.price(p)) + '</span>' +
             (C.discountPct(p) ? '<span class="was">' + money(p.price) + '</span>' : '') + '</div>' +
           '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">' +
-            '<button class="btn btn-gold btn-sm" type="button" data-add="' + esc(p.id) + '">Add to cart</button>' +
+            (f.more ? '<a class="btn btn-gold btn-sm" href="' + href + '">Choose options</a>'
+                    : '<button class="btn btn-gold btn-sm" type="button" data-add="' + esc(p.id) + '">Add to cart</button>') +
             '<a class="btn btn-sm" style="border-color:#3A3F47;color:#EDEDE8" href="' + href + '">View details</a>' +
           '</div>' +
         '</div></div>';
@@ -292,7 +293,7 @@ var Pages = (function () {
       if (list.length < 2) { return ''; }
       return list.map(function (p, n) {
         return '<button type="button" data-hero="' + n + '"' + (n === at ? ' class="is-on" aria-current="true"' : '') +
-          ' aria-label="Featured product ' + (n + 1) + ' of ' + list.length + ': ' + esc(p.name) + '"><i></i></button>';
+          ' aria-label="Featured product ' + (n + 1) + ' of ' + list.length + ': ' + esc(C.face(p).name) + '"><i></i></button>';
       }).join('');
     }
 
@@ -587,11 +588,15 @@ var Pages = (function () {
     if (shopState.min != null) { list = list.filter(function (p) { return C.price(p) >= shopState.min; }); }
     if (shopState.max != null) { list = list.filter(function (p) { return C.price(p) <= shopState.max; }); }
 
+    /* every version was checked above; now each product once, as its cheapest version that fits
+       (saved items stay as they are: the customer saved that very version) */
+    if (!shopState.saved) { list = C.collapse(list); }
+
     var s = shopState.sort;
     list.sort(function (a, b) {
       if (s === 'price-asc') { return C.price(a) - C.price(b); }
       if (s === 'price-desc') { return C.price(b) - C.price(a); }
-      if (s === 'name') { return a.name.localeCompare(b.name); }
+      if (s === 'name') { return C.face(a).name.localeCompare(C.face(b).name); }
       if (s === 'newest') { return (b.newProduct ? 1 : 0) - (a.newProduct ? 1 : 0); }
       if (s === 'discount') { return C.discountPct(b) - C.discountPct(a); }
       return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
@@ -785,10 +790,18 @@ var Pages = (function () {
     pdpState.product = p;
     pdpState.qty = 1;
     pdpState.image = 0;
+    pdpHead();
+    renderPdp();
+    if (location.hash === '#notify') { goToNotify(); }
+  }
+
+  /* what belongs to the version on show: page title, search-engine data, breadcrumbs */
+  function pdpHead() {
+    var p = pdpState.product, name = C.title(p);
     A.Recent.push(p.id);
 
     UI.applyMeta({
-      title: p.name,
+      title: name,
       description: p.shortDescription || p.description,
       image: p.images[0],
       type: 'product',
@@ -798,7 +811,7 @@ var Pages = (function () {
     UI.jsonLd({
       '@context': 'https://schema.org/',
       '@type': 'Product',
-      name: p.name,
+      name: name,
       image: p.images.map(function (u) { return /^https?:/i.test(u) ? u : String(storeConfig.siteUrl).replace(/\/$/, '') + '/' + u; }),
       description: p.shortDescription || p.description,
       sku: p.sku,
@@ -811,19 +824,92 @@ var Pages = (function () {
         availability: C.inStock(p) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         seller: { '@type': 'Organization', name: storeConfig.businessName }
       }
-    });
+    }, 'pdp-ld');
 
     set('#pdp-crumbs',
       '<a href="index.html">Home</a><span>/</span>' +
       '<a href="shop.html">Shop</a><span>/</span>' +
       '<a href="shop.html?category=' + encodeURIComponent(p.category) + '">' + esc(C.categoryName(p.category)) + '</a>' +
-      '<span>/</span><span aria-current="page">' + esc(p.name) + '</span>');
-
-    renderPdp();
+      '<span>/</span><span aria-current="page">' + esc(C.family(p).length > 1 ? p.groupName : name) + '</span>');
   }
 
-  function renderPdp() {
-    var p = pdpState.product;
+  /* ---- the versions of a product (variants.js) ---------------------------
+     One row of choices for each thing that differs: storage, colour, RAM ...
+     Every choice shows its price when prices differ, a photo for colours, and
+     says so when it is sold out. A choice that does not exist together with
+     the others is drawn dashed and leads to the closest version there is. */
+  function pdpOptions(p) {
+    var all = C.family(p);
+    if (all.length < 2) { return ''; }
+    return '<div class="opts" id="pdp-options">' + Variants.rows(all).map(function (r, i) {
+      var now = String(p.options[r.name]);
+      if (r.values.length < 2) { return '<p class="opt-one">' + esc(r.name) + ' <b>' + esc(now) + '</b></p>'; }
+      var to = r.values.map(function (v) { return v === now ? { product: p, same: true } : Variants.choose(all, p, r.name, v); });
+      var prices = to.map(function (t) { return C.price(t.product); });
+      var priced = Math.max.apply(null, prices) > Math.min.apply(null, prices);
+      var pics = to.map(function (t) { return (t.product.images || [])[0]; });
+      var photos = /^colou?r$/i.test(r.name) && pics.every(function (src, k) { return src && pics.indexOf(src) === k; });
+      return '<div class="opt" role="group" aria-labelledby="opt-k' + i + '">' +
+        '<p class="opt-k" id="opt-k' + i + '">' + esc(r.name) + ' <b>' + esc(now) + '</b></p>' +
+        '<div class="opt-list' + (photos ? ' has-pics' : '') + '">' + r.values.map(function (v, k) {
+          var t = to[k], out = !C.inStock(t.product);
+          var note = out ? 'Sold out' : (priced ? money(C.price(t.product)) : '');
+          return '<button type="button" class="opt-b' + (v === now ? ' is-on' : '') + (t.same ? '' : ' is-far') + (out ? ' is-out' : '') + '"' +
+            ' data-opt="' + esc(r.name) + '" data-val="' + esc(v) + '" aria-pressed="' + (v === now) + '"' +
+            (t.same ? '' : ' title="Only as ' + esc(Variants.label(t.product)) + '"') + '>' +
+            (photos ? '<span class="opt-pic">' + A.imgTag(pics[k], '') + '</span>' : '') +
+            '<span class="opt-t"><b>' + esc(v) + '</b>' + (note ? '<small>' + esc(note) + '</small>' : '') +
+            (t.same ? '' : '<span class="sr-only">, only as ' + esc(Variants.label(t.product)) + '</span>') + '</span></button>';
+        }).join('') + '</div></div>';
+    }).join('') + '<p class="opt-note" id="opt-note" role="status"></p></div>';
+  }
+
+  /* show another version: its price, stock, photos and specifications, under its own address */
+  function pickVersion(name, value) {
+    var from = pdpState.product;
+    if (String(from.options[name]) === value) { return; }
+    var got = Variants.choose(C.family(from), from, name, value);
+    if (!got) { return; }
+    var p = got.product, wish = {};
+    Object.keys(from.options).forEach(function (k) { wish[k] = from.options[k]; });
+    wish[name] = value;
+
+    pdpState.product = p;
+    pdpState.image = 0;
+    pdpState.qty = C.inStock(p) ? Math.min(pdpState.qty, Math.max(1, Number(p.stock) || 1)) : 1;
+    try { history.replaceState(history.state, '', 'product.html?p=' + encodeURIComponent(p.slug)); } catch (e) { /* opened as a file */ }
+    pdpHead();
+    set('#pdp-top', pdpTop());
+    set('#tab-desc', pdpText());
+    set('#tab-specs', pdpSpecs());
+    set('#pdp-inside', pdpInside());
+    wirePdpTop();
+    startInside();
+    loadReviews(p, showReviews);
+
+    var note = document.getElementById('opt-note');
+    if (note) {
+      note.textContent = got.same ? '' : 'There is no ' + Variants.label({ group: p.group, groupName: p.groupName, options: wish }) +
+        ' version. This is the closest one: ' + Variants.label(p) + '.';
+    }
+    /* the buttons were drawn again: keep the keyboard where it was */
+    Array.prototype.forEach.call(document.querySelectorAll('#pdp-options [data-opt]'), function (b) {
+      if (b.getAttribute('data-opt') === name && b.getAttribute('data-val') === value) { b.focus({ preventScroll: true }); }
+    });
+  }
+
+  function goToNotify() {
+    var box = document.getElementById('notify');
+    if (!box) { return; }
+    box.scrollIntoView({ block: 'center' });
+    var input = box.querySelector('input[name="to"]');
+    if (input) { input.focus({ preventScroll: true }); }
+  }
+
+  /* photos, name, versions, price and the buy box */
+  function pdpTop() {
+    var p = pdpState.product, name = C.title(p);
+    var title = C.family(p).length > 1 ? p.groupName : name;
     var onSale = C.discountPct(p) > 0;
     var out = !C.inStock(p);
     var saved = A.Wishlist.has(p.id);
@@ -833,19 +919,13 @@ var Pages = (function () {
       : (p.stock <= 5 ? '<span class="chip chip-low">Only ' + p.stock + ' left in stock</span>'
         : '<span class="chip chip-stock">In stock — ready to ship</span>');
 
-    var specRows = Object.keys(p.specifications || {}).map(function (k) {
-      return '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(p.specifications[k]) + '</td></tr>';
-    }).join('');
-
     var many = p.images.length > 1;
-    var inside = typeof Fx !== 'undefined' && storeConfig.insideOnProductPages !== false && Fx.worthIt(p);
-    set('#pdp-root',
-      '<div class="pdp">' +
+    return '<div class="pdp">' +
         /* the photo sits in a framed box that never grows taller than the
            window: whole photo, zoom under the pointer, arrows and swipe */
         '<div class="pdp-gallery">' +
           '<div class="gallery-main" id="gallery-main" tabindex="0" aria-label="Product photos' + (many ? ', use the arrow keys for more' : '') + '">' +
-            '<div class="gallery-zoom" id="gallery-zoom">' + A.imgTag(p.images[pdpState.image], p.name) + '</div>' +
+            '<div class="gallery-zoom" id="gallery-zoom">' + A.imgTag(p.images[pdpState.image], name) + '</div>' +
             (C.discountPct(p) >= 5 ? '<span class="gallery-badge">−' + C.discountPct(p) + '%</span>' : '') +
             (many
               ? '<button class="gallery-nav prev" type="button" data-step="-1" aria-label="Previous photo">' + icons.chevronLeft + '</button>' +
@@ -859,12 +939,12 @@ var Pages = (function () {
                 '" aria-label="View image ' + (i + 1) + '">' + A.imgTag(src, '') + '</button>';
             }).join('') +
           '</div>' : '') +
-          (inside ? '<a class="pdp-inside-link" href="#look-inside">' + icons.cpu + '<span><b>Look inside this laptop</b><small>See every part, labelled</small></span><span aria-hidden="true">↓</span></a>' : '') +
+          (hasInside(p) ? '<a class="pdp-inside-link" href="#look-inside">' + icons.cpu + '<span><b>Look inside this laptop</b><small>See every part, labelled</small></span><span aria-hidden="true">↓</span></a>' : '') +
         '</div>' +
 
         '<div>' +
           '<p class="pdp-brand">' + esc(p.brand) + '</p>' +
-          '<h1' + (p.name.length > 90 ? ' class="is-long"' : '') + '>' + esc(p.name) + '</h1>' +
+          '<h1' + (title.length > 90 ? ' class="is-long"' : '') + '>' + esc(title) + '</h1>' +
           '<a class="pdp-rating" id="pdp-rating" href="#reviews" hidden></a>' +
           '<div class="pdp-meta">' + stockChip +
             '<span class="sku">SKU: ' + esc(p.sku) + '</span>' +
@@ -875,24 +955,27 @@ var Pages = (function () {
             (onSale ? '<span class="was">' + money(p.price) + '</span><span class="off">Save ' + C.discountPct(p) + '%</span>' : '') +
           '</div>' +
           '<p class="pdp-vat">Price excludes 5% VAT (added at checkout)</p>' +
+          pdpOptions(p) +
           (out ? '' : '<div class="pdp-eta" id="pdp-eta">' + pdpEta() + '</div>') +
           '<p class="pdp-short">' + esc(p.shortDescription || '') + '</p>' +
 
           '<div class="buybox">' +
+            (out ? '<div class="nt-host" id="notify">' + A.Notify.html(p) + '</div>' +
+              '<a class="btn btn-whatsapp btn-block" id="pdp-whatsapp" href="' + A.WhatsApp.product(p, 1) + '" target="_blank" rel="noopener">' +
+                icons.whatsapp + ' Ask about it on WhatsApp</a>' :
             '<div class="buy-row">' +
               '<div class="qty">' +
                 '<button type="button" id="qty-dec" aria-label="Decrease quantity">−</button>' +
                 '<span id="qty-value">' + pdpState.qty + '</span>' +
                 '<button type="button" id="qty-inc" aria-label="Increase quantity">+</button>' +
               '</div>' +
-              '<button class="btn btn-primary" type="button" data-add="' + esc(p.id) + '" data-qty-source="qty-value"' +
-                (out ? ' disabled' : '') + '>' + (out ? 'Out of stock' : 'Add to cart') + '</button>' +
+              '<button class="btn btn-primary" type="button" data-add="' + esc(p.id) + '" data-qty-source="qty-value">Add to cart</button>' +
             '</div>' +
             '<div class="buy-actions">' +
-              '<button class="btn btn-gold" type="button" id="buy-now"' + (out ? ' disabled' : '') + '>Buy now</button>' +
+              '<button class="btn btn-gold" type="button" id="buy-now">Buy now</button>' +
               '<a class="btn btn-whatsapp" id="pdp-whatsapp" href="' + A.WhatsApp.product(p, pdpState.qty) + '" target="_blank" rel="noopener">' +
                 icons.whatsapp + ' Order on WhatsApp</a>' +
-            '</div>' +
+            '</div>') +
             '<button class="btn btn-ghost btn-block" type="button" data-wish="' + esc(p.id) + '" aria-pressed="' + (saved ? 'true' : 'false') + '">' +
               (saved ? icons.heartFill : icons.heart) + ' ' + (saved ? 'Saved' : 'Save for later') + '</button>' +
             '<ul class="assurance">' +
@@ -903,7 +986,55 @@ var Pages = (function () {
             '</ul>' +
           '</div>' +
         '</div>' +
-      '</div>' +
+      '</div>';
+  }
+
+  function pdpText() {
+    var p = pdpState.product;
+    return '<p>' + esc(p.description || p.shortDescription || '') + '</p>' +
+      ((p.tags || []).length ? '<div class="pcard-meta">' + p.tags.map(function (t) {
+        return '<a class="chip" href="shop.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
+      }).join('') + '</div>' : '');
+  }
+
+  function pdpSpecs() {
+    var p = pdpState.product;
+    return '<table class="spec-table"><tbody>' + Object.keys(p.specifications || {}).map(function (k) {
+      return '<tr><th scope="row">' + esc(k) + '</th><td>' + esc(p.specifications[k]) + '</td></tr>';
+    }).join('') + '</tbody></table>' +
+      /* Icecat's free product data asks for this mention and link on every product that uses it */
+      (p.specsFrom === 'Icecat' ? '<p class="spec-credit"><a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Specs Icecat</a>. ' +
+        'Product details are supplied as they are and may contain mistakes. Ask us about anything important before you order.</p>' : '');
+  }
+
+  /* laptops: the machine that comes apart as you scroll (fx.js) */
+  function hasInside(p) {
+    return typeof Fx !== 'undefined' && storeConfig.insideOnProductPages !== false && C.inStock(p) && Fx.worthIt(p);
+  }
+  function pdpInside() {
+    return !hasInside(pdpState.product) ? '' :
+      '<section class="section section--tight pdp-inside" id="look-inside">' +
+        '<div class="section-head"><div><div class="rule-gold"></div><h2>Look inside</h2>' +
+        '<p>Scroll down and this laptop comes apart, every part labelled from its specifications.</p></div></div>' +
+        '<div id="pdp-xv"></div>' +
+      '</section>';
+  }
+  function startInside() {
+    var p = pdpState.product;
+    if (!hasInside(p)) { return; }
+    var mine = (storeConfig.insideLaptops || []).filter(function (it) { return it.id === p.id; })[0];
+    if (!Fx.inside('#pdp-xv', [{ id: p.id, theme: mine && mine.theme }], { single: true, kicker: 'Look inside' })) {
+      var sec = document.getElementById('look-inside');
+      if (sec) { sec.remove(); }
+      var lnk = document.querySelector('.pdp-inside-link');
+      if (lnk) { lnk.remove(); }
+    }
+  }
+
+  function renderPdp() {
+    var p = pdpState.product;
+    set('#pdp-root',
+      '<div id="pdp-top">' + pdpTop() + '</div>' +
 
       '<div class="tabs" role="tablist" id="reviews">' +
         '<button role="tab" type="button" data-tab="desc" aria-selected="true">Description</button>' +
@@ -911,14 +1042,8 @@ var Pages = (function () {
         '<button role="tab" type="button" data-tab="delivery" aria-selected="false">Delivery &amp; warranty</button>' +
         '<button role="tab" type="button" data-tab="reviews" aria-selected="false" hidden>Reviews <em class="tab-n" id="tab-n-reviews"></em></button>' +
       '</div>' +
-      '<div class="tabpanel" id="tab-desc"><p>' + esc(p.description || p.shortDescription || '') + '</p>' +
-        ((p.tags || []).length ? '<div class="pcard-meta">' + p.tags.map(function (t) {
-          return '<a class="chip" href="shop.html?q=' + encodeURIComponent(t) + '">' + esc(t) + '</a>';
-        }).join('') + '</div>' : '') + '</div>' +
-      '<div class="tabpanel" id="tab-specs" hidden><table class="spec-table"><tbody>' + specRows + '</tbody></table>' +
-        /* Icecat's free product data asks for this mention and link on every product that uses it */
-        (p.specsFrom === 'Icecat' ? '<p class="spec-credit"><a href="https://icecat.biz" target="_blank" rel="noopener noreferrer">Specs Icecat</a>. ' +
-          'Product details are supplied as they are and may contain mistakes. Ask us about anything important before you order.</p>' : '') + '</div>' +
+      '<div class="tabpanel" id="tab-desc">' + pdpText() + '</div>' +
+      '<div class="tabpanel" id="tab-specs" hidden>' + pdpSpecs() + '</div>' +
       '<div class="tabpanel" id="tab-delivery" hidden>' +
         deliveryTerms() +
         '<p>You can also collect from our shop in ' + esc(storeConfig.address.city) + ' during opening hours.</p>' +
@@ -928,13 +1053,7 @@ var Pages = (function () {
       '</div>' +
       '<div class="tabpanel" id="tab-reviews" hidden></div>' +
 
-      (inside
-        ? '<section class="section section--tight pdp-inside" id="look-inside">' +
-            '<div class="section-head"><div><div class="rule-gold"></div><h2>Look inside</h2>' +
-            '<p>Scroll down and this laptop comes apart, every part labelled from its specifications.</p></div></div>' +
-            '<div id="pdp-xv"></div>' +
-          '</section>'
-        : '') +
+      '<div id="pdp-inside">' + pdpInside() + '</div>' +
 
       '<section class="section section--tight" style="padding-bottom:0">' +
         '<div class="section-head"><div><div class="rule-gold"></div><h2>Related products</h2></div>' +
@@ -943,20 +1062,12 @@ var Pages = (function () {
       '</section>' +
 
       '<div class="pdp-ad" id="pdp-ad"></div>' +
-      recentlyViewedBlock(p.id));
+      recentlyViewedBlock(p));
 
-    wirePdp();
+    wirePdpTop();
+    wirePdpTabs();
+    startInside();
     loadReviews(p, showReviews);
-
-    if (inside) {
-      var mine = (storeConfig.insideLaptops || []).filter(function (it) { return it.id === p.id; })[0];
-      if (!Fx.inside('#pdp-xv', [{ id: p.id, theme: mine && mine.theme }], { single: true, kicker: 'Look inside' })) {
-        var sec = document.getElementById('look-inside');
-        if (sec) { sec.remove(); }
-        var lnk = document.querySelector('.pdp-inside-link');
-        if (lnk) { lnk.remove(); }
-      }
-    }
 
     /* more deals in the same category, under the related products */
     var adHost = document.getElementById('pdp-ad');
@@ -974,8 +1085,9 @@ var Pages = (function () {
     }
   }
 
-  function recentlyViewedBlock(excludeId) {
-    var ids = A.Recent.list().filter(function (id) { return id !== excludeId; }).slice(0, 4);
+  function recentlyViewedBlock(p) {
+    var own = C.family(p);
+    var ids = A.Recent.list().filter(function (id) { return own.indexOf(C.byId(id)) === -1; }).slice(0, 4);
     if (!ids.length) { return ''; }
     return '<section class="section section--tight">' +
       '<div class="section-head"><div><div class="rule-gold"></div><h2>Recently viewed</h2></div></div>' +
@@ -983,13 +1095,21 @@ var Pages = (function () {
       '</section>';
   }
 
-  function wirePdp() {
+  /* the parts that are drawn again for every version */
+  function wirePdpTop() {
     var p = pdpState.product;
+    var opts = $('#pdp-options');
+    if (opts) {
+      opts.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-opt]');
+        if (b) { pickVersion(b.getAttribute('data-opt'), b.getAttribute('data-val')); }
+      });
+    }
     var main = $('#gallery-main'), thumbs = $('#gallery-thumbs'), n = p.images.length;
 
     function showImage(i) {
       pdpState.image = (i + n) % n;
-      set('#gallery-zoom', A.imgTag(p.images[pdpState.image], p.name).replace('<img ', '<img class="is-new" '));
+      set('#gallery-zoom', A.imgTag(p.images[pdpState.image], C.title(p)).replace('<img ', '<img class="is-new" '));
       var count = $('#gallery-count');
       if (count) { count.textContent = (pdpState.image + 1) + ' / ' + n; }
       if (thumbs) {
@@ -1046,8 +1166,10 @@ var Pages = (function () {
       $('#pdp-whatsapp').setAttribute('href', A.WhatsApp.product(p, pdpState.qty));
       if (n > max) { UI.toast('Only ' + max + ' available — message us for more'); }
     }
-    $('#qty-inc').addEventListener('click', function () { setQty(pdpState.qty + 1); });
-    $('#qty-dec').addEventListener('click', function () { setQty(pdpState.qty - 1); });
+    if ($('#qty-inc')) { /* not there while it is out of stock */
+      $('#qty-inc').addEventListener('click', function () { setQty(pdpState.qty + 1); });
+      $('#qty-dec').addEventListener('click', function () { setQty(pdpState.qty - 1); });
+    }
 
     var buyNow = $('#buy-now');
     if (buyNow) {
@@ -1056,6 +1178,9 @@ var Pages = (function () {
       });
     }
 
+  }
+
+  function wirePdpTabs() {
     var tabs = document.querySelectorAll('[data-tab]');
     Array.prototype.forEach.call(tabs, function (btn) {
       btn.addEventListener('click', function () {
@@ -1074,21 +1199,24 @@ var Pages = (function () {
      desk. Fetched from the order server, kept for 5 minutes per tab. Until a
      product has a review, nothing about reviews shows. */
   var revCache = {};
+  /* all versions of a product share their reviews: "id,id,id" */
+  function reviewIds(p) { return C.family(p).map(function (v) { return v.id; }).join(','); }
 
   function loadReviews(p, done) {
-    if (revCache[p.id]) { done(revCache[p.id]); return; }
-    var key = 'aziz.reviews.' + p.id;
+    var ids = reviewIds(p);
+    if (revCache[ids]) { done(revCache[ids]); return; }
+    var key = 'aziz.reviews.' + ids;
     try {
       var c = JSON.parse(sessionStorage.getItem(key) || 'null');
-      if (c && c.d && Date.now() - c.t < 5 * 60 * 1000) { revCache[p.id] = c.d; done(c.d); return; }
+      if (c && c.d && Date.now() - c.t < 5 * 60 * 1000) { revCache[ids] = c.d; done(c.d); return; }
     } catch (e) { /* private mode */ }
     if (!window.fetch) { return; }
     var base = String(storeConfig.apiBase || '').replace(/\/+$/, '');
-    fetch(base + '/api/reviews?product=' + encodeURIComponent(p.id))
+    fetch(base + '/api/reviews?product=' + encodeURIComponent(ids))
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d.count !== 'number') { return; }
-        revCache[p.id] = d;
+        revCache[ids] = d;
         try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { /* full or private */ }
         done(d);
       })
@@ -1112,7 +1240,7 @@ var Pages = (function () {
 
   function showReviews(d) {
     var p = pdpState.product;
-    if (!p || !d || !d.count || d.product !== p.id) { return; }
+    if (!p || !d || !d.count || d.product !== reviewIds(p)) { return; }
     var avg = Math.round(d.average * 10) / 10;
     var words = d.count + ' review' + (d.count === 1 ? '' : 's');
     var label = avg.toFixed(1) + ' out of 5 stars from ' + words;
@@ -1303,8 +1431,8 @@ var Pages = (function () {
 
     host.innerHTML = '<h2>Order summary</h2><p class="panel-sub">' + items.length + ' product' + (items.length > 1 ? 's' : '') + ' · prices exclude VAT, added below</p>' +
       '<div class="summary-lines">' + items.map(function (it) {
-        return '<div class="sline">' + A.imgTag(it.product.images[0], it.product.name) +
-          '<span><span class="sn">' + esc(it.product.name) + '</span><br>' +
+        return '<div class="sline">' + A.imgTag(it.product.images[0], C.title(it.product)) +
+          '<span><span class="sn">' + esc(C.title(it.product)) + '</span><br>' +
           '<span class="sq">' + it.qty + ' × ' + money(C.price(it.product)) + '</span></span>' +
           '<span style="font-weight:700">' + money(it.lineTotal) + '</span></div>';
       }).join('') + '</div>' +
@@ -1647,7 +1775,7 @@ var Pages = (function () {
     A.init({ meta: { title: 'Page not found' } });
     /* something to do instead of leaving: what is popular right now */
     var main = document.querySelector('main');
-    var picks = C.all().filter(function (p) { return p.featured && C.inStock(p); }).slice(0, 4);
+    var picks = C.collapse(C.all().filter(function (p) { return p.featured && C.inStock(p); })).slice(0, 4);
     if (main && picks.length) {
       var sec = document.createElement('section');
       sec.className = 'section section--tight';
