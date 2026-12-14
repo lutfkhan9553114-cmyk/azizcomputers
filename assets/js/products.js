@@ -11261,7 +11261,7 @@ const products = [
       'Graphics Ram Type': 'Shared',
       'Model': '21WN002JGR'
     },
-    stock: 0,
+    stock: 10,
     sku: '21WN002JGR',
     featured: false,
     newProduct: true,
