@@ -559,7 +559,10 @@ const brands = [
   'Canon', 'Brother', 'Cisco', 'Sony', 'Dyson', 'Realme', 'XIAOMI', 'SanDisk', 'Seagate',
   'WD', 'Kaspersky', 'Google', 'Zebra', 'JBL', 'Huawei', 'AULA', 'Keychron', 'GravaStar',
   'Royal Kludge', 'Ajazz', 'Epomaker', 'NuPhy', 'SteelSeries', 'Wooting', 'Corsair',
-  'Attack Shark', 'Rapoo'
+  'Attack Shark', 'Rapoo',
+  'InnoView', 'KEFEYA', 'Z Z-Edge', 'GeeekPi', 'UPERFECT', 'LG', 'Blackview', 'BenQ',
+  'ARZOPA', 'DAHUA', 'JSAUX', 'Aesno', 'MT-VIKI', 'CRUA', 'MAGICRAVEN', 'Great voell', 'KTC',
+  'Teamgee', 'KOORUI', 'cocopar', 'Yodoit', 'XUNDEFINED', 'ViewSonic', 'eufy Security'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -615,7 +618,31 @@ const brandLogos = {
   'Wooting': 'assets/images/brands/wooting.svg',
   'Corsair': 'assets/images/brands/corsair.svg',
   'Attack Shark': 'assets/images/brands/attackshark.svg',
-  'Rapoo': 'assets/images/brands/rapoo.svg'
+  'Rapoo': 'assets/images/brands/rapoo.svg',
+  'InnoView': 'assets/images/brands/innoview.svg',
+  'KEFEYA': 'assets/images/brands/kefeya.svg',
+  'Z Z-Edge': 'assets/images/brands/zedge.svg',
+  'GeeekPi': 'assets/images/brands/geeekpi.svg',
+  'UPERFECT': 'assets/images/brands/uperfect.svg',
+  'LG': 'assets/images/brands/lg.svg',
+  'Blackview': 'assets/images/brands/blackview.svg',
+  'BenQ': 'assets/images/brands/benq.webp',
+  'ARZOPA': 'assets/images/brands/arzopa.svg',
+  'DAHUA': 'assets/images/brands/dahua.svg',
+  'JSAUX': 'assets/images/brands/jsaux.svg',
+  'Aesno': 'assets/images/brands/aesno.svg',
+  'MT-VIKI': 'assets/images/brands/mtviki.svg',
+  'CRUA': 'assets/images/brands/crua.svg',
+  'MAGICRAVEN': 'assets/images/brands/magicraven.svg',
+  'Great voell': 'assets/images/brands/greatvoell.svg',
+  'KTC': 'assets/images/brands/ktc.svg',
+  'Teamgee': 'assets/images/brands/teamgee.svg',
+  'KOORUI': 'assets/images/brands/koorui.svg',
+  'cocopar': 'assets/images/brands/cocopar.svg',
+  'Yodoit': 'assets/images/brands/yodoit.svg',
+  'XUNDEFINED': 'assets/images/brands/xundefined.svg',
+  'ViewSonic': 'assets/images/brands/viewsonic.svg',
+  'eufy Security': 'assets/images/brands/eufy.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -657,5 +684,26 @@ const brandLogosDark = {
   'Wooting': 'assets/images/brands/wooting-dark.svg',
   'Corsair': 'assets/images/brands/corsair-dark.svg',
   'Attack Shark': 'assets/images/brands/attackshark-dark.svg',
-  'Rapoo': 'assets/images/brands/rapoo-dark.svg'
+  'Rapoo': 'assets/images/brands/rapoo-dark.svg',
+  'InnoView': 'assets/images/brands/innoview-dark.svg',
+  'KEFEYA': 'assets/images/brands/kefeya-dark.svg',
+  'Z Z-Edge': 'assets/images/brands/zedge-dark.svg',
+  'GeeekPi': 'assets/images/brands/geeekpi-dark.svg',
+  'UPERFECT': 'assets/images/brands/uperfect-dark.svg',
+  'LG': 'assets/images/brands/lg-dark.svg',
+  'Blackview': 'assets/images/brands/blackview-dark.svg',
+  'ARZOPA': 'assets/images/brands/arzopa-dark.svg',
+  'DAHUA': 'assets/images/brands/dahua-dark.svg',
+  'JSAUX': 'assets/images/brands/jsaux-dark.svg',
+  'Aesno': 'assets/images/brands/aesno-dark.svg',
+  'MT-VIKI': 'assets/images/brands/mtviki-dark.svg',
+  'CRUA': 'assets/images/brands/crua-dark.svg',
+  'MAGICRAVEN': 'assets/images/brands/magicraven-dark.svg',
+  'Great voell': 'assets/images/brands/greatvoell-dark.svg',
+  'Teamgee': 'assets/images/brands/teamgee-dark.svg',
+  'cocopar': 'assets/images/brands/cocopar-dark.svg',
+  'Yodoit': 'assets/images/brands/yodoit-dark.svg',
+  'XUNDEFINED': 'assets/images/brands/xundefined-dark.svg',
+  'ViewSonic': 'assets/images/brands/viewsonic-dark.svg',
+  'eufy Security': 'assets/images/brands/eufy-dark.svg'
 };

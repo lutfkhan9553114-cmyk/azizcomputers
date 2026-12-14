@@ -446,7 +446,8 @@ var Pages = (function () {
         ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(vt(logos[b])) + '" alt="" loading="lazy">' +
           (dark ? '<img class="logo-d" src="' + esc(vt(dark)) + '" alt="" loading="lazy">' : '')
         : '<b>' + initials(b) + '</b>';
-      return chip('brand', b, b, n, ico, '');
+      /* one long word in capitals (MAGICRAVEN) is set a little smaller, so it is not cut off */
+      return chip('brand', b, b, n, ico, /[A-Z]{10}/.test(b) ? 'font-size:10.3px;gap:3px;padding-right:2px' : '');
     }).join('');
 
     function toggleSwitch(id, label, on) {
