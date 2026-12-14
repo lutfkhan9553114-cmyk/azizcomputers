@@ -4482,7 +4482,7 @@ const products = [
       'Adaptive Sync': 'FreeSync Premium',
       'Model': 'S2725QS'
     },
-    stock: 0,
+    stock: 10,
     sku: 'S2725QS',
     featured: false,
     newProduct: false,
