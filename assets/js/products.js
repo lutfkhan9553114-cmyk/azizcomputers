@@ -8,6 +8,60 @@
 
 const products = [
   {
+    id: 'B00YUOVBZK',
+    name: 'Logitech G29 Driving Force Racing Wheel and Floor Pedals, Real Force Feedback, Stainless Steel Paddle Shifters, Leather Steering Wheel Cover for PS5 Pro, PS5, PS4, PC, Mac - Black - UAE Version',
+    slug: 'logitech-g29-driving-force-racing-wheel-and-floor-pedals-real-force-feedback',
+    brand: 'LogiTech',
+    category: 'consoles',
+    subcategory: 'Controller',
+    group: 'logitech-driving-force-racing-wheel-and-floor-pedals',
+    groupName: 'Logitech Driving Force Racing Wheel and Floor Pedals',
+    options: { 'Version': 'G29 (PlayStation / PC)' },
+    price: 1049,
+    salePrice: 796,
+    images: ['https://m.media-amazon.com/images/I/61IwZwlTopL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/814UDvynCgL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51yY1gmH5PL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/51FyphhxMIL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/71ZcAsaj6GL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/7116o2jqkjL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71711KSx39L._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71WFZhW7wQL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71zltfFVvKL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/71zrw1IrNwL._AC_SL1500_.jpg'],
+    shortDescription: 'Immersive Gaming Experience: Perfect for PlayStation 5, PS4 and PC gaming titles, the Driving Force simulates the feeling of driving a real car with precision steering and pressure-sensitive pedals',
+    description: 'Immersive Gaming Experience: Perfect for PlayStation 5, PS4 and PC gaming titles, the Driving Force simulates the feeling of driving a real car with precision steering and pressure-sensitive pedals. Premium Control: The Driving Force feedback racing wheel provides a detailed simulation of driving a real car, with helical gearing delivering smooth, quiet steering and a hand-stitched leather cover. Customisable Pedals: These pressure-sensitive nonlinear brake pedals provide a responsive, accurate braking feel on a sturdy base - with adjustable pedal faces for finer control. 900-Degree Rotation: Lock-to-lock rotation of the Driving Force means you can turn the wheel around two and a half times, hand over hand on wide turns - just like a real F1 race car. Up Your Game: Take your racing simulation to the next level with Driving Force accessories like the Driving Force Shifter or desk and rig mounts. The plastic parts in G29 Driving Force include 52% certified post consumer recycled plastic*; certified carbon neutral. Experience the Driving Force Racing Wheel by Logitech G and take the latest racing games titles to the next level. This steering wheel is engineered to perfect your immersive racing simulation, allowing to feel every detail and bring your experience to life. Feel your tyres on every turn and type of terrain and sense when you\'re under and oversteer drifting with precision, this powerful dual-motor force feedback racing wheel realistically simulates force effects so you can respond immediately and accurately. All your controls are where you can reach them on this gaming racing wheel. The D-Pad, buttons and paddle shifters are incorporated into the racing wheel, and LED indicator lights positioned just above the centre of the wheel tell you exactly when to up- or down-shift so you maintain maximum acceleration without taking your eyes off the track. With exceptionally smooth and quiet steering with 900-degree rotation, stainless steel paddle shifters and pedals, and hand-stitched leather handles, this racing wheel provides premium gaming that feels realistic and comfortable - perfect for those marathon gaming sessions. The nonlinear pedals are pressure-sensitive, mimicking the performance of a pressure-sensitive brake system for a more responsive, accurate braking feel. The base has rubber feet, perfect for hard surfaces and a patented retractable carpet grip system help your pedals stay right where you put them. Why not maximise your racing simulation experience with the additional Driving Force Shifter from Logitech G to for added realism? Set Contains: Force wheel; Pedals; Power Supply; User documentation',
+    specifications: {
+      'Release date': '15 April 2019',
+      'Model': '941-000113',
+      'Version': 'G29 (PlayStation / PC)'
+    },
+    gaming: true,
+    stock: 10,
+    sku: '941-000113',
+    featured: false,
+    newProduct: false,
+    tags: ['logitech']
+  },
+  {
+    id: 'B013Y78YY4',
+    name: 'Logitech G920 Driving Force Racing Wheel and Floor Pedals, Real Force Feedback, Stainless Steel Paddle Shifters for Xbox Series X|S, Xbox One, PC, Mac - Black - UAE Version',
+    slug: 'logitech-g920-driving-force-racing-wheel-and-floor-pedals-real-force-feedback',
+    brand: 'LogiTech',
+    category: 'consoles',
+    subcategory: 'Controller',
+    group: 'logitech-driving-force-racing-wheel-and-floor-pedals',
+    groupName: 'Logitech Driving Force Racing Wheel and Floor Pedals',
+    options: { 'Version': 'G920 (XBOX / PC)' },
+    price: 1049,
+    salePrice: 795,
+    images: ['https://m.media-amazon.com/images/I/61OUQwoq+bL._AC_SL1500_.jpg', 'https://m.media-amazon.com/images/I/51xzBs6QjhL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/61dL6WekdDL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/615co0m8vJL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/616Hwl9IBWL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/61oYqNkuWJL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/611-zYlvAbL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/61EMZMDYB3L._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/61LGW2+qqyL._AC_SL1000_.jpg', 'https://m.media-amazon.com/images/I/41ARIpGl5jL._AC_SL1000_.jpg'],
+    shortDescription: 'Immersive Gaming Experience: Perfect for Xbox One and PC gaming titles, the Driving Force simulates the feeling of driving a real car with precision steering and pressure-sensitive pedals',
+    description: 'Immersive Gaming Experience: Perfect for Xbox One and PC gaming titles, the Driving Force simulates the feeling of driving a real car with precision steering and pressure-sensitive pedals. Premium Control: The Driving Force feedback racing wheel provides a detailed simulation of driving a real car, with helical gearing delivering smooth, quiet steering and a hand-stitched leather cover. Customisable Pedals: These pressure-sensitive nonlinear brake pedals provide a responsive, accurate braking feel on a sturdy base - with adjustable pedal faces for finer control. 900-Degree Rotation: Lock-to-lock rotation of the Driving Force means you can turn the wheel around two and a half times, hand over hand on wide turns - just like a real Ferrari F1 race car. Up Your Game: Take your racing simulation to the next level with Driving Force accessories like the Driving Force Shifter or desk and rig mounts. The plastic parts in G920 include 52% certified post consumer recycled plastic*; certified carbon neutral. Experience The Driving Force Racing Wheel By Logitech G And Take The Latest Racing Games Titles To The Next Level. This Steering Wheel Is Engineered To Perfect Your Immersive Racing Simulation, Allowing To Feel Every Detail And Bring Your Experience To Life. Feel Your Tyres On Every Turn And Type Of Terrain And Sense When You\'Re Under And Oversteer Drifting With Precision, This Powerful Dual-Motor Force Feedback Racing Wheel Realistically Simulates Force Effects So You Can Respond Immediately And Accurately. All Your Controls Are Where You Can Reach Them On This Gaming Racing Wheel. The D-Pad, Buttons And Paddle Shifters Are Incorporated Into The Racing Wheel, And Led Indicator Lights Positioned Just Above The Centre Of The Wheel Tell You Exactly When To Up- Or Down-Shift So You Maintain Maximum Acceleration Without Taking Your Eyes Off The Track. With Exceptionally Smooth And Quiet Steering With 900-Degree Rotation, Stainless Steel Paddle Shifters And Pedals, And Hand-Stitched Leather Handles, This Racing Wheel Provides Premium Gaming That Feels Realistic And Comfortable - Perfect For Those Marathon Gaming Sessions. The Nonlinear Pedals Are Pressure-Sensitive, Mimicking The Performance Of A Pressure-Sensitive Brake System For A More Responsive, Accurate Braking Feel. The Base Has Rubber Feet, Perfect For Hard Surfaces And A Patented Retractable Carpet Grip System Help Your Pedals Stay Right Where You Put Them. Why Not Maximise Your Racing Simulation Experience With The Additional Driving Force Shifter From Logitech G To For Added Realism?. Set Contains: Steering Wheel;Pedals;Power adapter ;User Manual',
+    specifications: {
+      'Release date': '19 January 2020',
+      'Model': '941-000124',
+      'Version': 'G920 (XBOX / PC)'
+    },
+    gaming: true,
+    stock: 10,
+    sku: '941-000124',
+    featured: false,
+    newProduct: false,
+    tags: ['logitech']
+  },
+  {
     id: 'B08HKCM222',
     name: 'Playstation 5 Dualsense Wireless Controller White - UAE Version',
     slug: 'playstation-5-dualsense-wireless-controller-white-uae-version',
