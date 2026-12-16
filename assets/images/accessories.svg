@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#064E4B"/><stop offset=".55" stop-color="#0F9D84"/><stop offset="1" stop-color="#F2C14E"/></linearGradient>
+    <radialGradient id="sun" cx=".7" cy=".22" r=".6"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".8"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E4057"/><stop offset="1" stop-color="#0F1A2B"/></linearGradient>
+    <linearGradient id="pocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A5272"/><stop offset="1" stop-color="#1A2A41"/></linearGradient>
+    <linearGradient id="spk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFE6E2"/></linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5CF2FF"/><stop offset="1" stop-color="#FFC043"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#sun)"/>
+  <ellipse cx="400" cy="536" rx="350" ry="34" fill="#022B2A" opacity=".5" filter="url(#soft)"/>
+  <!-- mouse pad -->
+  <path d="M74 486h652l44 56a14 14 0 0 1-11 22H41a14 14 0 0 1-11-22z" fill="#0E1B2C"/><path d="M74 486h652l44 56a14 14 0 0 1-11 22H41a14 14 0 0 1-11-22z" fill="none" stroke="url(#led)" stroke-width="4"/>
+  <!-- backpack -->
+  <g><path d="M262 108c0-40 24-62 58-62s58 22 58 62" fill="none" stroke="#0F1A2B" stroke-width="18" stroke-linecap="round"/>
+    <path d="M176 226c0-84 52-132 144-132s144 48 144 132v236a38 38 0 0 1-38 38H214a38 38 0 0 1-38-38z" fill="url(#bag)"/><path d="M176 226c0-84 52-132 144-132s144 48 144 132v236a38 38 0 0 1-38 38H214a38 38 0 0 1-38-38z" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+    <path d="M206 232c4-66 44-102 114-102s110 36 114 102" fill="none" stroke="#F2C14E" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <rect x="212" y="300" width="216" height="168" rx="26" fill="url(#pocket)"/><path d="M228 336h184" stroke="#F2C14E" stroke-width="6" stroke-linecap="round"/><rect x="384" y="334" width="13" height="34" rx="6" fill="#F2C14E"/><rect x="284" y="222" width="72" height="30" rx="9" fill="#fff" opacity=".14"/></g>
+  <!-- speaker -->
+  <g><rect x="504" y="208" width="150" height="284" rx="28" fill="url(#spk)"/><circle cx="579" cy="282" r="36" fill="#17324A"/><circle cx="579" cy="282" r="15" fill="#4E7A9A"/><circle cx="579" cy="402" r="56" fill="#17324A"/><circle cx="579" cy="402" r="40" fill="#234C6B"/><circle cx="579" cy="402" r="17" fill="#8FC3DE"/><circle cx="634" cy="230" r="5" fill="#0F9D84"/></g>
+  <!-- HDMI cable -->
+  <g><path d="M668 470c76-6 94-92 34-120-50-24-84 34-46 60 46 32 108-40 92-118" fill="none" stroke="#0F1A2B" stroke-width="13" stroke-linecap="round"/><g transform="translate(748 284) rotate(-12)"><rect x="-22" y="-64" width="44" height="62" rx="9" fill="#0F1A2B"/><path d="M-17-64v-24h34v24z" fill="#E7C66A"/><path d="M-9-76h18" stroke="#8A6D1F" stroke-width="3"/></g></g>
+  <!-- mouse -->
+  <g><ellipse cx="116" cy="506" rx="50" ry="13" fill="#000" opacity=".35"/><path d="M62 486c0-44 22-74 54-74s54 30 54 74c0 16-10 24-26 24H88c-16 0-26-8-26-24z" fill="url(#spk)"/><path d="M116 414v38" stroke="#17324A" stroke-width="4"/><rect x="110" y="424" width="12" height="24" rx="6" fill="#0F9D84"/></g>
+</svg>

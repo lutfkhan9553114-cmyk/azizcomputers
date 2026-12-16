@@ -371,49 +371,111 @@ var Pages = (function () {
      SHOP  (also powers category pages, deals, new arrivals, wishlist, search)
      ===================================================================== */
   var shopState = {
-    categories: [], brands: [], inStockOnly: false,
-    min: null, max: null, sort: 'featured', q: '', page: 1,
-    perPage: 12, deals: false, newOnly: false, saved: false
+    categories: [], subs: [], brands: [], inStockOnly: false,
+    min: null, max: null, sort: 'featured', q: '', page: 1, more: 0,
+    perPage: 24, deals: false, newOnly: false, saved: false
   };
+  /* subs: chosen subcategories as "monitors|Gaming Monitor", so two categories may use the same word.
+     page: the first page on show; more: how many further pages "Show more" has added under it */
 
   function shop() {
     A.init({ active: 'shop', meta: { title: 'Shop' } });
 
-    /* read the URL so links and refreshes keep their state */
-    var cat = A.param('category');
-    if (cat) { shopState.categories = [cat]; }
-    var br = A.param('brand');
-    if (br) { shopState.brands = [br]; }
+    /* read the URL so links, refreshes and the Back button keep their state */
+    function words(name) { return (A.param(name) || '').split(',').filter(Boolean); }
+    shopState.categories = words('category');
+    shopState.brands = words('brand');
     shopState.q = A.param('q') || '';
     shopState.deals = A.param('deals') === '1';
     shopState.newOnly = A.param('new') === '1';
     shopState.saved = A.param('saved') === '1';
+    shopState.inStockOnly = A.param('stock') === '1';
     if (A.param('sort')) { shopState.sort = A.param('sort'); }
-
-    var heading = 'All products';
-    var sub = 'Every item we stock, ready to ship across the UAE.';
-    if (shopState.saved) { heading = 'Saved items'; sub = 'Products you bookmarked on this device.'; }
-    else if (shopState.deals) { heading = 'Deals'; sub = 'Everything currently discounted.'; }
-    else if (shopState.newOnly) { heading = 'New arrivals'; sub = 'Latest stock on the shelves.'; }
-    else if (cat) { heading = C.categoryName(cat); sub = 'Browse our ' + C.categoryName(cat).toLowerCase() + ' range.'; }
-    else if (shopState.q) { heading = 'Results for “' + shopState.q + '”'; sub = ''; }
-    else if (br) { heading = br; sub = 'Everything we have from ' + br + '.'; }
-    /* a brand or category from the menus with nothing listed yet */
-    if (cat && !C.countIn(cat)) { sub = C.categoryName(cat) + ' are on their way to the shop.'; }
-    else if (heading === br && !C.all().some(function (p) { return p.brand === br; })) { sub = br + ' products are on their way to the shop.'; }
-
-    set('#shop-title', esc(heading));
-    set('#shop-sub', esc(sub));
-    UI.applyMeta({ title: heading, description: sub || storeConfig.defaultMetaDescription });
-
-    set('#shop-crumbs',
-      '<a href="index.html">Home</a><span>/</span>' +
-      '<a href="shop.html">Shop</a>' +
-      (cat ? '<span>/</span><span aria-current="page">' + esc(C.categoryName(cat)) + '</span>' : ''));
+    shopState.page = Math.max(1, parseInt(A.param('page'), 10) || 1);
+    shopState.more = Math.max(0, Math.min(40, parseInt(A.param('more'), 10) || 0));
+    words('sub').forEach(function (s) {
+      /* a link with only ?sub=Gaming Monitor finds its category itself */
+      var of = C.all().filter(function (p) {
+        return p.subcategory && p.subcategory.toLowerCase() === s.toLowerCase() &&
+          (!shopState.categories.length || shopState.categories.indexOf(p.category) !== -1);
+      })[0];
+      if (!of) { return; }
+      toggleIn(shopState.categories, of.category, true);
+      toggleIn(shopState.subs, of.category + '|' + of.subcategory, true);
+    });
 
     buildFilters();
     wireShop();
     renderShop();
+  }
+
+  /* the page's heading, breadcrumbs, title and search-engine address say what is on show */
+  function shopHead() {
+    var st = shopState, cat = st.categories.length === 1 ? st.categories[0] : '', br = st.brands.length === 1 ? st.brands[0] : '';
+    var sub = st.subs.length === 1 && cat ? st.subs[0].split('|')[1] : '';
+    var heading = 'All products', line = 'Every item we stock, ready to ship across the UAE.', q = '';
+    if (st.saved) { heading = 'Saved items'; line = 'Products you bookmarked on this device.'; q = '?saved=1'; }
+    else if (st.deals) { heading = 'Deals'; line = 'Everything currently discounted.'; q = '?deals=1'; }
+    else if (st.newOnly) { heading = 'New arrivals'; line = 'Latest stock on the shelves.'; q = '?new=1'; }
+    else if (cat) {
+      /* "700W to 999W" says nothing on its own */
+      heading = /^(up to )?\d/i.test(sub) ? C.categoryName(cat) + ' ' + sub.charAt(0).toLowerCase() + sub.slice(1) : sub || C.categoryName(cat);
+      line = sub ? C.categoryName(cat) + ' of this type, ready to ship across the UAE.' : 'Browse our ' + C.categoryWords(cat) + ' range.';
+      q = '?category=' + encodeURIComponent(cat) + (sub ? '&sub=' + encodeURIComponent(sub) : '');
+      if (!C.countIn(cat)) { line = C.categoryName(cat) + ' are on their way to the shop.'; }
+    }
+    else if (st.q) { heading = 'Results for “' + st.q + '”'; line = ''; }
+    else if (br) {
+      heading = br; line = 'Everything we have from ' + br + '.'; q = '?brand=' + encodeURIComponent(br);
+      /* a brand from the menus with nothing listed yet */
+      if (!C.all().some(function (p) { return p.brand === br; })) { line = br + ' products are on their way to the shop.'; }
+    }
+    if ($('#shop-title').textContent !== heading || $('#shop-sub').textContent !== line) {
+      set('#shop-title', esc(heading));
+      set('#shop-sub', esc(line));
+      UI.applyMeta({ title: heading, description: line || storeConfig.defaultMetaDescription, canonicalQuery: q });
+      set('#shop-crumbs',
+        '<a href="index.html">Home</a><span>/</span>' +
+        '<a href="shop.html">Shop</a>' +
+        (cat && sub ? '<span>/</span><a href="shop.html?category=' + encodeURIComponent(cat) + '">' + esc(C.categoryName(cat)) + '</a>' : '') +
+        (cat ? '<span>/</span><span aria-current="page">' + esc(sub || C.categoryName(cat)) + '</span>' : ''));
+    }
+  }
+
+  /* what is chosen goes into the address, so a refresh, the Back button or a shared link shows the same list */
+  function shopAddress() {
+    var st = shopState, q = [];
+    function add(k, v) { if (v) { q.push(k + '=' + encodeURIComponent(v).replace(/%2C/g, ',')); } }
+    add('category', st.categories.join(','));
+    add('sub', st.subs.map(function (s) { return s.split('|')[1]; }).join(','));
+    add('brand', st.brands.join(','));
+    add('q', st.q);
+    add('deals', st.deals && '1'); add('new', st.newOnly && '1'); add('saved', st.saved && '1'); add('stock', st.inStockOnly && '1');
+    add('sort', st.sort !== 'featured' && st.sort);
+    add('page', st.page > 1 && st.page); add('more', st.more);
+    try { history.replaceState(history.state, '', location.pathname + (q.length ? '?' + q.join('&') : '') + location.hash); } catch (e) { /* opened as a file */ }
+  }
+
+  /* one category on show: its subcategories as a row of buttons above the products */
+  function shopTypes() {
+    var host = $('#shop-types');
+    if (!host) { return; }
+    var cat = shopState.categories.length === 1 ? shopState.categories[0] : '';
+    var subs = cat ? C.subsOf(cat) : [];
+    host.hidden = subs.length < 2;
+    if (host.hidden) { host.innerHTML = ''; return; }
+    function b(value, name, n) {
+      var on = value ? shopState.subs.indexOf(value) !== -1 : !shopState.subs.length;
+      return '<button type="button" data-type="' + esc(value) + '" aria-pressed="' + on + '">' + esc(name) + ' <span>' + n + '</span></button>';
+    }
+    var at = host.contains(document.activeElement) ? document.activeElement.getAttribute('data-type') : null, left = host.scrollLeft;
+    host.setAttribute('aria-label', 'Types of ' + C.categoryWords(cat));
+    host.innerHTML = b('', 'All ' + C.categoryWords(cat), C.countIn(cat)) +
+      subs.map(function (x) { return b(cat + '|' + x.s, x.s, x.n); }).join('');
+    host.scrollLeft = left;
+    if (at !== null) {
+      Array.prototype.forEach.call(host.children, function (x) { if (x.getAttribute('data-type') === at) { x.focus({ preventScroll: true }); } });
+    }
   }
 
   function buildFilters() {
@@ -431,14 +493,18 @@ var Pages = (function () {
     function chip(kind, value, name, n, ico, style) {
       return '<label class="filter-opt' + (n ? '' : ' is-empty') + '"' + (style ? ' style="' + style + '"' : '') + '>' +
         '<input type="checkbox" data-filter="' + kind + '" value="' + esc(value) + '"' +
-        ((kind === 'category' ? shopState.categories : shopState.brands).indexOf(value) !== -1 ? ' checked' : '') + '>' +
+        ((kind === 'category' ? shopState.categories : kind === 'sub' ? shopState.subs : shopState.brands).indexOf(value) !== -1 ? ' checked' : '') + '>' +
         '<span class="fo-ico" aria-hidden="true">' + ico + '</span>' +
         '<span class="fo-name">' + esc(name) + '</span>' + (n ? '<span class="n">' + n + '</span>' : '') + '</label>';
     }
 
     var catList = categories.map(function (c, i) {
-      var t = tones[i % tones.length];
-      return chip('category', c.slug, c.name, C.countIn(c.slug), icons[c.icon] || icons.box, '--c:' + t[0] + ';--cl:' + t[1]);
+      var t = tones[i % tones.length], tone = '--c:' + t[0] + ';--cl:' + t[1], subs = C.subsOf(c.slug);
+      return chip('category', c.slug, c.name, C.countIn(c.slug), icons[c.icon] || icons.box, tone) +
+        /* its subcategories open under it when it is ticked */
+        (subs.length > 1 ? '<div class="filter-subs" role="group" aria-label="Types of ' + esc(C.categoryWords(c.slug)) + '" data-subs="' + esc(c.slug) + '"' +
+          (shopState.categories.indexOf(c.slug) === -1 ? ' hidden' : '') + '>' +
+          subs.map(function (x) { return chip('sub', c.slug + '|' + x.s, x.s, x.n, '', tone); }).join('') + '</div>' : '');
     }).join('');
 
     var brandList = C.brandList().map(function (x) {
@@ -475,6 +541,15 @@ var Pages = (function () {
         toggleSwitch('stock-only', 'In stock only', shopState.inStockOnly) +
         toggleSwitch('deals-only', 'On offer only', shopState.deals) +
       '</div>';
+    showTicked();
+  }
+
+  /* the list of categories scrolls: bring the ticked one, and the types under it, into view */
+  function showTicked() {
+    var on = document.querySelector('#filter-body input[data-filter="category"]:checked');
+    if (!on) { return; }
+    var row = on.closest('.filter-opt'), list = row.parentNode;
+    list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - 4;
   }
 
   /* "2 on" next to the Filters heading */
@@ -501,6 +576,10 @@ var Pages = (function () {
       var input = e.target;
       if (input.getAttribute('data-filter') === 'category') {
         toggleIn(shopState.categories, input.value, input.checked);
+        if (!input.checked) { dropSubs(input.value); }
+        syncSubs();
+      } else if (input.getAttribute('data-filter') === 'sub') {
+        toggleIn(shopState.subs, input.value, input.checked);
       } else if (input.getAttribute('data-filter') === 'brand') {
         toggleIn(shopState.brands, input.value, input.checked);
       } else if (input.id === 'stock-only') {
@@ -508,7 +587,7 @@ var Pages = (function () {
       } else if (input.id === 'deals-only') {
         shopState.deals = input.checked;
       }
-      shopState.page = 1;
+      shopState.page = 1; shopState.more = 0;
       renderShop();
     });
 
@@ -518,7 +597,7 @@ var Pages = (function () {
       var max = parseInt($('#price-max').value, 10);
       shopState.min = isNaN(min) ? null : min;
       shopState.max = isNaN(max) ? null : max;
-      shopState.page = 1;
+      shopState.page = 1; shopState.more = 0;
       renderShop();
       if (window.innerWidth <= 1024) { closeFilters(); }
     });
@@ -526,11 +605,25 @@ var Pages = (function () {
     $('#sort-select').value = shopState.sort;
     $('#sort-select').addEventListener('change', function (e) {
       shopState.sort = e.target.value;
-      shopState.page = 1;
+      shopState.page = 1; shopState.more = 0;
       renderShop();
     });
 
     $('#clear-filters').addEventListener('click', clearAll);
+
+    var types = $('#shop-types');
+    if (types) {
+      types.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-type]');
+        if (!b) { return; }
+        var v = b.getAttribute('data-type');
+        /* one type at a time here; several together can be ticked in the filters */
+        shopState.subs = v && !(shopState.subs.length === 1 && shopState.subs[0] === v) ? [v] : [];
+        shopState.page = 1; shopState.more = 0;
+        syncSubs();
+        renderShop();
+      });
+    }
 
     var toggle = $('#filter-toggle');
     if (toggle) {
@@ -548,6 +641,17 @@ var Pages = (function () {
     UI.showScrim(false);
   }
 
+  /* a category that is no longer chosen takes its subcategories with it */
+  function dropSubs(cat) { shopState.subs = shopState.subs.filter(function (s) { return s.split('|')[0] !== cat; }); }
+
+  /* the ticks under each category follow what is chosen */
+  function syncSubs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.filter-subs'), function (box) {
+      box.hidden = shopState.categories.indexOf(box.getAttribute('data-subs')) === -1;
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function (x) { x.checked = shopState.subs.indexOf(x.value) !== -1; });
+    });
+  }
+
   function toggleIn(arr, value, on) {
     var i = arr.indexOf(value);
     if (on && i === -1) { arr.push(value); }
@@ -556,6 +660,7 @@ var Pages = (function () {
 
   function clearAll() {
     shopState.categories = [];
+    shopState.subs = [];
     shopState.brands = [];
     shopState.inStockOnly = false;
     shopState.deals = false;
@@ -564,7 +669,7 @@ var Pages = (function () {
     shopState.min = null;
     shopState.max = null;
     shopState.q = '';
-    shopState.page = 1;
+    shopState.page = 1; shopState.more = 0;
     buildFilters();
     renderShop();
   }
@@ -580,6 +685,13 @@ var Pages = (function () {
     if (shopState.deals) { list = list.filter(function (p) { return C.discountPct(p) > 0; }); }
     if (shopState.categories.length) {
       list = list.filter(function (p) { return shopState.categories.indexOf(p.category) !== -1; });
+    }
+    if (shopState.subs.length) {
+      /* a category with no subcategory ticked keeps all its products */
+      var narrowed = shopState.subs.map(function (s) { return s.split('|')[0]; });
+      list = list.filter(function (p) {
+        return narrowed.indexOf(p.category) === -1 || shopState.subs.indexOf(p.category + '|' + p.subcategory) !== -1;
+      });
     }
     if (shopState.brands.length) {
       list = list.filter(function (p) { return shopState.brands.indexOf(p.brand) !== -1; });
@@ -604,20 +716,26 @@ var Pages = (function () {
     return list;
   }
 
-  function renderShop() {
+  /* adding: "Show more" was pressed and this many products come on top of those already drawn */
+  function renderShop(adding) {
     var list = filtered();
     var pages = Math.max(1, Math.ceil(list.length / shopState.perPage));
     if (shopState.page > pages) { shopState.page = pages; }
+    shopState.more = Math.min(shopState.more, pages - shopState.page);
     var start = (shopState.page - 1) * shopState.perPage;
-    var pageItems = list.slice(start, start + shopState.perPage);
+    var end = Math.min(start + shopState.perPage * (1 + shopState.more), list.length);
+    var pageItems = list.slice(start, end);
 
+    shopHead();
+    shopAddress();
+    shopTypes();
     set('#result-count', list.length === 1 ? '1 product' :
-      list.length + ' products' + (list.length > shopState.perPage ?
-        ' · showing ' + (start + 1) + '–' + Math.min(start + shopState.perPage, list.length) : ''));
+      list.length + ' products' + (pageItems.length < list.length ? ' · showing ' + (start + 1) + '–' + end : ''));
 
     /* active filter chips */
     var chips = [];
     shopState.categories.forEach(function (c) { chips.push({ t: C.categoryName(c), k: 'category', v: c }); });
+    shopState.subs.forEach(function (x) { chips.push({ t: x.split('|')[1], k: 'sub', v: x }); });
     shopState.brands.forEach(function (b) { chips.push({ t: b, k: 'brand', v: b }); });
     if (shopState.inStockOnly) { chips.push({ t: 'In stock', k: 'stock' }); }
     if (shopState.deals) { chips.push({ t: 'On offer', k: 'deals' }); }
@@ -644,7 +762,8 @@ var Pages = (function () {
         var k = btn.getAttribute('data-clear');
         var v = btn.getAttribute('data-val');
         if (k === 'all') { clearAll(); return; }
-        if (k === 'category') { toggleIn(shopState.categories, v, false); }
+        if (k === 'category') { toggleIn(shopState.categories, v, false); dropSubs(v); }
+        if (k === 'sub') { toggleIn(shopState.subs, v, false); }
         if (k === 'brand') { toggleIn(shopState.brands, v, false); }
         if (k === 'stock') { shopState.inStockOnly = false; }
         if (k === 'deals') { shopState.deals = false; }
@@ -652,7 +771,7 @@ var Pages = (function () {
         if (k === 'saved') { shopState.saved = false; }
         if (k === 'q') { shopState.q = ''; }
         if (k === 'price') { shopState.min = null; shopState.max = null; }
-        shopState.page = 1;
+        shopState.page = 1; shopState.more = 0;
         buildFilters();
         renderShop();
       });
@@ -677,37 +796,59 @@ var Pages = (function () {
         '<a class="btn btn-whatsapp btn-sm" href="' + A.WhatsApp.enquiry(soon || shopState.q || 'a product') + '" target="_blank" rel="noopener">' + icons.whatsapp + ' Ask on WhatsApp</a>' +
         '</div></div>');
       var ec = $('#empty-clear');
-      if (ec) { ec.addEventListener('click', function () {
-        clearAll();
-        if (soon) { set('#shop-title', 'All products'); set('#shop-sub', 'Every item we stock, ready to ship across the UAE.'); }
-      }); }
+      if (ec) { ec.addEventListener('click', clearAll); }
+    } else if (adding && $('#shop-grid').children.length) {
+      /* "Show more": the new products join the ones already there */
+      $('#shop-grid').insertAdjacentHTML('beforeend', list.slice(end - Math.min(adding, end - start), end).map(A.productCard).join(''));
     } else {
       var cards = pageItems.map(A.productCard);
       /* an ad row across the grid after the second row of cards */
-      var gridAd = shopGridAd(pageItems);
+      var gridAd = shopGridAd(pageItems.slice(0, shopState.perPage));
       if (gridAd && cards.length > 8) { cards.splice(8, 0, gridAd); }
       set('#shop-grid', cards.join(''));
     }
 
-    /* pagination */
+    /* "Show 24 more", with how far along the list is */
+    var rest = list.length - end, more = $('#shop-more');
+    if (more) {
+      more.hidden = pages <= 1;
+      more.innerHTML = pages <= 1 ? '' :
+        '<p>' + (shopState.page > 1 ? 'Products ' + (start + 1) + ' to ' + end + ' of ' : 'You have seen ' + end + ' of ') + list.length + '</p>' +
+        '<span class="shop-more-bar" aria-hidden="true"><i style="width:' + (100 * end / list.length).toFixed(1) + '%"></i></span>' +
+        (rest ? '<button class="btn btn-outline" type="button" id="shop-more-btn">Show ' + Math.min(shopState.perPage, rest) + ' more</button>' : '');
+      var mb = $('#shop-more-btn');
+      if (mb) {
+        mb.addEventListener('click', function () {
+          var had = $('#shop-grid').children.length;
+          shopState.more++;
+          renderShop(Math.min(shopState.perPage, rest));
+          /* carry on from the first new product with the keyboard */
+          var next = $('#shop-grid').children[had], a = next && next.querySelector('h3 a');
+          if (a) { a.focus({ preventScroll: true }); }
+        });
+      }
+    }
+
+    /* page numbers */
     if (pages <= 1) {
       set('#pagination', '');
     } else {
+      var last = shopState.page + shopState.more;   /* with "Show more", several pages are on show */
       var html = '<button type="button" data-page="' + (shopState.page - 1) + '"' +
         (shopState.page === 1 ? ' disabled' : '') + ' aria-label="Previous page">‹</button>';
       /* first, last and the pages around the current one, with "…" between,
          so 24 pages don't fill four rows on a phone */
-      var cur = shopState.page, prev = 0;
+      var cur = last, prev = 0;
       for (var i = 1; i <= pages; i++) {
         var near = Math.abs(i - cur) <= 1 || (cur <= 3 && i <= 5) || (cur >= pages - 2 && i >= pages - 4);
         if (!(i === 1 || i === pages || near)) { continue; }
         if (i - prev > 1) { html += '<span class="pg-gap" aria-hidden="true">…</span>'; }
-        html += '<button type="button" data-page="' + i + '"' +
-          (i === cur ? ' aria-current="true"' : '') + '>' + i + '</button>';
+        html += '<button type="button" data-page="' + i + '" aria-label="Page ' + i + '"' +
+          (i === cur ? ' aria-current="true"' : i >= shopState.page && i < cur ? ' class="is-shown"' : '') + '>' + i + '</button>';
         prev = i;
       }
-      html += '<button type="button" data-page="' + (shopState.page + 1) + '"' +
-        (shopState.page === pages ? ' disabled' : '') + ' aria-label="Next page">›</button>';
+      html += '<button type="button" data-page="' + (last + 1) + '"' +
+        (last === pages ? ' disabled' : '') + ' aria-label="Next page">›</button>';
       set('#pagination', html);
 
       var pg = $('#pagination');
@@ -717,8 +858,9 @@ var Pages = (function () {
           var b = e.target.closest('[data-page]');
           if (!b || b.disabled) { return; }
           shopState.page = parseInt(b.getAttribute('data-page'), 10);
+          shopState.more = 0;
           renderShop();
-          window.scrollTo({ top: $('#shop-grid').offsetTop - 120, behavior: 'smooth' });
+          window.scrollTo({ top: $('#shop-grid').getBoundingClientRect().top + window.pageYOffset - 120, behavior: 'smooth' });
         });
       }
     }
@@ -734,7 +876,7 @@ var Pages = (function () {
     var themes = cfg.themes && cfg.themes.length ? cfg.themes : ['violet'];
     var theme = themes[(shopState.page - 1) % themes.length];
     var ids = onPage.map(function (p) { return p.id; });
-    var catName = cat ? C.categoryName(cat).toLowerCase() : '';
+    var catName = cat ? C.categoryWords(cat) : '';
     var strip = cat ? A.Promo.strip({
       type: 'deals', theme: theme, kicker: 'PRICE DROPS · ' + C.categoryName(cat),
       title: 'Up to *{maxOff}% off* ' + catName, cta: 'All {deals} ' + catName + ' deals',
@@ -830,6 +972,7 @@ var Pages = (function () {
       '<a href="index.html">Home</a><span>/</span>' +
       '<a href="shop.html">Shop</a><span>/</span>' +
       '<a href="shop.html?category=' + encodeURIComponent(p.category) + '">' + esc(C.categoryName(p.category)) + '</a>' +
+      (p.subcategory ? '<span>/</span><a href="' + esc(C.subHref(p.category, p.subcategory)) + '">' + esc(p.subcategory) + '</a>' : '') +
       '<span>/</span><span aria-current="page">' + esc(C.family(p).length > 1 ? p.groupName : name) + '</span>');
   }
 
@@ -1076,7 +1219,7 @@ var Pages = (function () {
       var shownIds = [p.id].concat(C.related(p, 4).map(function (r) { return r.id; }));
       var strip = A.Promo.strip({
         type: 'deals', theme: (storeConfig.productPageAd || {}).theme || 'violet',
-        kicker: 'MORE DEALS · ' + catName, title: 'Up to *{maxOff}% off* ' + catName.toLowerCase(),
+        kicker: 'MORE DEALS · ' + catName, title: 'Up to *{maxOff}% off* ' + C.categoryWords(p.category),
         cta: 'See all {deals} deals', points: (storeConfig.productPageAd || {}).points,
         href: 'shop.html?category=' + encodeURIComponent(p.category) + '&deals=1',
         products: { category: p.category, only: 'deals', sort: 'discount' }

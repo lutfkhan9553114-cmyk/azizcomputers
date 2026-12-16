@@ -158,10 +158,11 @@ var Gaming = (function () {
     }
 
     /* the filters, kept in the address so a link or a refresh shows the same list */
+    var MORE = 24;   /* products shown at first, and added by "Show more" */
     var state = {
       type: counts[A.param('type')] ? A.param('type') : '',
       chip: A.param('chip') || '', brand: A.param('brand') || '',
-      sort: A.param('sort') || 'featured', fits: false, shown: 12
+      sort: A.param('sort') || 'featured', fits: false, shown: MORE
     };
 
     /* ---------------------------------------------------- the light rack */
@@ -231,7 +232,7 @@ var Gaming = (function () {
       $('#gx-pick').addEventListener('click', function (e) {
         var b = e.target.closest('[data-see]');
         if (!b) { return; }
-        state.type = now.type; state.chip = now.pick.tube.name; state.brand = ''; state.fits = false; state.shown = 12;
+        state.type = now.type; state.chip = now.pick.tube.name; state.brand = ''; state.fits = false; state.shown = MORE;
         drawGear();
         var head = $('#gx-gear-title');
         head.focus({ preventScroll: true });
@@ -408,7 +409,7 @@ var Gaming = (function () {
           '" target="_blank" rel="noopener">' + icons.whatsapp + ' Ask on WhatsApp</a></div>';
       var more = $('#gx-more');
       more.hidden = !left;
-      more.textContent = 'Show ' + Math.min(12, left) + ' more';
+      more.textContent = 'Show ' + Math.min(MORE, left) + ' more';
 
       var q = ['type', 'chip', 'brand'].filter(function (k) { return state[k]; }).map(function (k) { return k + '=' + encodeURIComponent(state[k]); });
       if (state.sort !== 'featured') { q.push('sort=' + state.sort); }
@@ -419,23 +420,23 @@ var Gaming = (function () {
       $('#gx-types').addEventListener('click', function (e) {
         var b = e.target.closest('[data-type]');
         if (!b) { return; }
-        state.type = b.getAttribute('data-type'); state.shown = 12;
+        state.type = b.getAttribute('data-type'); state.shown = MORE;
         drawGear();
         $('[aria-pressed="true"]', this).focus({ preventScroll: true });
       });
       [['#gx-chip', 'chip'], ['#gx-brand', 'brand'], ['#gx-sort', 'sort']].forEach(function (s) {
-        $(s[0]).addEventListener('change', function () { state[s[1]] = this.value; state.shown = 12; drawGear(); });
+        $(s[0]).addEventListener('change', function () { state[s[1]] = this.value; state.shown = MORE; drawGear(); });
       });
-      $('#gx-fits input').addEventListener('change', function () { state.fits = this.checked; state.shown = 12; drawGear(); });
+      $('#gx-fits input').addEventListener('change', function () { state.fits = this.checked; state.shown = MORE; drawGear(); });
       $('#gx-count').addEventListener('click', function (e) {
         if (e.target.id !== 'gx-clear') { return; }
-        state.chip = state.brand = ''; state.fits = false; state.shown = 12;
+        state.chip = state.brand = ''; state.fits = false; state.shown = MORE;
         drawGear();
         $('#gx-gear-title').focus({ preventScroll: true });
       });
       $('#gx-more').addEventListener('click', function () {
         var had = state.shown;
-        state.shown += 12;
+        state.shown += MORE;
         drawGear();
         /* carry on from the first new product with the keyboard */
         var next = $('#gx-grid').children[had];

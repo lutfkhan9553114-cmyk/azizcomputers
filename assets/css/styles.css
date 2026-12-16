@@ -365,33 +365,34 @@ p{margin:0;}
 .mega-all:hover{border-color:rgba(var(--glow),.6);box-shadow:0 12px 24px -14px rgba(var(--glow),.9);}
 .mega-all:hover svg{transform:translateX(3px);}
 
-/* up to three columns; short groups share one, so the menu never gets taller than the screen */
-.mega-groups{columns:3 190px;column-gap:14px;margin-bottom:-16px;}
-.mega-group{break-inside:avoid;padding-bottom:16px;}
+/* three columns of about the same height (app.js decides which groups share one),
+   so the menu stays shorter than the screen */
+.mega-groups{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:start;}
+.mega-col{display:grid;gap:12px;min-width:0;}
 .mega-group h3{display:flex;align-items:center;gap:10px;margin:0 0 8px 6px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
 .mega-group h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
-.mega-group ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
+.mega-group ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;}
 .mega-item{
-  position:relative;display:flex;align-items:center;gap:12px;
-  padding:9px 10px;border-radius:14px;border:1px solid transparent;color:var(--ink);
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:5px 8px;border-radius:12px;border:1px solid transparent;color:var(--ink);
   transition:background-color .25s ease,border-color .25s ease;
 }
 .mega-item::before{
-  content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:3px;border-radius:3px;
+  content:"";position:absolute;left:-1px;top:11px;bottom:11px;width:3px;border-radius:3px;
   background:rgb(var(--tc));transform:scaleY(0);transition:transform .3s var(--ease);
 }
 .mega-ico{
-  flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;
+  flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:#fff;
   background:linear-gradient(135deg,rgba(var(--tc),1),rgba(var(--tc),.6));
   box-shadow:0 10px 20px -12px rgba(var(--tc),.95),inset 0 1px 0 rgba(255,255,255,.3);
   transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;
 }
-.mega-ico svg{width:21px;height:21px;}
+.mega-ico svg{width:18px;height:18px;}
 .mega-txt{flex:1;min-width:0;display:grid;gap:1px;}
-.mega-txt b{font-size:14.5px;font-weight:700;line-height:1.25;}
-.mega-txt small{font-size:12px;color:var(--ink-3);}
+.mega-txt b{font-size:14px;font-weight:700;line-height:1.25;white-space:nowrap;}
+.mega-txt small{font-size:11.5px;color:var(--ink-3);}
 .mega-go{
-  flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  position:absolute;right:8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
   color:rgb(var(--tc));background:rgba(var(--tc),.13);
   opacity:0;transform:translateX(-8px);transition:opacity .25s ease,transform .3s var(--ease);
 }
@@ -435,6 +436,9 @@ p{margin:0;}
 .mega-brand.has-logo span, .mega-brand:not(.has-logo) img, .mega-brand .logo-d{display:none;}
 [data-theme="dark"] .mega-brand .logo-l{display:none;}
 [data-theme="dark"] .mega-brand.has-logo .logo-d{display:block;}
+/* a logo that is only a symbol keeps the name next to it (config.js -> brandLogosWithName) */
+.mega-brand.has-logo.has-name{gap:7px;}
+.mega-brand.has-logo.has-name span{display:inline;}
 .mega-brand--all{color:var(--ink);border-style:dashed;border-color:rgba(var(--glow),.6);}
 .mega-brand:hover{transform:translateY(-3px);border-color:rgba(var(--glow),.55);box-shadow:0 12px 22px -14px rgba(var(--glow),.85);}
 
@@ -469,6 +473,16 @@ p{margin:0;}
 }
 .mega-hero-go svg{width:17px;height:17px;}
 .mega-hero:hover .mega-hero-go{transform:translateX(3px) scale(1.08);}
+
+/* the subcategories of the category on show */
+.mega-subs{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.mega-subs a{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(var(--tc),.35);background:rgba(var(--tc),.08);
+  font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;transition:background-color .2s ease,border-color .2s ease;
+}
+.mega-subs a:hover{background:rgba(var(--tc),.2);border-color:rgba(var(--tc),.8);}
+.mega-subs small{font-size:11px;font-weight:700;color:var(--ink-3);}
 
 .mega-picks-t{margin:14px 2px 8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);}
 .mega-picks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
@@ -524,7 +538,7 @@ p{margin:0;}
 
 /* short laptop screens: keep the categories, preview and quick links; the
    brands row and the help card go (WhatsApp is in the nav bar anyway) */
-@media (max-height:880px){
+@media (max-height:980px){
   .mega-foot, .mega-help{display:none;}
   .mega-main{gap:16px;padding-block:22px 20px;}
 }
@@ -913,6 +927,7 @@ p{margin:0;}
    09  SHOP PAGE
    ========================================================================== */
 .shop-layout{display:grid;grid-template-columns:262px minmax(0,1fr);gap:30px;align-items:start;padding-block:10px 60px;}
+.shop-layout > *{min-width:0;}   /* the row of types scrolls inside the page instead of widening it */
 
 .filters{
   position:sticky;top:calc(var(--header-h) + 12px);
@@ -947,11 +962,44 @@ p{margin:0;}
 }
 .filter-toggle{display:none;}
 
+/* the types (subcategories) of the category on show: one row, it scrolls sideways on a phone */
+.shop-types{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.shop-types[hidden]{display:none;}
+.shop-types button{
+  display:inline-flex;align-items:center;gap:8px;flex:none;min-height:40px;padding:8px 9px 8px 15px;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--surface);
+  font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;
+  transition:border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+.shop-types button span{
+  min-width:26px;padding:2px 8px;border-radius:999px;text-align:center;
+  font-size:11.5px;font-weight:700;color:var(--ink-3);background:var(--surface-2);
+}
+.shop-types button:hover{border-color:var(--gold-deep);}
+.shop-types button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--canvas);}
+.shop-types button[aria-pressed="true"] span{background:var(--canvas);color:var(--ink);}
+@media (max-width:720px){
+  .shop-types{
+    flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;scroll-padding-inline:16px;
+  }
+  .shop-types::-webkit-scrollbar{display:none;}
+}
+
 .active-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.active-filters:empty{display:none;}
 .active-filters .chip{cursor:pointer;background:var(--surface-2);}
 .active-filters .chip:hover{border-color:var(--ink);}
 
-.pagination{display:flex;justify-content:center;gap:6px;margin-top:38px;flex-wrap:wrap;}
+/* "Show 24 more" under the products, then the page numbers */
+.shop-more{display:grid;justify-items:center;gap:12px;margin-top:38px;text-align:center;}
+.shop-more[hidden]{display:none;}
+.shop-more p{font-size:13.5px;color:var(--ink-3);}
+.shop-more-bar{display:block;width:min(240px,70vw);height:4px;border-radius:999px;background:var(--line);overflow:hidden;}
+.shop-more-bar i{display:block;height:100%;border-radius:inherit;background:var(--grad);transition:width .4s var(--ease);}
+.shop-more .btn{min-width:200px;justify-content:center;margin-top:6px;}
+
+.pagination{display:flex;justify-content:center;gap:6px;margin-top:22px;flex-wrap:wrap;}
 .pagination button{
   min-width:38px;height:38px;padding:0 10px;
   border:1px solid var(--line);border-radius:var(--radius);
@@ -959,6 +1007,7 @@ p{margin:0;}
 }
 .pagination button:hover:not(:disabled){border-color:var(--ink);}
 .pagination button[aria-current="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+.pagination button.is-shown{border-color:var(--ink);}
 .pagination button:disabled{opacity:.4;cursor:not-allowed;}
 .pagination .pg-gap{display:grid;place-items:center;min-width:22px;color:var(--ink-3);font-weight:600;}
 
@@ -2378,6 +2427,7 @@ main > .section:nth-of-type(even){
   opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .25s var(--ease);
 }
 .brand-pill:hover .brand-pill-n{opacity:1;transform:none;}
+.brand-pill.has-name{gap:10px;}
 @media (max-width:620px){
   .brand-band{padding-block:34px 40px;}
   .brand-pill{height:64px;min-width:120px;padding:0 18px;margin-right:12px;border-radius:15px;}
@@ -2385,6 +2435,10 @@ main > .section:nth-of-type(even){
   .brand-band.is-all .brand-pill{height:58px;padding:0 12px;}
   .brand-band.is-all .brand-pill img{max-width:100%;}
   .brand-band.is-all .brand-pill-text{font-size:14.5px;}
+  /* three in a row on a phone: the name goes under the symbol */
+  .brand-band.is-all .brand-pill.has-name{flex-direction:column;gap:4px;}
+  .brand-band.is-all .brand-pill.has-name img{width:auto!important;height:24px!important;}
+  .brand-band.is-all .brand-pill.has-name .brand-pill-text{font-size:12px;line-height:1;}
 }
 
 /* ---- ads on the other pages --------------------------------------------- */
@@ -3126,6 +3180,12 @@ main > .section:nth-of-type(even){
 .filters .fo-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .filters .filter-opt .n{flex:none;margin-left:auto;min-width:24px;padding:2px 7px;border-radius:999px;text-align:center;
   font-size:11px;font-weight:700;color:var(--ink-3);background:rgba(var(--k),.12);}
+/* the types under a ticked category */
+.filters .filter-subs{display:grid;gap:5px;margin:-1px 0 4px 18px;padding-left:11px;border-left:2px solid rgba(var(--fo-edge),.3);}
+.filters .filter-subs[hidden]{display:none;}
+.filters .filter-subs .filter-opt{padding:5px 6px 5px 5px;gap:8px;font-size:12.5px;}
+.filters .filter-subs .fo-ico{width:20px;height:20px;border:1.5px solid rgba(var(--k),.5);background:transparent;}
+.filters .filter-subs .fo-name{white-space:normal;line-height:1.25;}
 .filters .filter-opt.is-empty:not(:has(input:checked)){opacity:.72;}
 .filters .filter-opt:hover{border-color:rgba(var(--k),.6);box-shadow:0 0 0 3px rgba(var(--k),.1),0 6px 18px -8px rgba(var(--k),.75);}
 /* chosen: the chip glows, its circle fills, and a tick appears */

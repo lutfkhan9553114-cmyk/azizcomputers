@@ -521,6 +521,8 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=500&q=70' },
   { slug: 'power-supplies', name: 'Power Supplies',   group: 'Components',  icon: 'power',    featured: false,
     image: 'https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=500&q=70' },
+  { slug: 'cooling-systems', name: 'Cooling Systems', group: 'Components',  icon: 'fan',      featured: true,
+    image: 'assets/images/cooling-systems.svg' },
   { slug: 'cases',          name: 'PC Cases',         group: 'Components',  icon: 'case',     featured: false,
     image: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=500&q=70' },
   { slug: 'gaming-pc',      name: 'Gaming Setups',     group: 'Systems',     icon: 'cpu',      featured: true,
@@ -537,8 +539,12 @@ const categories = [
     image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=70' },
   { slug: 'mice',           name: 'Mice',             group: 'Peripherals', icon: 'mouse',    featured: false,
     image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=500&q=70' },
+  { slug: 'headsets',       name: 'Headsets',         group: 'Peripherals', icon: 'headset',  featured: true,
+    image: 'assets/images/headsets.svg' },
   { slug: 'printers',       name: 'Printers',         group: 'Peripherals', icon: 'printer',  featured: true,  showEmpty: true,
     image: 'assets/images/printers.svg' },
+  { slug: 'accessories',    name: 'Accessories',      group: 'Peripherals', icon: 'bag',      featured: true,
+    image: 'assets/images/accessories.svg' },
   { slug: 'towers',        name: 'Desktop Towers',    group: 'Systems',    icon: 'case',     featured: false,
     image: 'https://images.unsplash.com/photo-1755182528946-1dad8a79f44d?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
   { slug: 'mobile-workstation', name: 'Mobile Workstation', group: 'Systems', icon: 'laptop',  featured: false,
@@ -562,7 +568,12 @@ const brands = [
   'Attack Shark', 'Rapoo',
   'InnoView', 'KEFEYA', 'Z Z-Edge', 'GeeekPi', 'UPERFECT', 'LG', 'Blackview', 'BenQ',
   'ARZOPA', 'DAHUA', 'JSAUX', 'Aesno', 'MT-VIKI', 'CRUA', 'MAGICRAVEN', 'Great voell', 'KTC',
-  'Teamgee', 'KOORUI', 'cocopar', 'Yodoit', 'XUNDEFINED', 'ViewSonic', 'eufy Security'
+  'Teamgee', 'KOORUI', 'cocopar', 'Yodoit', 'XUNDEFINED', 'ViewSonic', 'eufy Security',
+  'Thrustmaster', 'PXN', 'K Gaming', 'Kisonli', 'Mowsil', 'Intel', 'AMD', 'Crucial', 'Kingston',
+  'Transcend', 'TeamGroup', 'TIMETEC', 'ADATA', 'Lexar', 'Apacer', 'GSkill', 'Synology', 'HIKSEMI',
+  'Toshiba', 'XPG', 'GameMax', 'EVGA', 'NZXT', 'Thermaltake', 'Fractal', 'FSP', 'AZTECH',
+  'Cooler Master', 'DeepCool', 'Lian Li', 'be quiet!', 'Silverstone', 'Xigmatek', 'Zalman',
+  'Raidmax', 'Tryx', 'Noctua', 'Cougar', 'AeroCool'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -642,7 +653,15 @@ const brandLogos = {
   'Yodoit': 'assets/images/brands/yodoit.svg',
   'XUNDEFINED': 'assets/images/brands/xundefined.svg',
   'ViewSonic': 'assets/images/brands/viewsonic.svg',
-  'eufy Security': 'assets/images/brands/eufy.svg'
+  'eufy Security': 'assets/images/brands/eufy.svg',
+  'Intel': 'assets/images/brands/intel.svg',
+  'AMD': 'assets/images/brands/amd.svg',
+  'Kingston': 'assets/images/brands/kingston.svg',
+  'Synology': 'assets/images/brands/synology.svg',
+  'Toshiba': 'assets/images/brands/toshiba.svg',
+  'NZXT': 'assets/images/brands/nzxt.svg',
+  'Cooler Master': 'assets/images/brands/coolermaster.svg',
+  'DeepCool': 'assets/images/brands/deepcool.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -705,5 +724,15 @@ const brandLogosDark = {
   'Yodoit': 'assets/images/brands/yodoit-dark.svg',
   'XUNDEFINED': 'assets/images/brands/xundefined-dark.svg',
   'ViewSonic': 'assets/images/brands/viewsonic-dark.svg',
-  'eufy Security': 'assets/images/brands/eufy-dark.svg'
+  'eufy Security': 'assets/images/brands/eufy-dark.svg',
+  'Intel': 'assets/images/brands/intel-dark.svg',
+  'AMD': 'assets/images/brands/amd-dark.svg',
+  'Kingston': 'assets/images/brands/kingston-dark.svg',
+  'Synology': 'assets/images/brands/synology-dark.svg',
+  'NZXT': 'assets/images/brands/nzxt-dark.svg',
+  'Cooler Master': 'assets/images/brands/coolermaster-dark.svg'
 };
+
+/* Logos that are only a symbol, with no name in the picture. The site writes
+   the brand's name next to these, so customers know which brand it is. */
+const brandLogosWithName = ['Kingston', 'DeepCool'];

@@ -108,6 +108,7 @@ Each product is one block between `{` and `},`. Copy an existing block to add a 
 | **slug** | Unique web address word, lowercase with dashes |
 | **brand** | Must exist in the `brands` list in `config.js` |
 | **category** | Must match a `slug` in the `categories` list in `config.js` |
+| **subcategory** | The type inside its category, for example `'Air Cooler'` in Cooling Systems. The website makes its type buttons, filters and menu links from these words by itself, so spell the same type the same way every time. One type per product, no commas |
 | **group, groupName, options** | Ties the versions of one product together, so the shop shows one card and the customer picks storage, colour, RAM and so on. See "Versions" below. Leave the lines out for a product with no versions |
 | **price** | Normal price in AED, **without VAT** (5% is added in the cart) |
 | **salePrice** | A **lower** price, or `null` for no sale. Never equal or higher than price |
@@ -142,15 +143,18 @@ options: { 'Storage': '512GB', 'Colour': 'Burgundy' },   // what is different
 
 Every version of a family needs the same choices (all with Storage and Colour, for example), and no two versions may be equal. To take a product out of its family, delete its three lines. The Product Importer fills these in when you add products, and its Excel file has them as **variantGroup** and **variantOptions**.
 
-After any product change: run `npm test` (checks mistakes) and `npm run sitemap` (updates Google's list of pages), then publish.
+After any product change: run `npm run sitemap` (updates Google's list of pages), then `npm test` (checks mistakes), then publish.
 
 ## 5. Categories and brands → `assets/js/config.js` (bottom)
+
+**The easy way:** box F, "New brands and categories", in the Product Importer adds a brand (with its logo) or a category (with its icon and picture) to this file for you. By hand:
 
 - **categories** — name, slug, which menu column (`group`), icon. A category with no products is hidden automatically, unless it has `showEmpty: true`: then it shows as "Arriving soon" until its first product is added (Consoles, Smartphones, Pads and Printers do this).
   In the **Categories** drop-down each one gets a coloured icon tile (the same colour as its homepage tile). Pointing at it previews it on the right: its `image`, how many products, the lowest price and three top picks (featured products first, then the biggest saving). The brands row under it shows your 8 brands with the most products, and a button that opens all of them.
 - **brands** — the list of allowed brand names. Spell exactly like the `brand` field in products. Every brand in the list shows on the site, also with no products yet: its page then says "arriving soon" with a WhatsApp button.
 - **brandLogos**: the logo picture shown for each brand, used in the light theme. Use a logo with dark lettering on a transparent background, with no white box behind it.
 - **brandLogosDark**: a copy of the logo for the dark theme, with white lettering (for example `msi-dark.svg`). Add one when a logo's lettering is black or dark. Brands left out use the same logo in both themes. A brand with no logo file shows its name instead.
+- **brandLogosWithName**: brands whose logo is only a symbol, with no name in the picture (Kingston, DeepCool). The site writes the name next to these.
 
 ## 6. Pages with their own text
 

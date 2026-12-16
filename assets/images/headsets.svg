@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B0F5C"/><stop offset=".55" stop-color="#A62A8B"/><stop offset="1" stop-color="#FF7A59"/></linearGradient>
+    <radialGradient id="sun" cx=".3" cy=".24" r=".62"><stop offset="0" stop-color="#FFC1E3" stop-opacity=".7"/><stop offset="1" stop-color="#FFC1E3" stop-opacity="0"/></radialGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3157"/><stop offset="1" stop-color="#15102B"/></linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A406E"/><stop offset="1" stop-color="#130E28"/></linearGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D0920"/><stop offset="1" stop-color="#2B2348"/></linearGradient>
+    <linearGradient id="led" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CF2FF"/><stop offset=".5" stop-color="#B670FF"/><stop offset="1" stop-color="#FFC043"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/><rect width="800" height="600" fill="url(#sun)"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="7"><path d="M122 300a70 70 0 0 1 0 96" opacity=".0"/><path d="M128 290c-26 34-26 88 0 122" opacity=".55"/><path d="M92 262c-42 52-42 126 0 178" opacity=".3"/><path d="M672 290c26 34 26 88 0 122" opacity=".55"/><path d="M708 262c42 52 42 126 0 178" opacity=".3"/></g>
+  <ellipse cx="400" cy="548" rx="250" ry="28" fill="#1B0633" opacity=".55" filter="url(#soft)"/>
+  <!-- head band -->
+  <path d="M206 330C196 166 286 72 400 72s204 94 194 258" fill="none" stroke="url(#band)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M206 330C196 166 286 72 400 72s204 94 194 258" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" transform="translate(0 -20)"/>
+  <path d="M262 190C290 134 340 112 400 112s110 22 138 78" fill="none" stroke="#0D0920" stroke-width="26" stroke-linecap="round"/>
+  <!-- ear cups -->
+  <g><rect x="232" y="268" width="62" height="172" rx="30" fill="url(#pad)"/><rect x="156" y="254" width="104" height="200" rx="48" fill="url(#cup)"/><rect x="156" y="254" width="104" height="200" rx="48" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+    <ellipse cx="204" cy="354" rx="31" ry="66" fill="none" stroke="url(#led)" stroke-width="8"/><ellipse cx="204" cy="354" rx="31" ry="66" fill="none" stroke="url(#led)" stroke-width="16" opacity=".5" filter="url(#soft)"/></g>
+  <g><rect x="506" y="268" width="62" height="172" rx="30" fill="url(#pad)"/><rect x="540" y="254" width="104" height="200" rx="48" fill="url(#cup)"/><rect x="540" y="254" width="104" height="200" rx="48" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+    <ellipse cx="596" cy="354" rx="31" ry="66" fill="none" stroke="url(#led)" stroke-width="8"/><ellipse cx="596" cy="354" rx="31" ry="66" fill="none" stroke="url(#led)" stroke-width="16" opacity=".5" filter="url(#soft)"/></g>
+  <!-- microphone -->
+  <path d="M206 440c14 62 74 84 142 78" fill="none" stroke="#15102B" stroke-width="15" stroke-linecap="round"/><rect x="338" y="496" width="82" height="40" rx="20" fill="#15102B"/><rect x="338" y="496" width="82" height="40" rx="20" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><circle cx="398" cy="516" r="7" fill="#FF5C7A"/>
+</svg>

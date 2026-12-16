@@ -87,9 +87,26 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     const bad = products.filter((p) => brands.indexOf(p.brand) === -1).map((p) => p.id + ':' + p.brand);
     assert.deepStrictEqual(bad, []);
   });
-  await ok('no price under AED 50 is on sale in stock (catches test prices)', () => {
-    const bad = products.filter((p) => p.stock > 0 && p.price < 50).map((p) => p.id);
+  await ok('no test price is on sale in stock (small accessories from AED 10, everything else from AED 30)', () => {
+    const bad = products.filter((p) => p.stock > 0 && p.price < (p.category === 'accessories' ? 10 : 30)).map((p) => p.id);
     assert.deepStrictEqual(bad, []);
+  });
+  await ok('every photo is one address of its own, and no description shows HTML code', () => {
+    products.forEach((p) => {
+      p.images.forEach((i) => assert(!/,\s*https?:/.test(i) && i.trim(), p.id + ': several photo addresses in one'));
+      assert(!/<\/?(ul|li|p|br|div|span|b|strong)\b/i.test(p.description + p.shortDescription), p.id + ': HTML code in its text');
+    });
+  });
+  await ok('products have a subcategory, and every page is in the sitemap', () => {
+    assert.deepStrictEqual(products.filter((p) => /[,|]/.test(p.subcategory || '')).map((p) => p.id), []);
+    /* a brand-new category has no types yet; nearly everything else has one */
+    const none = products.filter((p) => !p.subcategory);
+    assert(none.length <= products.length * 0.05, none.length + ' products have no subcategory, for example ' + none.slice(0, 5).map((p) => p.id).join(', '));
+    const map = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+    products.forEach((p) => {
+      assert(map.includes('product.html?p=' + encodeURIComponent(p.slug) + '<'), p.id + ' is missing: run node tools/generate-sitemap.js');
+      assert(!p.subcategory || map.includes('category=' + p.category + '&amp;sub=' + encodeURIComponent(p.subcategory) + '<'), p.subcategory + ' is missing: run node tools/generate-sitemap.js');
+    });
   });
   await ok('local images referenced by products exist', () => {
     products.flatMap((p) => p.images).filter((i) => !/^https?:/.test(i))
@@ -106,8 +123,8 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     assert.deepStrictEqual(page.categories.map((c) => c.slug), ['laptops', 'nothing-yet']);
     assert.strictEqual(page.brands.length, 2);
   });
-  await ok('Consoles, Smartphones, Pads and Printers are there, and every category has its picture and icon', () => {
-    ['consoles', 'smartphones', 'pads', 'printers'].forEach((slug) => {
+  await ok('Consoles, Smartphones, Cooling Systems, Headsets, Accessories ... are there, and every category has its picture and icon', () => {
+    ['consoles', 'smartphones', 'pads', 'printers', 'cooling-systems', 'headsets', 'accessories'].forEach((slug) => {
       const c = categories.find((x) => x.slug === slug);
       assert(c && (c.showEmpty || products.some((p) => p.category === slug)), slug + ' would be hidden');
     });
@@ -170,6 +187,13 @@ const UPSTASH = { UPSTASH_REDIS_REST_URL: 'https://x.upstash.io/', UPSTASH_REDIS
     assert.strictEqual(Variants.lead(list).id, '512GBBurgundy', 'the cheapest one in stock');
     const got = Variants.choose(list, list[0], 'Colour', 'Burgundy');
     assert.deepStrictEqual([got.product.id, got.same], ['512GBBurgundy', false], 'the closest one, in stock first');
+  });
+  await ok('the shop shows 24 products at a time with "Show more", and the types of a category', () => {
+    const page = fs.readFileSync(path.join(root, 'shop.html'), 'utf8');
+    const js = fs.readFileSync(path.join(root, 'assets/js/pages.js'), 'utf8');
+    ['shop-types', 'shop-more', 'shop-grid', 'pagination'].forEach((id) => assert(page.includes('id="' + id + '"'), 'shop.html has no #' + id));
+    assert(/perPage: 24\b/.test(js), 'products per page');
+    assert(/var MORE = 24;/.test(fs.readFileSync(path.join(root, 'assets/js/gaming.js'), 'utf8')), 'gaming page');
   });
   await ok('every page of the shop loads variants.js before app.js', () => {
     fs.readdirSync(root).filter((f) => f.endsWith('.html')).forEach((f) => {

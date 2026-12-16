@@ -29,7 +29,17 @@ add('shop.html', '0.9');
 add('gaming.html', '0.9');
 categories
   .filter((c) => products.some((p) => p.category === c.slug))
-  .forEach((c) => add('shop.html?category=' + encodeURIComponent(c.slug), '0.8'));
+  .forEach((c) => {
+    const page = 'shop.html?category=' + encodeURIComponent(c.slug);
+    add(page, '0.8');
+    /* its subcategories: the same addresses the shop page uses */
+    [...new Set(products.filter((p) => p.category === c.slug && p.subcategory).map((p) => p.subcategory))].sort()
+      .forEach((s) => add(page + '&sub=' + encodeURIComponent(s), '0.7'));
+  });
+/* brands with products (shop.html?brand=...) */
+readConst('assets/js/config.js', 'brands')
+  .filter((b) => products.some((p) => p.brand === b))
+  .forEach((b) => add('shop.html?brand=' + encodeURIComponent(b), '0.6'));
 add('shop.html?deals=1', '0.7');
 add('shop.html?new=1', '0.7');
 add('about.html', '0.5', 'monthly');

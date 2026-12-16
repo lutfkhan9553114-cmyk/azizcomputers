@@ -145,6 +145,7 @@ var App = (function () {
     mouse: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/></svg>',
     printer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.500V3h10v5.500"/><path d="M7 17H5a2 2 0 0 1-2-2v-4.500a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2V15a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM17.500 11.500h.01"/></svg>',
     headset: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="6" rx="1.6"/><rect x="17" y="13" width="4.5" height="6" rx="1.6"/></svg>',
+    bag: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 8.2h13.6l1 11.3a1.5 1.5 0 0 1-1.5 1.6H5.7a1.5 1.5 0 0 1-1.5-1.6z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>',
     wifi: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 9a13 13 0 0 1 17 0M6.5 12.5a8.5 8.5 0 0 1 11 0M9.5 16a4 4 0 0 1 5 0"/><circle cx="12" cy="19" r="1.2"/></svg>',
     plug: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>',
     sun: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>',
@@ -233,8 +234,31 @@ var App = (function () {
       return c ? c.name : slug;
     },
 
+    /* the name inside a sentence: "Storage & SSDs" -> "storage & SSDs" */
+    categoryWords: function (slug) {
+      return Catalog.categoryName(slug).replace(/[A-Za-z]+/g, function (w) { return /[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase(); });
+    },
+
     countIn: function (slug) {
       return Catalog.models().filter(function (p) { return p.category === slug; }).length;
+    },
+
+    /* the subcategories of a category that have products, the fullest first
+       -> [{ s: 'Gaming Monitor', n: 36 }] */
+    subsOf: function (slug) {
+      var by = {};
+      products.forEach(function (p) {
+        if (p.category === slug && p.subcategory) { (by[p.subcategory] = by[p.subcategory] || []).push(p); }
+      });
+      var names = Object.keys(by), sizes = names.every(function (s) { return /\d/.test(s); });
+      return names.map(function (s) { return { s: s, n: Catalog.collapse(by[s]).length }; })
+        /* "Up to 650W", "700W to 999W" ... run from small to large */
+        .sort(function (x, y) { return sizes ? parseInt(/\d+/.exec(x.s)[0], 10) - parseInt(/\d+/.exec(y.s)[0], 10) : (y.n - x.n) || x.s.localeCompare(y.s); });
+    },
+
+    /* the shop page of a subcategory */
+    subHref: function (slug, sub) {
+      return 'shop.html?category=' + encodeURIComponent(slug) + '&sub=' + encodeURIComponent(sub);
     },
 
     /* every brand in config.js with its number of products: most products
@@ -1206,7 +1230,7 @@ var App = (function () {
           '<h3><a href="' + href + '">' + esc(name) + '</a></h3>' +
           '<div class="pcard-meta">' + stockChip + (face.more
             ? face.chips.map(function (t) { return '<span class="chip chip-opt">' + esc(t) + '</span>'; }).join('')
-            : '<span class="chip">' + esc(Catalog.categoryName(p.category)) + '</span>' +
+            : '<span class="chip">' + esc(p.subcategory || Catalog.categoryName(p.category)) + '</span>' +
               (face.others ? '<span class="chip chip-opt">+' + face.others + ' more version' + (face.others === 1 ? '' : 's') + '</span>' : '')) + '</div>' +
         '</div>' +
         '<div class="pcard-foot">' +
@@ -1363,7 +1387,7 @@ var App = (function () {
         var all = Catalog.models().filter(function (p) { return p.category === c.slug; });
         var live = all.filter(function (p) { return Catalog.inStock(p) && p.images && p.images.length; });
         return {
-          c: c, i: i, n: all.length, tone: tones[i % tones.length],
+          c: c, i: i, n: all.length, tone: tones[i % tones.length], subs: Catalog.subsOf(c.slug),
           from: live.length ? Math.min.apply(null, live.map(function (p) { return Catalog.price(p); })) : 0,
           /* featured first, then the biggest saving */
           picks: live.slice().sort(function (x, y) {
@@ -1374,7 +1398,14 @@ var App = (function () {
 
       var groups = {}, k = 0;
       info.forEach(function (m) { (groups[m.c.group] = groups[m.c.group] || []).push(m); });
-      var cols = Object.keys(groups).map(function (g) {
+      /* three columns of about the same height: the biggest group first, each into the
+         shortest column; the columns then stand in the order of config.js */
+      var order = Object.keys(groups), sets = [[], [], []];
+      function rows(set) { return set.reduce(function (n, g) { return n + groups[g].length + 1; }, 0); }
+      order.slice().sort(function (x, y) { return groups[y].length - groups[x].length; }).forEach(function (g) {
+        sets.slice().sort(function (x, y) { return rows(x) - rows(y); })[0].push(g);
+      });
+      function drawGroup(g) {
         return '<div class="mega-group"><h3>' + esc(g) + '</h3><ul>' +
           groups[g].map(function (m) {
             return '<li><a class="mega-item' + (m.i ? '' : ' is-on') + '" href="shop.html?category=' + encodeURIComponent(m.c.slug) +
@@ -1383,7 +1414,11 @@ var App = (function () {
               '<span class="mega-txt"><b>' + esc(m.c.name) + '</b><small>' + count(m.n) + '</small></span>' +
               '<span class="mega-go" aria-hidden="true">' + icons.chevronRight + '</span></a></li>';
           }).join('') + '</ul></div>';
-      }).join('');
+      }
+      var cols = sets.filter(function (set) { return set.length; })
+        .map(function (set) { return set.sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); }); })
+        .sort(function (x, y) { return order.indexOf(x[0]) - order.indexOf(y[0]); })
+        .map(function (set) { return '<div class="mega-col">' + set.map(drawGroup).join('') + '</div>'; }).join('');
 
       var slides = info.map(function (m) {
         var sub = count(m.n) + (m.from ? ' · from ' + money(m.from) : '');
@@ -1394,6 +1429,13 @@ var App = (function () {
               '<span>' + esc(sub) + '</span></span>' +
             '<span class="mega-hero-go" aria-hidden="true">' + icons.chevronRight + '</span>' +
           '</a>' +
+          /* its subcategories: the fullest four, the rest are on the category's page */
+          (m.subs.length > 1
+            ? '<ul class="mega-subs">' + m.subs.slice(0, 4).map(function (x) {
+                return '<li><a href="' + esc(Catalog.subHref(m.c.slug, x.s)) + '">' + esc(x.s) + ' <small>' + x.n + '</small></a></li>';
+              }).join('') + (m.subs.length > 4
+                ? '<li><a href="shop.html?category=' + encodeURIComponent(m.c.slug) + '">+' + (m.subs.length - 4) + ' more</a></li>' : '') + '</ul>'
+            : '') +
           (m.picks.length
             ? '<p class="mega-picks-t">Top picks</p><ul class="mega-picks">' + m.picks.map(function (p, j) {
                 var off = Catalog.discountPct(p);
@@ -1409,11 +1451,12 @@ var App = (function () {
       }).join('');
 
       var every = Catalog.brandList(), top = every.slice(0, 8);
+      var named = typeof brandLogosWithName !== 'undefined' ? brandLogosWithName : [];
       var chips = top.map(function (x, j) {
         var logo = vtag(typeof brandLogos !== 'undefined' && brandLogos[x.b] || '');
         var dark = vtag(typeof brandLogosDark !== 'undefined' && brandLogosDark[x.b] || '');
         var gone = ' onerror="this.onerror=null;this.parentNode.classList.remove(\'has-logo\')"';
-        return '<a class="mega-brand' + (logo ? ' has-logo' : '') + '" href="shop.html?brand=' + encodeURIComponent(x.b) +
+        return '<a class="mega-brand' + (logo ? ' has-logo' : '') + (logo && named.indexOf(x.b) !== -1 ? ' has-name' : '') + '" href="shop.html?brand=' + encodeURIComponent(x.b) +
           '" aria-label="' + esc(x.b) + ', ' + count(x.n) + '" style="--i:' + (k + j) + '">' +
           (logo ? '<img' + (dark ? ' class="logo-l"' : '') + ' data-src="' + esc(logo) + '" alt=""' + gone + '>' : '') +
           (logo && dark ? '<img class="logo-d" data-src="' + esc(dark) + '" alt=""' + gone + '>' : '') +
@@ -1496,7 +1539,8 @@ var App = (function () {
       var vt = function (u) { return u && window.assetV && !/^https?:/.test(u) ? u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + window.assetV : u; };
       var mobileBrands = Catalog.brandList().map(function (x, i) {
         var dark = logosDark[x.b], late = Math.min(i, 14) + 8;
-        if (!logos[x.b]) {
+        /* a circle has no room for a symbol and a name: the name says more */
+        if (!logos[x.b] || (typeof brandLogosWithName !== 'undefined' && brandLogosWithName.indexOf(x.b) !== -1)) {
           return '<a class="mn-brand mn-brand--t" href="shop.html?brand=' + encodeURIComponent(x.b) + '" style="--i:' + late + '"><b>' + esc(x.b) + '</b></a>';
         }
         return '<a class="mn-brand" href="shop.html?brand=' + encodeURIComponent(x.b) + '" aria-label="' + esc(x.b) + '" title="' + esc(x.b) + '" style="--i:' + late + '">' +
@@ -1674,14 +1718,16 @@ var App = (function () {
         var logo = tag((typeof brandLogos !== 'undefined' && brandLogos[b]) ? brandLogos[b] : '');
         var dark = tag((typeof brandLogosDark !== 'undefined' && brandLogosDark[b]) ? brandLogosDark[b] : '');
         var count = Catalog.models().filter(function (p) { return p.brand === b; }).length;
-        var fallback = ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
+        var named = logo && typeof brandLogosWithName !== 'undefined' && brandLogosWithName.indexOf(b) !== -1;
+        var fallback = named ? ' onerror="this.remove()"' : ' onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'brand-pill-text\',textContent:\'' + esc(b).replace(/'/g, "\\'") + '\'}));"';
         /* with a dark-theme copy, both are listed and CSS shows the right one
            (a hidden lazy image is never downloaded) */
         var inner = logo
           ? '<img' + (dark ? ' class="logo-l"' : '') + ' src="' + esc(logo) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' +
-            (dark ? '<img class="logo-d" src="' + esc(dark) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' : '')
+            (dark ? '<img class="logo-d" src="' + esc(dark) + '" alt="' + esc(b) + '" loading="lazy"' + fallback + '>' : '') +
+            (named ? '<span class="brand-pill-text">' + esc(b) + '</span>' : '')
           : '<span class="brand-pill-text">' + esc(b) + '</span>';
-        return '<a class="brand-pill" href="shop.html?brand=' + encodeURIComponent(b) + '" aria-label="' + esc(b) +
+        return '<a class="brand-pill' + (named ? ' has-name' : '') + '" href="shop.html?brand=' + encodeURIComponent(b) + '" aria-label="' + esc(b) +
           (count ? ', ' + count + ' products' : '') + '">' + inner +
           (count ? '<span class="brand-pill-n" aria-hidden="true">' + count + '</span>' : '') + '</a>';
       }).join('');
@@ -1694,7 +1740,7 @@ var App = (function () {
           /* the list twice, the second copy hidden from screen readers and
              the keyboard, so the ribbon can loop without a gap */
           '<div class="brand-marquee"><div class="brand-strip">' + items +
-            items.replace(/<a class="brand-pill"/g, '<a class="brand-pill" aria-hidden="true" tabindex="-1"') +
+            items.replace(/<a class="brand-pill( has-name)?"/g, '<a class="brand-pill$1" aria-hidden="true" tabindex="-1"') +
           '</div></div>' +
           '<button class="btn btn-outline btn-sm brand-all" type="button" aria-expanded="false">Show all ' + brands.length + ' brands</button>' +
         '</div></section>';
