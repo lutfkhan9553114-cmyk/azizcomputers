@@ -1124,7 +1124,7 @@ var Pages = (function () {
             '<ul class="assurance">' +
               '<li>' + icons.check + '<span>Genuine product with manufacturer warranty</span></li>' +
               '<li>' + icons.check + '<span>Cash on delivery available across the UAE</span></li>' +
-              '<li>' + icons.check + '<span>' + esc(storeConfig.returnWindowDays) + '-day replacement on dead-on-arrival items</span></li>' +
+              '<li>' + icons.check + '<span><a href="returns.html">' + esc(storeConfig.returnWindowDays) + '-day returns</a> on unopened items</span></li>' +
               '<li>' + icons.check + '<span>Free Normal delivery on orders over ' + money(storeConfig.freeDeliveryOver) + '</span></li>' +
             '</ul>' +
           '</div>' +
@@ -1190,8 +1190,9 @@ var Pages = (function () {
       '<div class="tabpanel" id="tab-delivery" hidden>' +
         deliveryTerms() +
         '<p>You can also collect from our shop in ' + esc(storeConfig.address.city) + ' during opening hours.</p>' +
-        '<p>Every item carries the manufacturer warranty stated in the specifications. Faulty-on-arrival items are replaced within ' +
-        esc(storeConfig.returnWindowDays) + ' days. Keep the box and accessories for any warranty claim.</p>' +
+        '<p>Every item carries the manufacturer warranty stated in the specifications. Unopened items can be returned within ' +
+        esc(storeConfig.returnWindowDays) + ' days of delivery. If an item arrives damaged, faulty or wrong, tell us within 24 hours with photos, and we replace it. ' +
+        'See our <a href="returns.html">Return &amp; refund policy</a>. Keep the box and accessories for any warranty claim.</p>' +
         '<p>For warranty help, message us on WhatsApp at ' + esc(storeConfig.phone) + ' with your order reference.</p>' +
       '</div>' +
       '<div class="tabpanel" id="tab-reviews" hidden></div>' +
