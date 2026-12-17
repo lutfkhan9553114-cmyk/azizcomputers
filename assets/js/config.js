@@ -573,7 +573,9 @@ const brands = [
   'Transcend', 'TeamGroup', 'TIMETEC', 'ADATA', 'Lexar', 'Apacer', 'GSkill', 'Synology', 'HIKSEMI',
   'Toshiba', 'XPG', 'GameMax', 'EVGA', 'NZXT', 'Thermaltake', 'Fractal', 'FSP', 'AZTECH',
   'Cooler Master', 'DeepCool', 'Lian Li', 'be quiet!', 'Silverstone', 'Xigmatek', 'Zalman',
-  'Raidmax', 'Tryx', 'Noctua', 'Cougar', 'AeroCool'
+  'Raidmax', 'Tryx', 'Noctua', 'Cougar', 'AeroCool',
+  'Promate', 'Havit', 'Port', 'Powerology', 'UGREEN', 'LINKCOMN', 'j5create', 'Philips',
+  'Genuine', 'TP-Link', 'Targus', 'LDNIO', 'Belkin', 'Unitek'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -661,7 +663,9 @@ const brandLogos = {
   'Toshiba': 'assets/images/brands/toshiba.svg',
   'NZXT': 'assets/images/brands/nzxt.svg',
   'Cooler Master': 'assets/images/brands/coolermaster.svg',
-  'DeepCool': 'assets/images/brands/deepcool.svg'
+  'DeepCool': 'assets/images/brands/deepcool.svg',
+  'Philips': 'assets/images/brands/philips.svg',
+  'TP-Link': 'assets/images/brands/tplink.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -730,7 +734,8 @@ const brandLogosDark = {
   'Kingston': 'assets/images/brands/kingston-dark.svg',
   'Synology': 'assets/images/brands/synology-dark.svg',
   'NZXT': 'assets/images/brands/nzxt-dark.svg',
-  'Cooler Master': 'assets/images/brands/coolermaster-dark.svg'
+  'Cooler Master': 'assets/images/brands/coolermaster-dark.svg',
+  'TP-Link': 'assets/images/brands/tplink-dark.svg'
 };
 
 /* Logos that are only a symbol, with no name in the picture. The site writes
