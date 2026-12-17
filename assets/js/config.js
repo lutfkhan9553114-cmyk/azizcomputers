@@ -576,7 +576,8 @@ const brands = [
   'Raidmax', 'Tryx', 'Noctua', 'Cougar', 'AeroCool',
   'Promate', 'Havit', 'Port', 'Powerology', 'UGREEN', 'LINKCOMN', 'j5create', 'Philips',
   'Genuine', 'TP-Link', 'Targus', 'LDNIO', 'Belkin', 'Unitek',
-  'POWER LAP'
+  'POWER LAP',
+  'D-Link', 'Reolink', 'PeopleLink', 'AOSU'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
@@ -666,7 +667,8 @@ const brandLogos = {
   'Cooler Master': 'assets/images/brands/coolermaster.svg',
   'DeepCool': 'assets/images/brands/deepcool.svg',
   'Philips': 'assets/images/brands/philips.svg',
-  'TP-Link': 'assets/images/brands/tplink.svg'
+  'TP-Link': 'assets/images/brands/tplink.svg',
+  'Reolink': 'assets/images/brands/reolink.svg'
 };
 
 /* The same logos for the DARK theme: a copy with white lettering, for logos
@@ -736,7 +738,8 @@ const brandLogosDark = {
   'Synology': 'assets/images/brands/synology-dark.svg',
   'NZXT': 'assets/images/brands/nzxt-dark.svg',
   'Cooler Master': 'assets/images/brands/coolermaster-dark.svg',
-  'TP-Link': 'assets/images/brands/tplink-dark.svg'
+  'TP-Link': 'assets/images/brands/tplink-dark.svg',
+  'Reolink': 'assets/images/brands/reolink-dark.svg'
 };
 
 /* Logos that are only a symbol, with no name in the picture. The site writes
