@@ -577,7 +577,8 @@ const brands = [
   'Promate', 'Havit', 'Port', 'Powerology', 'UGREEN', 'LINKCOMN', 'j5create', 'Philips',
   'Genuine', 'TP-Link', 'Targus', 'LDNIO', 'Belkin', 'Unitek',
   'POWER LAP',
-  'D-Link', 'Reolink', 'PeopleLink', 'AOSU'
+  'D-Link', 'Reolink', 'PeopleLink', 'AOSU',
+  'Phanteks', 'WIN', 'GAMDIAS', 'Hyte'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
