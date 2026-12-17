@@ -575,7 +575,8 @@ const brands = [
   'Cooler Master', 'DeepCool', 'Lian Li', 'be quiet!', 'Silverstone', 'Xigmatek', 'Zalman',
   'Raidmax', 'Tryx', 'Noctua', 'Cougar', 'AeroCool',
   'Promate', 'Havit', 'Port', 'Powerology', 'UGREEN', 'LINKCOMN', 'j5create', 'Philips',
-  'Genuine', 'TP-Link', 'Targus', 'LDNIO', 'Belkin', 'Unitek'
+  'Genuine', 'TP-Link', 'Targus', 'LDNIO', 'Belkin', 'Unitek',
+  'POWER LAP'
 ];
 
 /* Logo shown in the homepage "Brands we carry" strip, keyed by the exact
